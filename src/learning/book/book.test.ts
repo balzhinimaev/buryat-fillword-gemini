@@ -9,9 +9,9 @@ import { setRuntimeCourse } from '../../courses/activeCourse';
 beforeEach(() => localStorage.clear());
 describe('authored English book', () => {
   it('has complete, uniquely addressable chapters, sections and reference tables', () => {
-    expect(book.chapters).toHaveLength(24);
-    expect(book.chapters.flatMap(ch => ch.sections)).toHaveLength(120);
-    expect(book.chapters.flatMap(ch => ch.questions)).toHaveLength(120);
+    expect(book.chapters).toHaveLength(28);
+    expect(book.chapters.flatMap(ch => ch.sections)).toHaveLength(140);
+    expect(book.chapters.flatMap(ch => ch.questions)).toHaveLength(140);
     expect(book.references).toHaveLength(15);
     const ids = book.chapters.flatMap(ch => [ch.id, ...ch.sections.map(s => s.id), ...ch.questions.map(q => q.id)]);
     expect(new Set(ids).size).toBe(ids.length);
@@ -82,13 +82,13 @@ describe('book progress separate from lexical progress', () => {
   it('does not resurrect deliberately cleared browser progress from memory', () => {
     saveBookProgress(p => ({ ...p, last: 'en-08' }), 'clear-test');
     localStorage.clear();
-    expect(readBookProgress('clear-test')).toEqual({ chapters: {}, font: 18 });
+    expect(readBookProgress('clear-test')).toEqual({ chapters: {}, font: 15 });
   });
   it('handles corrupt JSON and rejects invalid stored fields', () => {
     localStorage.setItem(progressKey(key, 'corrupt'), '{');
-    expect(readBookProgress('corrupt')).toEqual({ chapters: {}, font: 18 });
+    expect(readBookProgress('corrupt')).toEqual({ chapters: {}, font: 15 });
     localStorage.setItem(progressKey(key, 'corrupt'), JSON.stringify({ font: 900, chapters: { 'en-01': { best: 9, section: '"]', wrong: [3, 'en-01-q1'] }, unknown: {} } }));
-    expect(readBookProgress('corrupt')).toMatchObject({ font: 18, chapters: { 'en-01': { best: undefined, section: undefined, wrong: ['en-01-q1'] } } });
+    expect(readBookProgress('corrupt')).toMatchObject({ font: 15, chapters: { 'en-01': { best: undefined, section: undefined, wrong: ['en-01-q1'] } } });
     expect(Object.keys(readBookProgress('corrupt').chapters)).toEqual(['en-01']);
   });
   it('keeps session progress when storage fails and retries later without losing updates', () => {

@@ -2,10 +2,11 @@ import type { BookChapter, BookPracticeSet } from '../../../../learning/book/mod
 import { foundationPractice } from './foundations';
 import { developmentPractice } from './development';
 import { advancedPractice } from './advanced';
+import { conversationPractice } from './conversation';
 import { mixedPractice } from './mixed';
 import { identify, topic } from './helpers';
 const chapterId = (n: number) => `en-${String(n).padStart(2, '0')}`;
-const topics = [...foundationPractice, ...developmentPractice, ...advancedPractice];
+const topics = [...foundationPractice, ...developmentPractice, ...advancedPractice, ...conversationPractice];
 export function withPractice(chapters: BookChapter[]): BookChapter[] {
   return chapters.map((chapter, index) => {
     const id = `${chapter.id}-practice`;

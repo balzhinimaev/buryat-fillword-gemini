@@ -33,7 +33,7 @@ export const COURSE_CATALOG: Record<CourseId, CourseDefinition> = {
   },
   'en-ru': {
     id: 'en-ru', targetLanguage: 'en', instructionLanguage: 'ru', title: 'Английский', nativeTitle: 'English',
-    description: 'Самоучитель с русскими объяснениями, грамматикой, таблицами и практикой.', scope: '24 главы по основным конструкциям, 15 справочных таблиц и 8 словарных уроков. Не сертификация уровня языка.',
+    description: 'Самоучитель английского с объяснениями на русском. Читайте по главам и создавайте аудио из примеров или своих фраз.', scope: '28 глав самоучителя, 2 практические главы, 20 словарных уроков, три практические проверки A1–B1, восемь модулей B2 и финал по четырём навыкам.',
     letterNote: 'Латинские буквы занимают отдельные клетки, включая C и H.', textbookTitle: 'Учебник английского',
     content: { kind: 'starter', course: englishCourse }, tokenize: letters,
   },

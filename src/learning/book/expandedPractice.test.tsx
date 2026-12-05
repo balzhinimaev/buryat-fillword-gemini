@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { englishBook as book } from '../../data/books/en-ru';
 import { foundations } from '../../data/books/en-ru/foundations';
 import { development } from '../../data/books/en-ru/development';
+import { conversation } from '../../data/books/en-ru/conversation';
 import { advanced } from '../../data/books/en-ru/advanced';
 import { answerText, isCorrect, normaliseAnswer, type BookQuestion } from './model';
 import { chapterMistakes, chapterPassed, readBookProgress, recordBookResult, recordPracticeResult, saveBookProgress } from './bookProgress';
@@ -18,11 +19,11 @@ const question = (id: string) => added.find(q => q.id === id)!;
 beforeEach(() => { localStorage.clear(); setRuntimeCourse('en-ru'); vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline'))); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe('expanded authored content', () => {
-  it('covers all 120 topics twice without changing the original questions or theory', () => {
-    expect(sets.filter(s => s.kind === 'training')).toHaveLength(24);
-    expect(sets.filter(s => s.kind === 'mixed')).toHaveLength(6);
-    expect(added).toHaveLength(300);
-    const original = [...foundations, ...development, ...advanced];
+  it('covers all 140 topics twice without changing the original questions or theory', () => {
+    expect(sets.filter(s => s.kind === 'training')).toHaveLength(28);
+    expect(sets.filter(s => s.kind === 'mixed')).toHaveLength(7);
+    expect(added).toHaveLength(350);
+    const original = [...foundations, ...development, ...advanced, ...conversation];
     book.chapters.forEach((ch, n) => {
       expect(ch.questions).toEqual(original[n].questions);
       expect(ch.sections).toEqual(original[n].sections);
@@ -37,7 +38,7 @@ describe('expanded authored content', () => {
   });
   it('has unique IDs, valid topic links, keyed choices and reconstructable scrambled sentences', () => {
     const all = [...book.chapters.flatMap(ch => ch.questions), ...added];
-    expect(new Set(all.map(q => q.id)).size).toBe(420);
+    expect(new Set(all.map(q => q.id)).size).toBe(490);
     const topicIds = new Set(book.chapters.flatMap(ch => ch.sections.map(s => s.id)));
     const positions = new Set<number>();
     for (const q of added) {
@@ -96,6 +97,18 @@ describe('independent, backward-compatible practice results', () => {
     const chapter = readBookProgress('only-practice').chapters['en-01'];
     expect(chapter.read).not.toBe(true); expect(chapterPassed(chapter)).toBe(false); expect(chapter.best).toBeUndefined();
   });
+  it('stores the conversation block alongside earlier scores and only accepts real practice sets', () => {
+    const owner = 'conversation-progress';
+    recordBookResult('en-24', 4, 5, [], owner);
+    for (const id of ['en-25', 'en-26', 'en-27', 'en-28']) {
+      expect(recordPracticeResult(id, id + '-practice', 9, 10, [], owner)).toBe(true);
+    }
+    expect(recordPracticeResult('en-27', 'en-27-mixed', 9, 10, [], owner)).toBe(false);
+    expect(recordPracticeResult('en-28', 'en-28-mixed', 8, 10, [], owner)).toBe(true);
+    const saved = readBookProgress(owner).chapters;
+    expect(saved['en-28'].practice?.['en-28-mixed']?.best).toBe(.8);
+    expect(saved['en-24'].best).toBe(.8);
+  });
   it('rejects invalid new score writes and sanitizes corrupt stored sets', () => {
     expect(recordPracticeResult('en-01', 'en-02-practice', 10, 10, [], 'invalid')).toBe(false);
     expect(recordPracticeResult('en-01', 'en-01-practice', NaN, 10, [], 'invalid')).toBe(false);
@@ -120,7 +133,8 @@ function Harness() {
 }
 const open = () => { render(<ThemeProvider themeId="light"><Harness /></ThemeProvider>); fireEvent.click(screen.getByRole('button', { name: 'Учиться' })); };
 function solve(q: BookQuestion, n: number, wrong = false) {
-  const group = screen.getByRole('group', { name: `${n + 1}. ${q.prompt}` });
+  const group = screen.getByText(q.prompt, { selector: 'legend' }).closest('fieldset')!;
+  expect(group).toHaveAccessibleName(`${n + 1}. ${q.prompt}`);
   if (q.type === 'choice') fireEvent.click(within(group).getByRole('radio', { name: wrong ? q.options.find(v => v !== q.answer)! : q.answer }));
   if (q.type === 'input') fireEvent.change(within(group).getByRole('textbox'), { target: { value: wrong ? 'wrong' : q.answers[0] } });
   if (q.type === 'order') for (const word of q.answer.split(' ')) fireEvent.click(within(group).getAllByRole('button', { name: word }).find(b => !b.hasAttribute('disabled'))!);
@@ -145,9 +159,10 @@ describe('practice entry, attempts and review navigation', () => {
     expect(screen.getByText(set.questions[0].explanation)).toBeInTheDocument();
     expect(readBookProgress().chapters['en-01'].practice?.[set.id]).toMatchObject({ best: .9, latest: .9, wrong: [set.questions[0].id] });
     fireEvent.click(screen.getByRole('button', { name: 'Главы' }));
-    expect(screen.getByText('Проверено: 0 / 24')).toBeInTheDocument();
+    expect(screen.getByText('Проверено: 0 / 28')).toBeInTheDocument();
     fireEvent.change(screen.getByRole('combobox', { name: 'Показать' }), { target: { value: 'review' } });
-    expect(screen.getAllByRole('button').filter(b => b.className === 'book-chapter-card')).toHaveLength(1);
+    const results = screen.getByRole('region', { name: 'Учиться по порядку' });
+    expect(within(results).getAllByRole('button')).toHaveLength(1);
     expect(screen.getByText('Повторить ошибки: 1')).toBeInTheDocument();
   }, 15000);
   it('opens mixed checks directly and returns to the linked rule of another chapter', async () => {

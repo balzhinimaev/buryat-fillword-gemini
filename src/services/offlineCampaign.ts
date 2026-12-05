@@ -1,3 +1,4 @@
+import { courseLessonText } from '../data/books/courseLessonText';
 import { readClassicDraft, saveClassicDraft, clearClassicDraft } from '../courses/classicDraft';
 import { additionalCourse, courseGridRules, courseLetters } from '../courses/activeCourse';
 import { generateServerLevel } from '../gameEngine';
@@ -52,13 +53,16 @@ const SYNC_BASE = API_BASE;
 // Источник данных: скачанный кэш (если валиден и новее), иначе вшитый снимок.
 function getChapters(): BChapter[] {
   const course = additionalCourse();
-  if (course) return ['Знакомство и быт', 'Мир вокруг'].map((title, chapter) => ({
-    id: `${course.id}-chapter-${chapter + 1}`, title, titleBur: course.nativeTitle,
-    order: chapter + 1, requiredStars: 0, lessons: course.lessons.slice(chapter * 4, chapter * 4 + 4).map((lesson, i) => ({
-      slug: lesson.id, name: lesson.title, nameBur: '', icon: '📖', difficulty: 'easy', order: i + 1,
-      requiredStars: 0, timeLimitSeconds: 180, maxStars: 3, description: lesson.note,
-      words: lesson.words.map(w => ({ bur: w.text.normalize('NFC').toUpperCase(), ru: w.ru })), mapVariants: [],
-    })) }));
+  if (course) {
+    const titles = ['Знакомство и быт', 'Мир вокруг', 'Люди и город', 'Поездки и повседневные дела', 'Учёба и работа'];
+    return Array.from({ length: Math.ceil(course.lessons.length / 4) }, (_, chapter) => ({
+      id: `${course.id}-chapter-${chapter + 1}`, title: titles[chapter] ?? `Глава ${chapter + 1}`, titleBur: course.nativeTitle,
+      order: chapter + 1, requiredStars: 0, lessons: course.lessons.slice(chapter * 4, chapter * 4 + 4).map((lesson, i) => ({
+        slug: lesson.id, name: lesson.title, nameBur: '', icon: '📖', difficulty: 'easy', order: i + 1,
+        requiredStars: 0, timeLimitSeconds: 180, maxStars: 3, description: courseLessonText(course, lesson).intro,
+        words: lesson.words.map(w => ({ bur: w.text.normalize('NFC').toUpperCase(), ru: w.ru })), mapVariants: [],
+      })) }));
+  }
   try {
     const raw = localStorage.getItem(CONTENT_KEY);
     if (raw) {

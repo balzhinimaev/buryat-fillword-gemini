@@ -14,9 +14,9 @@ beforeEach(() => { localStorage.clear(); setRuntimeCourse('en-ru'); vi.spyOn(win
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe('authored situations', () => {
   it('provides a complete bilingual, actionable situation for every chapter without replacing scored exercises', () => {
-    expect(book.chapters).toHaveLength(24);
-    expect(book.chapters.flatMap(ch => ch.questions.concat(...(ch.practice || []).map(s => s.questions)))).toHaveLength(420);
-    expect(new Set(book.chapters.map(ch => ch.usage?.title)).size).toBe(24);
+    expect(book.chapters).toHaveLength(28);
+    expect(book.chapters.flatMap(ch => ch.questions.concat(...(ch.practice || []).map(s => s.questions)))).toHaveLength(490);
+    expect(new Set(book.chapters.map(ch => ch.usage?.title)).size).toBe(28);
     for (const ch of book.chapters) {
       const usage = ch.usage!;
       expect(usage, ch.id).toBeDefined(); expect(usage.dialogue, ch.id).toHaveLength(4);

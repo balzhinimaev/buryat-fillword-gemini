@@ -1,0 +1,38 @@
+import { englishBook } from '../../data/books/en-ru';
+import type { BookProgress } from './bookProgress';
+import type { BookChapter } from './model';
+
+export type StudyLevel = Exclude<BookChapter['level'], 'Старт'>;
+
+export const chapterLevel = (chapter: BookChapter): StudyLevel =>
+  chapter.level === 'Старт' ? 'A1' : chapter.level;
+
+const guides: { level: StudyLevel; title: string; outcome: string; references: string[] }[] = [
+  { level: 'A1', title: 'Первые шаги', outcome: 'Научитесь читать, представляться, задавать простые вопросы и говорить о своём дне.',
+    references: ['sounds', 'pronouns', 'articles', 'tenses', 'irregular', 'modals', 'prepositions'] },
+  { level: 'A2', title: 'Повседневное общение', outcome: 'Расскажите о прошлом, договоритесь о планах, сравните варианты и дайте совет.',
+    references: ['articles', 'quantity', 'comparison', 'tenses', 'irregular', 'modals'] },
+  { level: 'B1', title: 'Самостоятельная речь', outcome: 'Связывайте мысли, пересказывайте чужие слова и объясняйте свою точку зрения.',
+    references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check'] },
+  { level: 'B2', title: 'Точность в разговоре', outcome: 'Выражайте степень уверенности, обсуждайте условия и расставляйте смысловые акценты.',
+    references: ['conditionals', 'modals', 'verb-patterns', 'self-check'] },
+];
+
+export const levelGuides = guides.map(guide => {
+  const chapters = englishBook.chapters.filter(ch => chapterLevel(ch) === guide.level);
+  const ids = new Set(chapters.map(ch => ch.id));
+  return { ...guide, chapters: chapters.map(ch => ({
+    ...ch, practice: ch.practice?.filter(set => set.chapterIds.every(id => ids.has(id))),
+  })) };
+});
+
+export const guideFor = (level: unknown) => levelGuides.find(guide => guide.level === level);
+const fullRoute = guides.flatMap(guide => englishBook.chapters.filter(ch => chapterLevel(ch) === guide.level));
+export const chaptersFor = (level?: StudyLevel) => guideFor(level)?.chapters ?? fullRoute;
+
+export function readingStart(progress: BookProgress, level?: StudyLevel) {
+  const chapters = chaptersFor(level);
+  const last = level ? progress.lastByLevel?.[level] ?? progress.last : progress.last;
+  const lastChapter = chapters.find(ch => ch.id === last);
+  return { lastChapter, resume: lastChapter ?? chapters.find(ch => !progress.chapters[ch.id]?.read) ?? chapters[0] };
+}

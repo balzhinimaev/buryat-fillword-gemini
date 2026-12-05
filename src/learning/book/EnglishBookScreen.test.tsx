@@ -27,6 +27,30 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 const open = () => { render(<ThemeProvider themeId="light"><Harness /></ThemeProvider>); fireEvent.click(screen.getByRole('button', { name: 'Учиться' })); };
 
 describe('book integration', () => {
+  it('keeps chapters, practice and the reading route within the chosen level', () => {
+    open();
+    const choose = (level: string) => fireEvent.click(within(screen.getByRole('region', { name: 'Уровень английского' }))
+      .getByRole('button', { name: new RegExp('^' + level) }));
+    choose('B1');
+    const contents = within(screen.getByRole('region', { name: 'Главы B1' }));
+    expect(contents.getAllByRole('button', { name: /^\d{2}/ })).toHaveLength(8);
+    expect(screen.queryByRole('region', { name: 'Ступень B2' })).toBeNull();
+    fireEvent.click(contents.getByRole('button', { name: /^20/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Далее:/ }));
+    expect(screen.getByRole('heading', { name: book.chapters[22].title })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
+    expect(screen.getByRole('button', { name: /^B1 Самостоятельная/ })).toHaveAttribute('aria-pressed', 'true');
+    choose('A2');
+    fireEvent.click(screen.getByRole('button', { name: 'Практика' }));
+    const selector = screen.getByRole('combobox', { name: 'Глава для тренировки' });
+    expect(within(selector).getAllByRole('option')).toHaveLength(6);
+    expect(selector).toHaveValue('en-09');
+    expect(screen.queryByRole('button', { name: /^B1 · Выбор/ })).toBeNull();
+    choose('B1');
+    expect(selector).toHaveValue('en-23');
+    choose('Все уровни');
+    expect(within(selector).getAllByRole('option')).toHaveLength(28);
+  });
   it('searches full content and opens reference tables', () => {
     open(); expect(screen.getByRole('heading', { name: book.title })).toBeInTheDocument();
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'university' } });
@@ -42,17 +66,24 @@ describe('book integration', () => {
     expect(screen.getByRole('heading', { name: book.chapters[0].title })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Добавить закладку' }));
     fireEvent.click(screen.getByRole('button', { name: 'Отметить главу прочитанной' }));
+    const decrease = screen.getByRole('button', { name: 'Уменьшить текст' });
+    expect(screen.getByLabelText('Текущий размер текста')).toHaveTextContent('15 px');
+    fireEvent.click(decrease);
+    expect(decrease).toBeDisabled();
+    expect(readBookProgress().font).toBe(14);
+    fireEvent.click(screen.getByRole('button', { name: 'Увеличить текст' }));
     fireEvent.click(screen.getByRole('button', { name: 'Увеличить текст' }));
     expect(readBookProgress().chapters['en-01']).toMatchObject({ read: true, bookmark: true });
     expect(readBookProgress().chapters['en-01'].best).toBeUndefined();
-    expect(readBookProgress().font).toBe(20);
+    expect(readBookProgress().font).toBe(16);
     fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
-    expect(screen.getByText('Прочитано: 1 / 24')).toBeInTheDocument();
-    expect(screen.getByText('Проверено: 0 / 24')).toBeInTheDocument();
+    expect(screen.getByText('Прочитано: 1 / 28')).toBeInTheDocument();
+    expect(screen.getByText('Проверено: 0 / 28')).toBeInTheDocument();
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'bookmarks' } });
     expect(screen.getAllByRole('button').filter(button => button.className === 'book-chapter-card')).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Продолжить чтение' }));
     expect(screen.getByRole('button', { name: 'Убрать закладку' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Текущий размер текста')).toHaveTextContent('16 px');
     await waitFor(() => expect(readBookProgress().last).toBe('en-01'));
   });
   it('chapter → next → hardware back returns to contents without cycling', () => {
@@ -67,7 +98,7 @@ describe('book integration', () => {
   it('keeps lexical lessons accessible and returns from a linked lesson to the chapter', () => {
     open(); fireEvent.click(screen.getByRole('button', { name: 'Практика слов' }));
     const lessons = screen.getAllByRole('button').filter(button => button.className === 'book-chapter-card');
-    expect(lessons).toHaveLength(8); fireEvent.click(lessons[0]);
+    expect(lessons).toHaveLength(20); fireEvent.click(lessons[0]);
     expect(screen.getByRole('heading', { name: 'Старый урок: greetings' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Назад из слов' }));
     fireEvent.click(screen.getByRole('button', { name: 'Начать с первой главы' }));
@@ -144,6 +175,6 @@ describe('grammar interactions', () => {
   });
   it('updates live progress after an external book change', () => {
     open(); act(() => recordBookResult('en-02', 5, 5, []));
-    expect(screen.getByText('Проверено: 1 / 24')).toBeInTheDocument();
+    expect(screen.getByText('Проверено: 1 / 28')).toBeInTheDocument();
   });
 });

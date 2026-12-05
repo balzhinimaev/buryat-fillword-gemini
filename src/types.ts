@@ -76,6 +76,7 @@ export interface GameState {
   selectedLevelPack: string | null; // выбранный пакет уровней
   selectedEndlessLevel: number | null; // выбранный уровень в бесконечном режиме
   selectedWordId: string | null; // выбранное слово для детальной страницы
+  selectedBookPractice?: string;
   selectedBookChapter?: string | null; // выбранная глава самоучителя английского
   selectedTextbookUnit: string | null; // выбранный урок учебника
   selectedLoreId: string | null; // выбранная статья народного учебника
@@ -121,6 +122,8 @@ export type Screen =
   | 'adminWordReview' // Панель проверки слов носителем (админ/модератор)
   | 'textbook' // Учебник бурятского (учебный план)
   | 'textbookLesson' // Урок учебника
+  | 'bookAudio'
+  | 'courseGoal'
   | 'bookChapter' // Глава самоучителя английского
   | 'community' // Народный учебник: лента историй/фактов от сообщества
   | 'loreArticle' // Отдельная страница-статья народного учебника

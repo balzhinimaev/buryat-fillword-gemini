@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { progressOwner, readProgress, writeProgress, PROGRESS_OWNER_EVENT } from '../../services/progressStorage';
+import { englishBook } from '../../data/books/en-ru';
+import { parseGoal, type CourseGoal } from './mastery';
+import { parseApplied, type AppliedProgress } from './appliedProgress';
+import { parseB2, type B2Progress } from './b2/progress';
+import { guideFor, levelGuides, type StudyLevel } from './bookLevels';
 import { BOOK_PASS_RATIO } from './model';
 
 // Explicit course scope: no dependency on a stale active-course closure, no legacy migration.
@@ -16,13 +21,20 @@ export interface ChapterProgress {
   wrong?: string[];
 }
 export interface BookProgress {
+  goal?: CourseGoal;
+  b2?: B2Progress;
+  applied?: AppliedProgress;
   chapters: Record<string, ChapterProgress>;
   last?: string;
+  level?: StudyLevel;
+  lastByLevel?: Partial<Record<StudyLevel, string>>;
   font: number;
 }
 const memory = new Map<string, BookProgress>();
 const volatileOwners = new Set<string>();
-const empty = (): BookProgress => ({ chapters: {}, font: 18 });
+export const READING_FONT_SIZES = [14, 15, 16, 18, 20, 22] as const;
+const DEFAULT_READING_FONT = 15;
+const empty = (): BookProgress => ({ chapters: {}, font: DEFAULT_READING_FONT });
 export function readBookProgress(owner = progressOwner()): BookProgress {
   if (volatileOwners.has(owner)) return memory.get(owner) || empty();
   try {
@@ -53,8 +65,17 @@ export function readBookProgress(owner = progressOwner()): BookProgress {
         };
       }
     }
-    return { chapters, last: typeof data.last === 'string' ? data.last : undefined,
-      font: typeof data.font === 'number' && [16, 18, 20, 22].includes(data.font) ? data.font : 18 };
+    const goal = parseGoal(data.goal);
+    const applied = parseApplied(data.applied);
+    const b2 = parseB2(data.b2);
+    const level = guideFor(data.level)?.level;
+    const lastByLevel: Partial<Record<StudyLevel, string>> = {};
+    for (const guide of levelGuides) {
+      const id = data.lastByLevel?.[guide.level] ?? data.last;
+      if (id && guide.chapters.some(ch => ch.id === id)) lastByLevel[guide.level] = id;
+    }
+    return { chapters, level, lastByLevel, ...(b2 ? { b2 } : {}), ...(applied ? { applied } : {}), ...(goal ? { goal } : {}), last: typeof data.last === 'string' ? data.last : undefined,
+      font: READING_FONT_SIZES.find(size => size === data.font) ?? DEFAULT_READING_FONT };
   } catch { return memory.get(owner) || empty(); }
 }
 export function saveBookProgress(update: (current: BookProgress) => BookProgress, owner = progressOwner()): boolean {
@@ -71,7 +92,7 @@ export function recordBookResult(id: string, correct: number, total: number, wro
       latest: correct / total, wrong } } }), owner);
 }
 export function recordPracticeResult(id: string, setId: string, correct: number, total: number, wrong: string[], owner = progressOwner()): boolean {
-  if (!/^en-(0[1-9]|1[0-9]|2[0-4])$/.test(id) || ![`${id}-practice`, `${id}-mixed`].includes(setId)
+  if (!englishBook.chapters.find(ch => ch.id === id)?.practice?.some(set => set.id === setId)
     || !Number.isInteger(total) || !Number.isInteger(correct) || total <= 0 || correct < 0 || correct > total) return false;
   return saveBookProgress(current => {
     const chapter = current.chapters[id] || {};

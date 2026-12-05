@@ -1,3 +1,4 @@
+import { courseLessonText } from '../data/books/courseLessonText';
 import { completedLessons } from '../courses/progress';
 import { additionalCourse, courseTextbookTitle, activeCourseId } from '../courses/activeCourse';
 import { readProgress, writeProgress, progressOwner } from './courseStorage';
@@ -94,8 +95,8 @@ export function getTextbook(): TextbookData {
   const course = additionalCourse();
   if (course) return { version: 1, title: courseTextbookTitle(), units: course.lessons.map(lesson => ({
     slug: lesson.id, title: lesson.title, goal: `Изучить слова по теме «${lesson.title}»`,
-    intro: lesson.note, vocab: lesson.words.map(w => ({ bur: w.text, ru: w.ru })),
-    phrases: [], grammar: null, tip: 'Изучи карточки, проверь себя и закрепи слова в филворде.',
+    intro: courseLessonText(course, lesson).intro, vocab: lesson.words.map(w => ({ bur: w.text, ru: w.ru })),
+    phrases: courseLessonText(course, lesson).phrases.map(([bur, ru]) => ({ bur, ru })), grammar: null, tip: 'Изучи карточки, проверь себя и закрепи слова в филворде.',
     practiceSlugs: [lesson.id],
   })) };
   return bundled as TextbookData;
@@ -137,6 +138,16 @@ export function markTheoryRead(slug: string, read = true): void {
 
 export function getQuizBest(slug: string): { correct: number; total: number } | null {
   return loadProgress()[slug]?.quizBest ?? null;
+}
+
+/** Passed vocabulary quizzes, including older records that only have a best score. */
+export function passedTextbookQuizzes(slugs: string[]): Set<string> {
+  const progress = loadProgress();
+  return new Set(slugs.filter(slug => {
+    const unit = progress[slug];
+    const best = unit?.quizBest;
+    return unit?.quizPassedAt || (best && best.total > 0 && best.correct / best.total >= QUIZ_PASS_RATIO);
+  }));
 }
 
 /** сохраняет результат квиза; лучший результат не ухудшается */

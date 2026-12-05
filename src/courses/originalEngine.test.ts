@@ -23,7 +23,7 @@ it('preserves the original Buryat curriculum, downloaded campaigns and exact sto
   markTheoryRead(before.units[0].slug);
   const saved = readProgress('offline_campaign_levels');
   chooseCourse('en-ru'); markTheoryRead('home');
-  expect(getAllWords()).toHaveLength(48);
+  expect(getAllWords()).toHaveLength(120);
   expect(offlineGetCampaignOverview().earnedStars).toBe(0);
   chooseCourse('bua-ru');
   expect(getTextbook()).toEqual(before);
@@ -38,7 +38,11 @@ it('preserves the original Buryat curriculum, downloaded campaigns and exact sto
 it.each([czechCourse, englishCourse])('uses original textbook, quiz, stars and daily/level modes for $title without Buryat API calls', async course => {
   chooseCourse(course.id as 'cs-ru' | 'en-ru');
   const textbook = getTextbook();
-  expect(textbook.units).toHaveLength(8);
+  expect(textbook.units).toHaveLength(course.lessons.length);
+  for (const unit of textbook.units) {
+    const linked = await api.getCampaignLevel(unit.practiceSlugs[0]);
+    expect(linked.slug).toBe(unit.slug);
+  }
   const unit = textbook.units[0];
   expect(buildQuiz(unit)).toHaveLength(6);
   markTheoryRead(unit.slug); saveQuizResult(unit.slug, 6, 6);

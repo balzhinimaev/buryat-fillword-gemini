@@ -74,7 +74,8 @@ export default function CourseHub({ activeId, onClose, onEnter }: Props) {
               <p className={cn('mt-3 text-sm leading-relaxed', styles.buttons.text.secondary)}>{c.description}</p>
               <div className={cn('mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs', styles.buttons.text.muted)}>
                 {plan && <span>{plan.minutes} мин. за занятие</span>}
-                {content && <span>{plan ? `Филлворды: ${finished} / ${content.lessons.length}` : `${content.lessons.length} уроков для старта`}</span>}
+                {c.id === 'en-ru' && <span>Самоучитель и аудиомастерская</span>}
+                {content && c.id !== 'en-ru' && <span>{plan ? `Филлворды: ${finished} / ${content.lessons.length}` : `${content.lessons.length} уроков для старта`}</span>}
                 {!content && <span>Уроки и филлворды</span>}
               </div>
               {plan?.conflict && <p className="mt-2 text-xs text-amber-600">Проверь изменения учебного плана</p>}
@@ -111,7 +112,7 @@ function CourseDetails({ id, activeId, profile, onSave, onStart, onAccept }: { i
       <p className={cn('mt-3 text-xs', styles.buttons.text.muted)}>Объяснения на русском{content ? ` · ${content.lessons.length} уроков · ${content.lessons.flatMap(l => l.words).length} слов` : ''}</p>
       <details className={cn('mt-4 border-t border-b py-1', styles.buttons.card.border)}>
         <summary className={cn('min-h-11 cursor-pointer flex items-center justify-between text-sm font-semibold', focus)}>Что внутри курса<ChevronRight size={16} aria-hidden /></summary>
-        <p className={cn('text-sm leading-relaxed py-2', styles.buttons.text.secondary)}>Учебник, карточки, филлворды и проверка знаний. Играть можно и отдельно от уроков.</p>
+        <p className={cn('text-sm leading-relaxed py-2', styles.buttons.text.secondary)}>{id === 'en-ru' ? 'В каждой главе есть правила, примеры и самопроверка. В аудиомастерской можно озвучить пример или свой текст, выбрать темп и скачать запись. Для работы со словами доступны отдельные уроки.' : 'Учебник, карточки, филлворды и проверка знаний. Играть можно и отдельно от уроков.'}</p>
         {content && <ol className={cn('pb-3 grid sm:grid-cols-2 gap-2 text-sm list-decimal list-inside', styles.buttons.text.secondary)}>{content.lessons.map(l => <li key={l.id}>{l.title}</li>)}</ol>}
         <p className={cn('text-xs pb-3', styles.buttons.text.muted)}>{course.letterNote}</p>
       </details>
@@ -121,8 +122,8 @@ function CourseDetails({ id, activeId, profile, onSave, onStart, onAccept }: { i
         <h2 id="course-plan-title" className="text-lg font-semibold tracking-tight">Мой учебный план</h2>
       </div>
       <div className="course-plan-goal relative mt-5">
-        <label htmlFor="course-plan-goal" className={cn('text-xs', styles.buttons.text.muted)}>Моя цель</label>
-        <select id="course-plan-goal" aria-label="Зачем изучаю язык" value={goal} onChange={e => setDraft({ minutes, goal: e.target.value as CoursePlan['goal'] })}
+        <label htmlFor="course-plan-goal" className={cn('text-xs', styles.buttons.text.muted)}>Зачем изучаю язык</label>
+        <select id="course-plan-goal" value={goal} onChange={e => setDraft({ minutes, goal: e.target.value as CoursePlan['goal'] })}
           className={cn('block w-full min-h-11 appearance-none bg-transparent pr-6 text-sm font-semibold outline-none rounded-lg focus-visible:ring-2 focus-visible:ring-emerald-500', styles.buttons.text.primary)}>
           {Object.entries(goalLabels).map(([value, label]) => <option key={value} value={value} className="ui-card ui-text">{label}</option>)}
         </select>
@@ -142,7 +143,7 @@ function CourseDetails({ id, activeId, profile, onSave, onStart, onAccept }: { i
       </fieldset>
       <details className={cn('mt-3 text-xs leading-relaxed', styles.buttons.text.muted)}>
         <summary className={cn('min-h-11 flex items-center gap-1 cursor-pointer', focus)}>Без таймера и обязательной нормы<ChevronDown size={12} aria-hidden /></summary>
-        <p className="pb-2">Длительность — ориентир для занятия. Цель сохраняется в плане; программа пока одинаковая для всех целей.</p>
+        <p className="pb-2">Длительность — ориентир для занятия. Темы курса одинаковы для всех вариантов.</p>
       </details>
       {saved?.conflict && <div role="alert" className="mt-4 text-sm"><p>На другом устройстве сохранён план: {GOALS[saved.conflict.goal]}, {saved.conflict.minutes} мин. Старый план не перезаписан.</p><button type="button" onClick={() => { onAccept(); setDraft(undefined); }} className={cn('min-h-11 underline underline-offset-4', focus)}>Принять план с другого устройства</button></div>}
       <div className="mt-2 space-y-1">

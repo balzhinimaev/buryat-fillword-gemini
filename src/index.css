@@ -318,3 +318,21 @@ body { background: var(--app-bg); }
 .course-plan-radio:focus-visible + .course-plan-time { outline: 2px solid var(--app-accent); outline-offset: 3px; }
 .course-plan-start { background: var(--app-action); }
 .course-plan-start:hover { background: var(--app-action-hover); }
+
+.english-study-launch { display: grid; gap: .65rem; }
+.english-study-launch button {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: 1rem; text-align: left; padding: 1rem 1.25rem; border-radius: 16px;
+}
+.english-study-launch button > svg:first-child { box-sizing: content-box; padding: .6rem; border: 1px solid currentColor; border-radius: 12px; }
+.english-study-launch strong, .english-study-launch small { display: block; }
+.english-study-launch strong { font-size: 1.1rem; line-height: 1.25; }
+.english-study-launch small { font-size: .82rem; margin-top: .3rem; line-height: 1.4; }
+.english-study-book { background: #254c3d; color: #fffdf3; }
+.english-study-launch .english-study-book { padding-block: 1.35rem; }
+.english-study-book strong { font: 500 clamp(1.35rem, 3.5vw, 1.8rem)/1.15 Georgia, serif; }
+.english-study-book small { color: #d7e6d8; }
+.english-study-audio { background: var(--ui-soft); color: var(--ui-accent); border: 1px solid var(--ui-line); }
+@media (max-width: 380px) {
+  .english-study-launch button { padding-inline: .85rem; gap: .65rem; }
+}

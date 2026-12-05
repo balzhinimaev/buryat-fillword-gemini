@@ -503,6 +503,8 @@ export default function App() {
         return <LeaderboardScreen store={store} />;
       case 'textbook':
         return activeCourseId() === 'en-ru' ? <EnglishBookScreen store={store} /> : <TextbookScreen store={store} />;
+      case 'bookAudio':
+      case 'courseGoal':
       case 'bookChapter':
         return <EnglishBookScreen store={store} />;
       case 'textbookLesson':

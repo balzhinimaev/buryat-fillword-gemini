@@ -4,7 +4,7 @@ import { additionalCourse, courseTitle, isAdditionalCourse } from '../courses/ac
 import { completedLessons, syncCourseProgress } from '../courses/progress';
 import ReviewPractice from '../courses/ReviewPractice';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BarChart3, BookOpen, CheckCircle2, Flame, GraduationCap, Heart, HelpCircle, Home, MessageCircle, Play, RotateCcw, Settings, Shield, Star, Trophy, UserRound } from 'lucide-react';
+import { ArrowRight, AudioLines, BarChart3, BookOpen, CheckCircle2, Flame, GraduationCap, Heart, HelpCircle, Home, MessageCircle, Play, RotateCcw, Settings, Shield, Star, Trophy, UserRound } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { GameStore } from '../store/gameStore';
 import { useTheme } from '../theme/ThemeContext';
@@ -29,6 +29,7 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
   const { state, navigate } = store;
   const { stats } = state;
   const course = additionalCourse();
+  const english = course?.id === 'en-ru';
   const [spacedReview, setSpacedReview] = useState(false);
   const [syncStatus, setSyncStatus] = useState('');
   const { themeId, isDark } = useTheme();
@@ -126,7 +127,7 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
       <div className="w-full max-w-2xl mx-auto px-4 sm:px-6" style={{ paddingTop: '1.75rem' }}>
         <header className="flex items-center justify-between gap-3 mb-6">
           <div className="min-w-0">
-            <p className={cn('text-xs font-medium tracking-wide', styles.title.secondary)}>{courseTitle()} · Филлворд</p>
+            <p className={cn('text-xs font-medium tracking-wide', styles.title.secondary)}>{courseTitle()} · {english ? 'Самоучитель' : 'Филлворд'}</p>
             <h1 className={cn('text-[28px] sm:text-[32px] font-semibold tracking-tight mt-1', styles.title.primary)}>Сегодня</h1>
           </div>
           <div className="flex gap-2 shrink-0">
@@ -139,6 +140,18 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
         </header>
         <main className="space-y-6">
           <section aria-label="Следующее занятие">
+            {english ? <div className="english-study-launch">
+              <button type="button" className={cn('english-study-book', focus)} onClick={() => navigate('textbook')}>
+                <BookOpen size={25} aria-hidden />
+                <span><strong>Открыть самоучитель</strong><small>Главы и практика по уровням A1–B2</small></span>
+                <ArrowRight size={20} aria-hidden />
+              </button>
+              <button type="button" className={cn('english-study-audio', focus)} onClick={() => navigate('bookAudio')}>
+                <AudioLines size={25} aria-hidden />
+                <span><strong>Создать аудио</strong><small>Озвучь пример из книги или свою фразу</small></span>
+                <ArrowRight size={20} aria-hidden />
+              </button>
+            </div> : <>
             <p className={cn('text-sm mb-3', styles.buttons.text.secondary)}>Несколько минут — ещё один шаг в изучении языка.</p>
             <button type="button" onClick={continueLearning} className={cn('lesson-hero w-full rounded-[24px] p-6 sm:p-7 text-left text-white relative overflow-hidden', styles.buttons.play.gradient, focus)}>
               <svg aria-hidden="true" viewBox="0 0 120 120" className="hero-pattern absolute -right-4 -top-4 w-32 h-32 text-white/[0.07] pointer-events-none"><path d="M10 10h100v100H10zM43 10v100M77 10v100M10 43h100M10 77h100" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M27 27h66M27 60h33M60 60v33" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" /></svg>
@@ -150,6 +163,7 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
               <p className={cn('text-xs', styles.buttons.text.muted)}>{OFFLINE ? 'Можно играть без интернета' : 'Занимайся в своём темпе'}</p>
 
             </div>
+            </>}
           </section>
 
           <section aria-label="План на сегодня" className={cn(card, 'p-4 sm:p-5')}>
@@ -166,11 +180,11 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
           <section aria-label="Занятия и игры" className="space-y-3">
             <h2 className={cn('font-semibold', styles.buttons.text.primary)}>Выбери занятие</h2>
             <div className="grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => navigate('textbook')} className={cn(card, focus, 'learning-action p-4 sm:p-5 text-left')}>
-                <span className="learning-icon"><GraduationCap size={22} className={styles.title.secondary} aria-hidden /></span>
-                <span className={cn('block font-semibold mt-3', styles.buttons.text.primary)}>{course?.id === 'en-ru' ? 'Самоучитель' : 'Учебник'}</span>
-                <span className={cn('block text-sm mt-1', styles.buttons.text.secondary)}>{course?.id === 'en-ru' ? 'Правила, таблицы и практика' : 'Карточки и практика'}</span>
-                <span className={cn('block text-xs mt-2', styles.buttons.text.muted)}>{course?.id === 'en-ru' ? 'Книга + восемь уроков слов' : `Пройдено ${progress.done} из ${progress.total} уроков`}</span>
+              <button type="button" onClick={() => navigate(english ? 'courseGoal' : 'textbook')} className={cn(card, focus, 'learning-action p-4 sm:p-5 text-left')}>
+                <span className="learning-icon">{english ? <BarChart3 size={22} className={styles.title.secondary} aria-hidden /> : <GraduationCap size={22} className={styles.title.secondary} aria-hidden />}</span>
+                <span className={cn('block font-semibold mt-3', styles.buttons.text.primary)}>{english ? 'Мой прогресс' : 'Учебник'}</span>
+                <span className={cn('block text-sm mt-1', styles.buttons.text.secondary)}>{english ? 'Главы, проверки и зачёты' : 'Карточки и практика'}</span>
+                {!english && <span className={cn('block text-xs mt-2', styles.buttons.text.muted)}>Пройдено {progress.done} из {progress.total} уроков</span>}
                 {course?.id !== 'en-ru' && <div role="progressbar" aria-label="Прогресс учебника" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done} className={cn('mt-3 h-1.5 rounded-full overflow-hidden', styles.statsCard.progressTrack)}><div className={cn('h-full rounded-full', styles.statsCard.progressFill)} style={{ width: `${progress.total ? progress.done / progress.total * 100 : 0}%` }} /></div>}
               </button>
               <button type="button" aria-label="Выбрать тип игры" onClick={() => navigate('gameCatalog')} className={cn(card, focus, 'learning-action p-4 sm:p-5 text-left')}>
@@ -181,6 +195,7 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
               </button>
             </div>
             <div className={cn(card, 'p-2')}>
+              {english && hasResume && secondary('Продолжить игру', Play, continueLearning, resumeTitle)}
               {mistakes > 0
                 ? secondary('Повторить трудные слова', RotateCcw, () => setReviewOpen(true), `На повторение: ${mistakes}. Без таймера.`)
                 : <p className={cn('p-3 text-sm', styles.buttons.text.muted)}>Здесь появятся слова для повторения после проверки знаний.</p>}

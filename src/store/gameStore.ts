@@ -299,13 +299,14 @@ export const useGameStore = () => {
     }));
   }, []);
 
-  const navigateToBookChapter = useCallback((id: string) => {
+  const navigateToBookChapter = useCallback((id: string, practice?: string) => {
     setState(prev => ({
       ...prev,
       screenHistory: prev.currentScreen === 'bookChapter'
         ? prev.screenHistory
         : [...prev.screenHistory, prev.currentScreen],
       selectedBookChapter: id,
+      selectedBookPractice: practice,
       currentScreen: 'bookChapter' as Screen,
     }));
   }, []);

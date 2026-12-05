@@ -7,9 +7,9 @@ import { readDraft, writeDraft, draftBoard } from './draft';
 import { apiRequest } from '../services/api';
 vi.mock('../services/api', () => ({ apiRequest: vi.fn() }));
 beforeEach(() => { localStorage.clear(); vi.clearAllMocks(); });
-it('has 48 unique English words in eight Russian-language lessons', () => {
+it('has 120 unique game words in twenty English lessons', () => {
  const words=englishCourse.lessons.flatMap(l=>l.words);
- expect(words).toHaveLength(48); expect(new Set(words.map(w=>w.text)).size).toBe(48);
+ expect(englishCourse.lessons).toHaveLength(20); expect(words).toHaveLength(120); expect(new Set(words.map(w=>w.text)).size).toBe(120);
  expect(courseLetters('chair','en')).toEqual(['C','H','A','I','R']);
  expect(courseLetters('chléb','cs')).toEqual(['CH','L','É','B']);
  for(const lesson of englishCourse.lessons) for(let i=0;i<10;i++) {
