@@ -5,6 +5,9 @@ import { chooseCourse, completedLessons } from '../courses/progress';
 import { englishCourse } from '../courses/english';
 import { fillwordChapters, fillwordModules, fillwordPuzzles } from '../courses/englishFillwords';
 import { englishBook } from '../data/books/en-ru';
+import { writeDraft } from '../courses/draft';
+import { generateFillwordBoard } from '../courses/fillwordBoard';
+import { writeProgress } from '../services/courseStorage';
 import { readClassicDraft, saveClassicDraft } from '../courses/classicDraft';
 import { offlineGetCampaignLevel, offlineGetCampaignOverview, offlineStartCampaignLevel, offlineSubmitCampaignLevel } from '../services/offlineCampaign';
 import EnglishFillwords from './EnglishFillwords';
@@ -168,4 +171,41 @@ it('resumes an already started board from the earlier generator with its found w
   saveClassicDraft('greetings', previousBoard, found, 24);
   expect(offlineGetCampaignLevel('greetings').grid).toEqual(previousBoard.grid);
   expect(readClassicDraft('greetings')).toMatchObject({ board: previousBoard, found, time: 24 });
+});
+
+it.each(['classic', 'seed'])('carries only retained spellings into an updated %s board', format => {
+  const lesson = englishCourse.lessons.find(item => item.id === 'city')!;
+  const oldWords = [['city', 'город'], ['street', 'улица'], ['school', 'школа'], ['bridge', 'мост'], ['train', 'поезд'], ['park', 'парк']]
+    .map(([text, ru], i) => ({ id: 'city-' + (i + 1), text, ru }));
+  if (format === 'classic') {
+    const board = generateFillwordBoard(oldWords.map(w => ({ bur: w.text.toUpperCase(), ru: w.ru })), Array.from);
+    writeProgress('classic-campaign-draft:city', JSON.stringify({
+      content: JSON.stringify(oldWords), board, found: ['PARK', 'TRAIN'], time: 23,
+    }));
+  } else {
+    writeDraft({ ...lesson, words: oldWords }, 42, ['city-6', 'city-5'], 'guest', englishCourse);
+  }
+  writeProgress('offline_campaign_levels', JSON.stringify({ city: { stars: 2, attempts: 1 } }));
+  const level = offlineGetCampaignLevel('city');
+  expect(level.words.map(w => w.bur)).toContain('STATION');
+  expect(level.words.map(w => w.bur)).not.toContain('TRAIN');
+  expect(level.currentStars).toBe(2);
+  expect(readClassicDraft('city')).toMatchObject({ found: ['PARK'], time: format === 'classic' ? 23 : 0 });
+  expect(offlineGetCampaignLevel('city').grid).toEqual(level.grid);
+  const session = offlineStartCampaignLevel('city');
+  expect(offlineSubmitCampaignLevel('city', {
+    sessionId: session.sessionId, timeSeconds: 30, foundWords: level.words.map(w => w.bur),
+  }).earnedStars).toBe(3);
+  expect(readClassicDraft('city')).toBeNull();
+});
+
+it('shows existing headline stars under publication and a separate on-site reporting puzzle', () => {
+  writeProgress('offline_campaign_levels', JSON.stringify({ 'write-headline': { stars: 3, attempts: 1 } }));
+  const groups = offlineGetCampaignOverview().modules!;
+  const reporting = groups.find(module => module.id === 'reporting')!;
+  const editing = groups.find(module => module.id === 'editing')!;
+  expect(reporting.levels.map(l => l.slug)).toEqual(['interview-witness', 'report-from-scene']);
+  expect(editing.levels.find(l => l.slug === 'write-headline')?.earnedStars).toBe(3);
+  expect(reporting.earnedStars).toBe(0);
+  expect(editing.earnedStars).toBe(3);
 });

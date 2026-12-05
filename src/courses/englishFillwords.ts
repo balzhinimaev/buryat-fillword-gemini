@@ -68,7 +68,7 @@ export const fillwordChapters: FillwordChapter[] = [
       ]),
     ] },
   ] },
-  { id: 'getting-dressed', level: 'A1', title: 'Что надеть', modules: [
+  { id: 'getting-dressed', level: 'A1', title: 'Одежда и внешность', modules: [
     { id: 'wardrobe', title: 'Гардероб', bookChapters: [3, 5], puzzles: [
       puzzle('cold-weather', 'Одеться в холодный день', [
         ['scarf', 'шарф'], ['gloves', 'перчатки'], ['boots', 'сапоги'],
@@ -374,9 +374,10 @@ export const fillwordChapters: FillwordChapter[] = [
       ]),
     ] },
     { id: 'moving', title: 'Переезд', bookChapters: [17, 18], puzzles: [
-      puzzle('moving-boxes', 'Упаковать вещи для переезда', [
-        ['label', 'подписывать'], ['wrap', 'заворачивать'], ['tape', 'клейкая лента'],
-        ['box', 'коробка'], ['stack', 'складывать стопкой'], ['load', 'грузить'],
+      puzzle('moving-boxes', 'Погрузить вещи в фургон', [
+        ['lift', 'поднимать'], ['carry', 'нести'], ['load', 'грузить'],
+        ['stack', 'складывать стопкой'], ['steady', 'придерживать груз'], ['secure', 'закреплять груз'],
+        ['unload', 'разгружать'],
       ]),
       puzzle('handover-keys', 'Принять квартиру и ключи', [
         ['landlord', 'арендодатель'], ['tenant', 'арендатор'], ['meter', 'счётчик'],
@@ -527,10 +528,9 @@ export const fillwordChapters: FillwordChapter[] = [
         ['sequence', 'последовательность'], ['quote', 'цитата'], ['detail', 'подробность'],
         ['observe', 'наблюдать'],
       ]),
-      puzzle('write-headline', 'Подобрать точный заголовок', [
-        ['headline', 'заголовок'], ['angle', 'ракурс подачи'], ['concise', 'лаконичный'],
-        ['wording', 'формулировка'], ['mislead', 'вводить в заблуждение'], ['emphasis', 'акцент'],
-        ['capture', 'передавать суть'],
+      puzzle('report-from-scene', 'Описать обстановку на месте события', [
+        ['scene', 'место события'], ['onlooker', 'наблюдатель'], ['surroundings', 'окружение'],
+        ['landmark', 'ориентир'], ['nearby', 'поблизости'], ['atmosphere', 'атмосфера'],
       ]),
     ] },
     { id: 'editing', title: 'Выпуск материала', bookChapters: [25, 28], puzzles: [
@@ -538,6 +538,11 @@ export const fillwordChapters: FillwordChapter[] = [
         ['revise', 'перерабатывать'], ['omit', 'опускать'], ['redundant', 'избыточный'],
         ['paragraph', 'абзац'], ['coherent', 'связный'], ['proofread', 'вычитывать'],
         ['edit', 'редактировать'],
+      ]),
+      puzzle('write-headline', 'Подобрать точный заголовок', [
+        ['headline', 'заголовок'], ['angle', 'ракурс подачи'], ['concise', 'лаконичный'],
+        ['wording', 'формулировка'], ['mislead', 'вводить в заблуждение'], ['emphasis', 'акцент'],
+        ['capture', 'передавать суть'],
       ]),
       puzzle('issue-correction', 'Опубликовать исправление', [
         ['correction', 'исправление'], ['inaccurate', 'неточный'], ['retract', 'отзывать'],

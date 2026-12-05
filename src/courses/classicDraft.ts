@@ -1,7 +1,9 @@
 import { fillwordPuzzles } from './englishFillwords';
-import { additionalCourse } from './activeCourse';
+import { generateFillwordBoard } from './fillwordBoard';
+import type { CourseLesson } from './model';
+import { additionalCourse, courseLetters } from './activeCourse';
 import { readProgress, writeProgress } from '../services/courseStorage';
-import { draftBoard, readDraft, clearDraft } from './draft';
+import { draftBoard, parseDraftWords, readSavedDraft, clearDraft } from './draft';
 import { progressOwner } from '../services/progressStorage';
 import type { GameState } from '../gameEngine';
 
@@ -11,6 +13,15 @@ function lessonFor(slug: string) {
   const course = additionalCourse();
   return (course?.id === 'en-ru' ? fillwordPuzzles : course?.lessons)?.find(lesson => lesson.id === slug);
 }
+// Keep earned words by spelling: numeric IDs in older lessons can be reassigned to new vocabulary.
+function rebuildEnglishDraft(lesson: CourseLesson, previouslyFound: string[], time: number): ClassicDraft | null {
+  const words = lesson.words.map(w => ({ bur: w.text.toUpperCase(), ru: w.ru }));
+  const found = words.filter(w => previouslyFound.includes(w.bur)).map(w => w.bur);
+  if (found.length === words.length) return null;
+  const draft = { board: generateFillwordBoard(words, courseLetters), found, time, content: JSON.stringify(lesson.words) };
+  writeProgress(key(lesson.id), JSON.stringify(draft));
+  return draft;
+}
 export function readClassicDraft(slug: string): ClassicDraft | null {
   const course = additionalCourse();
   const lesson = lessonFor(slug);
@@ -19,12 +30,20 @@ export function readClassicDraft(slug: string): ClassicDraft | null {
   try {
     const raw = JSON.parse(readProgress(key(slug)) || 'null') as ClassicDraft | null;
     if (raw && raw.content === content && validDraft(raw, lesson.words.map(w => w.text.toUpperCase()))) return raw;
-    // One-way bridge: the old generator is used only to recover an existing board.
-    const legacy = readDraft(lesson, course);
-    if (!legacy || legacy.found.length === lesson.words.length) return null;
+    if (course.id === 'en-ru' && raw && raw.content !== content) {
+      const previousWords = parseDraftWords(raw.content);
+      if (previousWords && validDraft(raw, previousWords.map(w => w.text.toUpperCase()))) {
+        return rebuildEnglishDraft(lesson, raw.found, raw.time);
+      }
+    }
+    const saved = readSavedDraft(lesson, course);
+    if (!saved || saved.draft.found.length === saved.words.length) return null;
+    const { draft: legacy, words } = saved;
+    const found = words.filter(w => legacy.found.includes(w.id)).map(w => w.text.toUpperCase());
+    if (legacy.content !== content) return course.id === 'en-ru' ? rebuildEnglishDraft(lesson, found, 0) : null;
+    // The old generator is used only to recover an existing board.
     const board = draftBoard(lesson, legacy.seed, course, legacy.version);
-    const draft: ClassicDraft = { content, time: 0,
-      found: lesson.words.filter(w => legacy.found.includes(w.id)).map(w => w.text.toUpperCase()),
+    const draft: ClassicDraft = { content, time: 0, found,
       board: { size: board.size, grid: board.grid, placedWords: board.words.map(p => ({
         word: { bur: p.word.text.toUpperCase(), ru: p.word.ru }, path: p.path,
       })) } };

@@ -19,7 +19,7 @@ const englishText: Record<string, LessonText> = {
     phrases: [],
   },
   city: {
-    intro: 'City — город, street — улица. Не угадывайте английское произношение только по буквам: написание и звучание могут заметно различаться. Используйте озвучку, если она доступна.',
+    intro: 'Найдите на карте улицу (street), мост (bridge) и станцию (station). Слово library означает «библиотека».',
     phrases: [],
   },
   nature: {
@@ -27,7 +27,7 @@ const englishText: Record<string, LessonText> = {
     phrases: [],
   },
   animals: {
-    intro: 'Здесь названия животных даны в единственном числе. Cat — кошка или кот, dog — собака. Перевод помогает понять значение, но не заменяет звучание слова.',
+    intro: 'На ферме можно увидеть овцу (sheep), козу (goat) и курицу (hen). У слова sheep одна форма для одного и нескольких животных — one sheep, two sheep.',
     phrases: [],
   },
   time: {
