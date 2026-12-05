@@ -1,3 +1,4 @@
+import { fillwordPuzzles } from './englishFillwords';
 import { additionalCourse } from './activeCourse';
 import { readProgress, writeProgress } from '../services/courseStorage';
 import { draftBoard, readDraft, clearDraft } from './draft';
@@ -6,7 +7,10 @@ import type { GameState } from '../gameEngine';
 
 export interface ClassicDraft { board: GameState; found: string[]; time: number; content: string }
 const key = (slug: string) => `classic-campaign-draft:${slug}`;
-function lessonFor(slug: string) { return additionalCourse()?.lessons.find(l => l.id === slug); }
+function lessonFor(slug: string) {
+  const course = additionalCourse();
+  return (course?.id === 'en-ru' ? fillwordPuzzles : course?.lessons)?.find(lesson => lesson.id === slug);
+}
 export function readClassicDraft(slug: string): ClassicDraft | null {
   const course = additionalCourse();
   const lesson = lessonFor(slug);

@@ -1465,6 +1465,7 @@ ${levelInfo}
     time,
   ]);
 
+  const fromFillwordModule = state.screenHistory?.at(-1) === 'fillwordTopics';
   const handleBack = useCallback((entrypoint: 'header_back' | 'error_back' | 'win_back' = 'header_back') => {
     if (isDailyMode) {
       trackDailyAbandonedIfNeeded(entrypoint);
@@ -2583,7 +2584,7 @@ ${levelInfo}
                         styles.winModal.backLink.textHover
                       )}
                     >
-                      ← {isDailyMode ? 'К выбору режима' : isEndlessMode ? 'К списку уровней' : 'К категориям'}
+                      ← {isDailyMode ? 'К выбору режима' : isEndlessMode ? 'К списку уровней' : fromFillwordModule ? 'К филлвордам модуля' : 'К категориям'}
                     </button>
                   </motion.div>
                   </div>
@@ -2650,13 +2651,13 @@ ${levelInfo}
 
                         return (
                           <button
-                            onClick={() => replaceScreen('levels')}
+                            onClick={() => fromFillwordModule ? goBack() : replaceScreen('levels')}
                             className={cn(
                               "w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all duration-200",
                               `${styles.winModal.nextLevelButton.enabled} ${styles.winModal.nextLevelButton.enabledShadow} hover:scale-[1.02] active:scale-[0.98]`
                             )}
                           >
-                            <span>К списку уровней</span>
+                            <span>{fromFillwordModule ? 'К филлвордам модуля' : 'К списку уровней'}</span>
                             <ChevronRight size={18} />
                           </button>
                         );

@@ -1,10 +1,11 @@
 import { nextLearningUnit, nextLearningStep } from '../utils/learningNavigation';
+import { fillwordPuzzles } from '../courses/englishFillwords';
 import { readClassicDraft } from '../courses/classicDraft';
 import { additionalCourse, courseTitle, isAdditionalCourse } from '../courses/activeCourse';
 import { completedLessons, syncCourseProgress } from '../courses/progress';
 import ReviewPractice from '../courses/ReviewPractice';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, AudioLines, BarChart3, BookOpen, CheckCircle2, Flame, GraduationCap, Heart, HelpCircle, Home, MessageCircle, Play, RotateCcw, Settings, Shield, Star, Trophy, UserRound } from 'lucide-react';
+import { ArrowRight, AudioLines, Grid3X3, BarChart3, BookOpen, CheckCircle2, Flame, GraduationCap, Heart, HelpCircle, Home, MessageCircle, Play, RotateCcw, Settings, Shield, Star, Trophy, UserRound } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { GameStore } from '../store/gameStore';
 import { useTheme } from '../theme/ThemeContext';
@@ -92,10 +93,11 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
   const lastActive = (isAdditionalCourse() ? undefined : auth.user)?.streak?.lastActiveDate ?? stats.lastPlayedDate;
   const goalDone = Boolean(lastActive && localDate(lastActive) === today);
   const first = !state.settings.hasSeenHowTo;
-  const savedLesson = course?.lessons.find(l => readClassicDraft(l.id));
+  const playable = english ? fillwordPuzzles : course?.lessons;
+  const savedLesson = playable?.find(l => readClassicDraft(l.id));
   const resumeSlug = state.campaignResumeSlug ?? savedLesson?.id;
   const hasResume = Boolean(resumeSlug);
-  const resumeTitle = course?.lessons.find(l => l.id === resumeSlug)?.title;
+  const resumeTitle = playable?.find(l => l.id === resumeSlug)?.title;
   const allowDonate = !IS_VK_MINIAPP && !auth.isNewUser && (stars > 0 || streak > 0);
   const card = cn('learning-card rounded-2xl border', styles.buttons.card.background, styles.buttons.card.border);
   const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500';
@@ -149,6 +151,11 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
               <button type="button" className={cn('english-study-audio', focus)} onClick={() => navigate('bookAudio')}>
                 <AudioLines size={25} aria-hidden />
                 <span><strong>Создать аудио</strong><small>Озвучь пример из книги или свою фразу</small></span>
+                <ArrowRight size={20} aria-hidden />
+              </button>
+              <button type="button" className={cn('english-study-audio', focus)} onClick={() => navigate('levels')}>
+                <Grid3X3 size={25} aria-hidden />
+                <span><strong>Филлворды по главам</strong><small>Выбрать модуль и тему игры</small></span>
                 <ArrowRight size={20} aria-hidden />
               </button>
             </div> : <>

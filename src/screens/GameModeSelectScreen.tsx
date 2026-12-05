@@ -1,4 +1,4 @@
-import { courseTitle } from '../courses/activeCourse';
+import { activeCourseId, courseTitle } from '../courses/activeCourse';
 // src/screens/GameModeSelectScreen.tsx
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -43,6 +43,7 @@ const CHAPTER2_PREFERRED_SENTINEL = '__chapter2__';
 
 export const GameModeSelectScreen: React.FC<GameModeSelectScreenProps> = ({ store }) => {
   const { navigate, goBack, selectLevelPack, isPackUnlocked, getPackProgress, selectCategory, setCampaignResumeSlug, setCampaignLandingView, setCampaignPreferredModuleId, state } = store;
+  const english = activeCourseId() === 'en-ru';
   const { themeId, isDark } = useTheme();
   const styles = getMenuStyles(themeId);
 
@@ -486,7 +487,7 @@ export const GameModeSelectScreen: React.FC<GameModeSelectScreenProps> = ({ stor
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => {
-              if (resumeLevelSlug) {
+              if (!english && resumeLevelSlug) {
                 handleResumeFirstLevel();
                 return;
               }
@@ -517,13 +518,13 @@ export const GameModeSelectScreen: React.FC<GameModeSelectScreenProps> = ({ stor
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
-                  <h2 className="font-bold text-base text-white">Первая глава</h2>
+                  <h2 className="font-bold text-base text-white">{english ? 'Филлворды по главам' : 'Первая глава'}</h2>
                   <span className="px-1.5 py-px bg-white/15 rounded-full text-[11px] text-white/80">
-                    Базовый курс
+                    {english ? 'A1–B2' : 'Базовый курс'}
                   </span>
                 </div>
                 <p className="text-xs text-white/65 mb-1.5">
-                  Базовые темы: животные, еда, числа и другое
+                  {english ? 'Выберите главу, модуль и тему филлворда.' : 'Базовые темы: животные, еда, числа и другое'}
                 </p>
                 <div className="flex items-center gap-3 text-[11px] text-white/60">
                   <div className="flex items-center gap-1">
@@ -614,7 +615,7 @@ export const GameModeSelectScreen: React.FC<GameModeSelectScreenProps> = ({ stor
         )}
 
         {/* ═══════════════ Вторая глава — Countdown ═══════════════ */}
-        <motion.div
+        {!english && <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
@@ -730,7 +731,7 @@ export const GameModeSelectScreen: React.FC<GameModeSelectScreenProps> = ({ stor
               </div>}
             </div>
           </div>
-        </motion.div>
+        </motion.div>}
 
         {/* Разделитель */}
         <div className="flex items-center gap-4 px-2">

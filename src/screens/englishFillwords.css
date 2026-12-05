@@ -1,0 +1,13 @@
+.fillword-library { max-width: 56rem; min-height: 100dvh; margin: auto; padding: calc(1rem + env(safe-area-inset-top, 0px)) clamp(1rem, 4vw, 2rem) calc(2rem + env(safe-area-inset-bottom, 0px)); color: var(--app-text); }
+.fillword-back { display: inline-flex; gap: .55rem; align-items: center; min-height: 44px; color: var(--app-accent); font-weight: 600; }
+.fillword-path { color: var(--app-muted); font-size: .86rem; margin-top: 1.4rem; }
+.fillword-library h1 { margin: .25rem 0 1.5rem; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.14; font-weight: 700; }
+.fillword-library h2 { margin: 1.25rem 0 .6rem; font-size: 1rem; font-weight: 700; }
+.fillword-library section { margin-bottom: 1.3rem; }
+.fillword-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .65rem; }
+.fillword-choice { display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: .85rem; text-align: left; min-width: 0; padding: 1rem; border: 1px solid var(--app-border); border-radius: 1rem; background: var(--app-card); }
+.fillword-choice-icon { color: var(--app-accent); }
+.fillword-choice-text { min-width: 0; display: grid; gap: .25rem; }
+.fillword-choice-text strong { font-size: 1.04rem; line-height: 1.3; }
+.fillword-choice-text small { font-size: .83rem; color: var(--app-secondary); line-height: 1.45; }
+.fillword-stars { display: flex; align-items: center; gap: .35rem; margin-top: .2rem; font-size: .75rem; color: var(--app-accent); font-variant-numeric: tabular-nums; }

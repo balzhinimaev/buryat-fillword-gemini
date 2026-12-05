@@ -49,6 +49,7 @@ import { parseVkReturn, consumeWebVkReturn } from './services/vkAuth';
 const MainMenu = lazy(() => import('./courses/CourseMenu'));
 const GameCatalogScreen = lazy(() => import('./screens/GameCatalogScreen'));
 const GameModeSelectScreen = lazy(() => import('./screens/GameModeSelectScreen'));
+const EnglishFillwords = lazy(() => import('./screens/EnglishFillwords'));
 const LevelsScreen = lazy(() => import('./screens/LevelsScreen'));
 const LevelPackScreen = lazy(() => import('./screens/LevelPackScreen'));
 const GameScreen = lazy(() => import('./screens/GameScreen'));
@@ -487,7 +488,10 @@ export default function App() {
         return <GameCatalogScreen store={store} />;
       case 'gameMode':
         return <GameModeSelectScreen store={store} />;
+      case 'fillwordModules':
+      case 'fillwordTopics':
       case 'levels':
+        if (activeCourseId() === 'en-ru') return <EnglishFillwords store={store} />;
         return <LevelsScreen store={store} />;
       case 'levelPack':
         return <LevelPackScreen store={store} />;

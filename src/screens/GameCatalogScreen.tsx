@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Grid3X3, ListChecks } from 'lucide-react';
 import type { GameStore } from '../store/gameStore';
+import { activeCourseId } from '../courses/activeCourse';
 import { useBackButton } from '../hooks/useTelegram';
 import { useTheme } from '../theme/ThemeContext';
 import { getMenuStyles } from '../theme/menuStyles';
@@ -9,8 +10,9 @@ export default function GameCatalogScreen({ store }: { store: GameStore }) {
   const { themeId } = useTheme();
   const styles = getMenuStyles(themeId);
   useBackButton(() => store.goBack());
+  const english = activeCourseId() === 'en-ru';
   const games = [
-    { title: 'Филлворд', icon: Grid3X3, description: 'Находи слова на поле, соединяя соседние буквы.', detail: 'Главы, задание дня и наборы уровней', action: 'Выбрать режим', screen: 'gameMode' as const },
+    { title: 'Филлворд', icon: Grid3X3, description: 'Находи слова на поле, соединяя соседние буквы.', detail: english ? 'Главы, модули и тематические филлворды A1–B2' : 'Главы, задание дня и наборы уровней', action: english ? 'Выбрать главу' : 'Выбрать режим', screen: english ? 'levels' as const : 'gameMode' as const },
     { title: 'Викторина по урокам', icon: ListChecks, description: 'Выбирай правильные ответы и проверяй знание слов.', detail: 'Проверка знаний внутри выбранного урока', action: 'Выбрать урок', screen: 'textbook' as const },
   ];
   return <div className={cn('min-h-[100dvh] max-w-2xl mx-auto px-5 pb-10', styles.pageBackground)} style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top, 0px))' }}>

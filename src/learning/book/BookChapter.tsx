@@ -9,6 +9,7 @@ import { currentScenario, passedDetails } from './checkpoints';
 import { readingLessons } from '../../data/books/en-ru/reading';
 import { listeningLessons, milestones } from '../../data/books/en-ru/practical';
 import { chapterLevel, chaptersFor } from './bookLevels';
+import { fillwordChapters } from '../../courses/englishFillwords';
 import { chapterVocabulary } from './courseVocabulary';
 import { LevelCheckpoint, ListeningPractice, ReadingPractice } from './PracticalEnglish';
 import { BookUsagePanel } from './BookUsagePanel';
@@ -86,6 +87,13 @@ export function BookChapter({ chapter, store }: { chapter: Chapter; store: GameS
       <div className="book-reader-meta"><span>{chapter.sections.length} тем</span><span>{chapter.questions.length + (chapter.practice || []).reduce((sum, set) => sum + set.questions.length, 0)} заданий</span><span>Объяснения на русском</span></div>
     </div>
     <nav className="book-reading-route" aria-label="Маршрут главы"><button type="button" onClick={() => jump(chapter.sections[0].id)}><BookOpen size={18} aria-hidden="true" /><span><small>01 · Разобраться</small>Правила</span></button>{chapter.usage && <button type="button" aria-label="К диалогу ↓" onClick={() => jump(`${chapter.id}-usage`)}><MessageSquare size={18} aria-hidden="true" /><span><small>02 · Услышать смысл</small>Диалог</span></button>}<button type="button" aria-label="К проверке ↓" onClick={() => jump('practice-title')}><PenLine size={18} aria-hidden="true" /><span><small>03 · Закрепить</small>Практика</span></button></nav>
+    <section className="book-chapter-fillwords" aria-label="Модули с филлвордами">
+      <h2>Модули с филлвордами</h2><div>{fillwordChapters.flatMap(gameChapter => gameChapter.modules
+        .filter(module => module.bookChapters.includes(Number(chapter.id.slice(3))))
+        .map(module => <button key={module.id} type="button" className="book-button" onClick={() => store.openFillwordChapter(gameChapter.id, module.id)}>
+          {module.title}<ArrowUpRight size={15} aria-hidden="true" />
+        </button>))}</div>
+    </section>
     <div className="book-reader-tools">
       <span className="book-small">Размер текста</span>
       <button type="button" aria-label="Уменьшить текст" disabled={progress.font === READING_FONT_SIZES[0]} onClick={() => changeFont(-1)}>A−</button>

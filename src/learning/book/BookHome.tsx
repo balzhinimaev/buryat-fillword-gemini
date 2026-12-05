@@ -11,6 +11,7 @@ import { overall, b2Status, matchingUnits } from './b2/progress';
 import { PracticeHub } from './PracticeHub';
 import { courseMastery } from './mastery';
 import { chaptersFor, guideFor, levelGuides, readingStart, type StudyLevel } from './bookLevels';
+import { fillwordChapters } from '../../courses/englishFillwords';
 import { chapterVocabulary } from './courseVocabulary';
 import { BookLevelPicker } from './BookLevelPicker';
 import { BookTable } from './BookTable';
@@ -164,6 +165,12 @@ export function BookHome({ store }: { store: GameStore }) {
       <h3>{practiceChapter.title}</h3><PracticeHub key={`${practiceChapter.id}:${practiceSelection.set}`} chapter={practiceChapter} store={store} initialSet={practiceSelection.set} />
     </section>}
     {tab === 'words' && !terms.length && <section><div className="book-section-heading"><div><p className="book-eyebrow">От правила к слову</p><h2>{level ? 'Слова из глав ' + level : 'Слова и филлворды'}</h2></div><Layers3 size={25} aria-hidden="true" /></div><p className="book-muted book-small">Откройте тему, разберите полезные выражения и закрепите слова в квизе и филлворде.</p>
+      <section className="book-chapter-fillwords" aria-label="Филлворды по главам"><h3>Филлворды по главам</h3>
+        <div>{level ? fillwordChapters.filter(item => item.level === level).map(item =>
+          <button type="button" key={item.id} className="book-button" onClick={() => store.openFillwordChapter(item.id)}>{item.title}<ChevronRight size={16} aria-hidden="true" /></button>)
+          : <button type="button" className="book-button" onClick={() => store.navigate('levels')}>Выбрать главу для игры<ChevronRight size={16} aria-hidden="true" /></button>}</div>
+      </section>
+      <h3>Словарные уроки</h3>
       <div className="book-chapter-list book-word-list">{words.map((lesson, n) => <button type="button" className="book-chapter-card" key={lesson.id} onClick={() => store.navigateToTextbookUnit(lesson.id)}><span className="book-chapter-number">{String(n + 1).padStart(2, '0')}</span><span className="book-chapter-description"><strong>{lesson.title}</strong><span className="book-small book-muted">{lesson.words.length} слов · Карточки и игра</span></span><ChevronRight className="book-card-arrow" size={18} aria-hidden="true" /></button>)}</div></section>}
     <footer className="book-footer"><div className="book-footer-title"><span className="book-monogram" aria-hidden="true">EN</span><strong>Английский. В своём темпе.</strong></div><p>Место чтения, закладки и проверки сохраняются для текущего аккаунта в этом браузере или приложении. Автоматического переноса на другое устройство пока нет.</p>
       <details><summary>Об этой книге</summary><p>Авторский учебный материал с русскими объяснениями. Основные конструкции — от первых фраз до сложных тем B2. Чтение книги не заменяет слушание, разговор и обратную связь преподавателя.</p><p>Ориентиры программы и проверка правил: <a href="https://www.teachingenglish.org.uk/publications/case-studies-insights-and-research/british-council-eaquals-core-inventory-general" target="_blank" rel="noreferrer">British Council / EAQUALS</a>, <a href="https://dictionary.cambridge.org/grammar/british-grammar/" target="_blank" rel="noreferrer">Cambridge Grammar</a>. </p><p>Авторские записи синтезированы с Piper. Голоса обучены на <a href="https://keithito.com/LJ-Speech-Dataset/" target="_blank" rel="noreferrer">LJ Speech</a> и <a href="https://www.openslr.org/141/" target="_blank" rel="noreferrer">LibriTTS-R (Koizumi и соавторы)</a>, последний набор доступен по <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p></details>

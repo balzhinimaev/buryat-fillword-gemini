@@ -1,3 +1,4 @@
+import { fillwordChapters, fillwordModules } from '../courses/englishFillwords';
 import { courseLessonText } from '../data/books/courseLessonText';
 import { readClassicDraft, saveClassicDraft, clearClassicDraft } from '../courses/classicDraft';
 import { additionalCourse, courseGridRules, courseLetters } from '../courses/activeCourse';
@@ -54,14 +55,19 @@ const SYNC_BASE = API_BASE;
 function getChapters(): BChapter[] {
   const course = additionalCourse();
   if (course) {
-    const titles = ['Знакомство и быт', 'Мир вокруг', 'Люди и город', 'Поездки и повседневные дела', 'Учёба и работа'];
-    return Array.from({ length: Math.ceil(course.lessons.length / 4) }, (_, chapter) => ({
-      id: `${course.id}-chapter-${chapter + 1}`, title: titles[chapter] ?? `Глава ${chapter + 1}`, titleBur: course.nativeTitle,
-      order: chapter + 1, requiredStars: 0, lessons: course.lessons.slice(chapter * 4, chapter * 4 + 4).map((lesson, i) => ({
+    const groups = course.id === 'en-ru' ? fillwordModules.map(module => ({
+      id: module.id, title: module.title, puzzles: module.puzzles,
+    })) : ['Знакомство и быт', 'Мир вокруг'].map((title, i) => ({
+      id: course.id + '-chapter-' + (i + 1), title, puzzles: course.lessons.slice(i * 4, i * 4 + 4),
+    }));
+    return groups.map((group, index) => ({
+      id: group.id, title: group.title, titleBur: course.nativeTitle, order: index + 1, requiredStars: 0,
+      lessons: group.puzzles.map((lesson, i) => ({
         slug: lesson.id, name: lesson.title, nameBur: '', icon: '📖', difficulty: 'easy', order: i + 1,
         requiredStars: 0, timeLimitSeconds: 180, maxStars: 3, description: courseLessonText(course, lesson).intro,
         words: lesson.words.map(w => ({ bur: w.text.normalize('NFC').toUpperCase(), ru: w.ru })), mapVariants: [],
-      })) }));
+      })),
+    }));
   }
   try {
     const raw = localStorage.getItem(CONTENT_KEY);
@@ -79,7 +85,8 @@ const allLessons = (): BLesson[] => getChapters().flatMap(c => c.lessons);
 // Скачать свежий контент кампаний при наличии сети. Вызывать на старте (если онлайн).
 // Перезаписывает кэш ТОЛЬКО валидными данными — офлайн/ошибка не ломают существующий контент.
 export async function syncCampaigns(): Promise<{ ok: boolean; chapters: number }> {
-  if (additionalCourse()) return { ok: true, chapters: 2 };
+  const course = additionalCourse();
+  if (course) return { ok: true, chapters: course.id === 'en-ru' ? fillwordChapters.length : getChapters().length };
   try {
     const r = await fetch(`${SYNC_BASE}/campaign/content`, { cache: 'no-store' });
     if (!r.ok) return { ok: false, chapters: 0 };
@@ -267,9 +274,11 @@ export function offlineSubmitCampaignLevel(
   saveLevels(levels);
   const course = additionalCourse();
   if (course && ratio >= 1) {
-    completeCourseLesson(slug, progressOwner(), course);
     clearClassicDraft(slug);
-    void syncCourseProgress(course).catch(() => {});
+    if (course.lessons.some(lesson => lesson.id === slug)) {
+      completeCourseLesson(slug, progressOwner(), course);
+      void syncCourseProgress(course).catch(() => {});
+    }
   }
 
   const totalStars = totalEarned(levels);

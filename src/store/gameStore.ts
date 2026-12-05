@@ -299,6 +299,16 @@ export const useGameStore = () => {
     }));
   }, []);
 
+  const openFillwordChapter = useCallback((chapterId: string, moduleId?: string) => {
+    setState(prev => ({
+      ...prev,
+      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      fillwordChapterId: chapterId,
+      fillwordModuleId: moduleId,
+      currentScreen: moduleId ? 'fillwordTopics' : 'fillwordModules',
+    }));
+  }, []);
+
   const navigateToBookChapter = useCallback((id: string, practice?: string) => {
     setState(prev => ({
       ...prev,
@@ -773,6 +783,7 @@ export const useGameStore = () => {
     navigateToLoreArticle,
     navigateToTextbookUnit,
     navigateToBookChapter,
+    openFillwordChapter,
     selectCategory,
     setGameMode,
     setCampaignResumeSlug,

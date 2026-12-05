@@ -714,3 +714,7 @@
 @container english-book (max-width: 720px) {
   .book-progress-panel[data-scoped] .book-progress-label { grid-column: 1 / -1; }
 }
+
+.book-chapter-fillwords { margin: 1.3rem 0; }
+.english-book .book-chapter-fillwords h2 { margin: 0 0 .5rem; font-size: 1rem; }
+.book-chapter-fillwords > div { display: flex; flex-wrap: wrap; gap: .55rem; }
