@@ -18,12 +18,13 @@ function puzzleDetail(puzzle: CourseLesson) {
   return numberWithUnit(puzzle.words.length, 'слово', 'слова', 'слов') + ' · ' + numberWithUnit(count, 'буква', 'буквы', 'букв');
 }
 
-export default function EnglishFillwords({ store }: { store: GameStore }) {
+export default function EnglishFillwords({ store, canEdit }: { store: GameStore; canEdit?: boolean }) {
   const { state, goBack, navigate, openFillwordChapter, selectCategory } = store;
   const [overview, setOverview] = useState<CampaignOverviewResponse>();
   const [unavailable, setUnavailable] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const chapter = state.currentScreen !== 'levels' && fillwordChapters.find(item => item.id === state.fillwordChapterId);
+  const chapters = fillwordChapters;
+  const chapter = state.currentScreen !== 'levels' && chapters.find(item => item.id === state.fillwordChapterId);
   const module = chapter && state.currentScreen === 'fillwordTopics' && chapter.modules.find(item => item.id === state.fillwordModuleId);
   const title = module ? module.title : chapter ? chapter.title : 'Филлворды по главам';
   useBackButton(goBack);
@@ -32,7 +33,7 @@ export default function EnglishFillwords({ store }: { store: GameStore }) {
     api.getCampaignOverview().then(data => { if (active) setOverview(data); })
       .catch(() => { if (active) setUnavailable(true); });
     return () => { active = false; };
-  }, []);
+  }, [chapters]);
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -53,6 +54,7 @@ export default function EnglishFillwords({ store }: { store: GameStore }) {
     <header><button type="button" className="fillword-back" onClick={goBack}><ArrowLeft size={18} aria-hidden="true" />Назад</button></header>
     <p className="fillword-path">{chapter ? [chapter.level, module ? 'Глава «' + chapter.title + '»' : 'Глава', module && 'Модуль'].filter(Boolean).join(' / ') : 'Английский'}</p>
     <h1 ref={titleRef} tabIndex={-1}>{title}</h1>
+    {canEdit && !chapter && <button className="fillword-back" onClick={() => navigate('englishCatalogEditor')}>Редактировать каталог</button>}
     {unavailable && <p role="status">Не удалось загрузить звёзды. Филлворды можно открыть.</p>}
     {module ? <section aria-label="Филлворды модуля"><h2>Выберите филлворд</h2><div className="fillword-choices">
       {module.puzzles.map(item => card(item.id, item.title, puzzleDetail(item), [item.id], () => selectCategory(item.id)))}
@@ -62,7 +64,7 @@ export default function EnglishFillwords({ store }: { store: GameStore }) {
     </div></section> : <>
       {(['A1', 'A2', 'B1', 'B2'] as const).map(level => <section key={level} aria-labelledby={'fillword-' + level}>
         <h2 id={'fillword-' + level}>{level}</h2><div className="fillword-choices">
-          {fillwordChapters.filter(item => item.level === level).map(item => card(item.id, item.title, item.modules.map(m => m.title).join(' · '),
+          {chapters.filter(item => item.level === level).map(item => card(item.id, item.title, item.modules.map(m => m.title).join(' · '),
             item.modules.flatMap(m => m.puzzles.map(p => p.id)), () => openFillwordChapter(item.id)))}
         </div></section>)}
       {state.screenHistory.at(-1) !== 'gameMode' && <button className="fillword-back" type="button" onClick={() => navigate('gameMode')}>Другие режимы игры <ArrowRight size={17} aria-hidden="true" /></button>}

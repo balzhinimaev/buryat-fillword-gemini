@@ -31,6 +31,7 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
   const { stats } = state;
   const course = additionalCourse();
   const english = course?.id === 'en-ru';
+  const englishPuzzles = english ? fillwordPuzzles : undefined;
   const [spacedReview, setSpacedReview] = useState(false);
   const [syncStatus, setSyncStatus] = useState('');
   const { themeId, isDark } = useTheme();
@@ -53,7 +54,7 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
     }).catch(() => { if (active) setLessonLoadFailed(true); })
       .finally(() => { if (active) setLessonsLoading(false); });
     return () => { active = false; };
-  }, [loadAttempt]);
+  }, [loadAttempt, englishPuzzles]);
   useEffect(() => {
     const update = () => {
       setRevision(value => value + 1);
@@ -93,9 +94,10 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
   const lastActive = (isAdditionalCourse() ? undefined : auth.user)?.streak?.lastActiveDate ?? stats.lastPlayedDate;
   const goalDone = Boolean(lastActive && localDate(lastActive) === today);
   const first = !state.settings.hasSeenHowTo;
-  const playable = english ? fillwordPuzzles : course?.lessons;
+  const playable = englishPuzzles ?? course?.lessons;
   const savedLesson = playable?.find(l => readClassicDraft(l.id));
-  const resumeSlug = state.campaignResumeSlug ?? savedLesson?.id;
+  const requested = state.campaignResumeSlug;
+  const resumeSlug = (english && !playable?.some(p => p.id === requested) ? undefined : requested) ?? savedLesson?.id;
   const hasResume = Boolean(resumeSlug);
   const resumeTitle = playable?.find(l => l.id === resumeSlug)?.title;
   const allowDonate = !IS_VK_MINIAPP && !auth.isNewUser && (stars > 0 || streak > 0);

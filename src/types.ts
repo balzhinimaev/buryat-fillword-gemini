@@ -124,6 +124,7 @@ export type Screen =
   | 'adminWordReview' // Панель проверки слов носителем (админ/модератор)
   | 'textbook' // Учебник бурятского (учебный план)
   | 'textbookLesson' // Урок учебника
+  | 'englishCatalogEditor'
   | 'fillwordModules'
   | 'fillwordTopics'
   | 'bookAudio'

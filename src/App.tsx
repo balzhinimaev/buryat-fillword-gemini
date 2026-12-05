@@ -50,6 +50,7 @@ const MainMenu = lazy(() => import('./courses/CourseMenu'));
 const GameCatalogScreen = lazy(() => import('./screens/GameCatalogScreen'));
 const GameModeSelectScreen = lazy(() => import('./screens/GameModeSelectScreen'));
 const EnglishFillwords = lazy(() => import('./screens/EnglishFillwords'));
+const EnglishCatalogEditor = lazy(() => import('./screens/EnglishCatalogEditor'));
 const LevelsScreen = lazy(() => import('./screens/LevelsScreen'));
 const LevelPackScreen = lazy(() => import('./screens/LevelPackScreen'));
 const GameScreen = lazy(() => import('./screens/GameScreen'));
@@ -438,6 +439,18 @@ export default function App() {
     currentScreen,
   ]);
 
+  const [, redrawCatalog] = useState(0);
+  const english = activeCourseId() === 'en-ru';
+  useEffect(() => {
+    if (!english || !['menu', 'gameCatalog', 'gameMode', 'levels', 'fillwordModules', 'fillwordTopics', 'textbook'].includes(effectiveScreen)) return;
+    let active = true;
+    let stop: (() => void) | undefined;
+    void import('./courses/fillwords/sync').then(({ followCatalog }) => {
+      if (active) stop = followCatalog(() => redrawCatalog(n => n + 1));
+    });
+    return () => { active = false; stop?.(); };
+  }, [effectiveScreen, english]);
+
   // Прокручиваем страницу вверх при переходе на новый экран
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -488,10 +501,12 @@ export default function App() {
         return <GameCatalogScreen store={store} />;
       case 'gameMode':
         return <GameModeSelectScreen store={store} />;
+      case 'englishCatalogEditor':
+        return english && authState.user?.role === 'admin' ? <EnglishCatalogEditor key={authState.user._id} onBack={store.goBack} /> : <MainMenu store={store} />;
       case 'fillwordModules':
       case 'fillwordTopics':
       case 'levels':
-        if (activeCourseId() === 'en-ru') return <EnglishFillwords store={store} />;
+        if (activeCourseId() === 'en-ru') return <EnglishFillwords store={store} canEdit={authState.user?.role === 'admin'} />;
         return <LevelsScreen store={store} />;
       case 'levelPack':
         return <LevelPackScreen store={store} />;

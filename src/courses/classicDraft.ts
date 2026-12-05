@@ -33,6 +33,13 @@ export function readClassicDraft(slug: string): ClassicDraft | null {
     if (course.id === 'en-ru' && raw && raw.content !== content) {
       const previousWords = parseDraftWords(raw.content);
       if (previousWords && validDraft(raw, previousWords.map(w => w.text.toUpperCase()))) {
+        const translations = new Map(lesson.words.map(w => [w.text.toUpperCase(), w.ru]));
+        if (previousWords.length === translations.size && previousWords.every(w => translations.has(w.text.toUpperCase()))) {
+          for (const placement of raw.board.placedWords) placement.word.ru = translations.get(placement.word.bur)!;
+          raw.content = content;
+          writeProgress(key(slug), JSON.stringify(raw));
+          return raw;
+        }
         return rebuildEnglishDraft(lesson, raw.found, raw.time);
       }
     }

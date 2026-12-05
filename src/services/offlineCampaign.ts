@@ -1,4 +1,4 @@
-import { fillwordChapters, fillwordModules } from '../courses/englishFillwords';
+import { fillwordChapters, fillwordModules, fillwordPuzzles } from '../courses/englishFillwords';
 import { courseLessonText } from '../data/books/courseLessonText';
 import { readClassicDraft, saveClassicDraft, clearClassicDraft } from '../courses/classicDraft';
 import { additionalCourse, courseGridRules, courseLetters } from '../courses/activeCourse';
@@ -120,15 +120,18 @@ function loadSess(): Record<string, { slug: string; wordCount: number }> {
 function saveSess(m: Record<string, { slug: string; wordCount: number }>) {
   try { writeProgress(SESS_KEY, JSON.stringify(m)); } catch { /* ignore */ }
 }
+function playableRecords(levels: Record<string, LevelRec>) {
+  return additionalCourse()?.id === 'en-ru' ? fillwordPuzzles.map(p => levels[p.id]).filter(Boolean) : Object.values(levels);
+}
 function totalEarned(levels: Record<string, LevelRec>): number {
-  return Object.values(levels).reduce((s, r) => s + (r.stars || 0), 0);
+  return playableRecords(levels).reduce((s, r) => s + (r.stars || 0), 0);
 }
 
 // Статистика кампании из локального прогресса — в форме блока campaignStats из /auth/me.
 export function offlineCampaignMeStats(): MeCampaignStats {
   const levels = loadLevels();
   const lessons = allLessons();
-  const recs = Object.values(levels);
+  const recs = playableRecords(levels);
   const totalStars = totalEarned(levels);
   const maxPossibleStars = lessons.reduce((s, l) => s + (l.maxStars || 3), 0);
   return {
