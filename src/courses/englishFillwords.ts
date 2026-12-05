@@ -46,6 +46,74 @@ export const fillwordChapters: FillwordChapter[] = [
       puzzle('morning-routine', 'Собраться утром', [['wake','просыпаться'],['shower','душ'],['brush','чистить щёткой'],['dress','одеваться'],['pack','собирать вещи'],['leave','выходить']]),
     ] },
   ] },
+  { id: 'school-day', level: 'A1', title: 'Школьный день', modules: [
+    { id: 'school-bag', title: 'Школьные принадлежности', bookChapters: [3, 5], puzzles: [
+      puzzle('pencil-case', 'Собрать пенал', [
+        ['pencil', 'карандаш'], ['eraser', 'ластик'], ['ruler', 'линейка'],
+        ['pen', 'ручка'], ['crayon', 'восковой мелок'], ['marker', 'маркер'],
+      ]),
+      puzzle('school-desk', 'Разложить вещи на парте', [
+        ['book', 'книга'], ['paper', 'бумага'], ['notebook', 'тетрадь'],
+        ['glue', 'клей'], ['card', 'карточка'],
+      ]),
+    ] },
+    { id: 'classroom', title: 'На уроке', bookChapters: [4, 7], puzzles: [
+      puzzle('class-actions', 'Понять просьбу учителя', [
+        ['listen', 'слушать'], ['read', 'читать'], ['write', 'писать'],
+        ['open', 'открывать'], ['repeat', 'повторять'],
+      ]),
+      puzzle('school-subjects', 'Прочитать школьное расписание', [
+        ['maths', 'математика'], ['music', 'музыка'], ['science', 'естествознание'],
+        ['history', 'история'], ['sport', 'спорт'], ['English', 'английский язык'],
+      ]),
+    ] },
+  ] },
+  { id: 'getting-dressed', level: 'A1', title: 'Что надеть', modules: [
+    { id: 'wardrobe', title: 'Гардероб', bookChapters: [3, 5], puzzles: [
+      puzzle('cold-weather', 'Одеться в холодный день', [
+        ['scarf', 'шарф'], ['gloves', 'перчатки'], ['boots', 'сапоги'],
+        ['coat', 'пальто'], ['hat', 'шапка'], ['sweater', 'свитер'],
+        ['jacket', 'куртка'],
+      ]),
+      puzzle('summer-clothes', 'Собрать одежду для пляжа', [
+        ['shorts', 'шорты'], ['swimsuit', 'купальник'], ['sandals', 'сандалии'],
+        ['shirt', 'рубашка'], ['skirt', 'юбка'], ['dress', 'платье'],
+      ]),
+    ] },
+    { id: 'look-and-colour', title: 'Цвет и внешний вид', bookChapters: [2, 7], puzzles: [
+      puzzle('choose-colours', 'Назвать цвета одежды', [
+        ['green', 'зелёный'], ['yellow', 'жёлтый'], ['purple', 'фиолетовый'],
+        ['blue', 'синий'], ['pink', 'розовый'],
+      ]),
+      puzzle('describe-hair', 'Описать волосы на портрете', [
+        ['hair', 'волосы'], ['long', 'длинные'], ['short', 'короткие'],
+        ['curly', 'кудрявые'], ['straight', 'прямые'], ['blond', 'светлые'],
+        ['brown', 'каштановые'],
+      ]),
+    ] },
+  ] },
+  { id: 'at-the-table', level: 'A1', title: 'За столом', modules: [
+    { id: 'fruit-basket', title: 'Фруктовая корзина', bookChapters: [3, 4], puzzles: [
+      puzzle('fruit-salad', 'Выбрать фрукты для салата', [
+        ['banana', 'банан'], ['orange', 'апельсин'], ['grape', 'виноградина'],
+        ['pear', 'груша'], ['plum', 'слива'],
+      ]),
+      puzzle('berry-bowl', 'Собрать миску ягод', [
+        ['berry', 'ягода'], ['cherry', 'вишня'], ['strawberry', 'клубника'],
+        ['blueberry', 'голубика'], ['raspberry', 'малина'], ['blackberry', 'ежевика'],
+      ]),
+    ] },
+    { id: 'tableware', title: 'Сервировка', bookChapters: [3, 5], puzzles: [
+      puzzle('set-table', 'Накрыть на стол', [
+        ['plate', 'тарелка'], ['spoon', 'ложка'], ['fork', 'вилка'],
+        ['knife', 'нож'], ['napkin', 'салфетка'],
+      ]),
+      puzzle('tea-tray', 'Подать чай гостям', [
+        ['teapot', 'заварочный чайник'], ['cup', 'чашка'], ['saucer', 'блюдце'],
+        ['sugar', 'сахар'], ['lemon', 'лимон'],
+      ]),
+    ] },
+  ] },
   { id: 'town', level: 'A2', title: 'Город', modules: [
     { id: 'streets', title: 'Ориентирование', bookChapters: [5, 7, 10], puzzles: [
       fromLesson('city', 'Места на карте города'), fromLesson('directions', 'Как пройти по адресу'),
@@ -61,6 +129,77 @@ export const fillwordChapters: FillwordChapter[] = [
     ] },
     { id: 'outdoors', title: 'На природе', bookChapters: [12, 20], puzzles: [
       fromLesson('nature', 'Погода и пейзаж'), fromLesson('animals', 'Животные на ферме'),
+    ] },
+  ] },
+  { id: 'flight', level: 'A2', title: 'Путешествие на самолёте', modules: [
+    { id: 'departures', title: 'До вылета', bookChapters: [11, 14], puzzles: [
+      puzzle('airport-checkin', 'Сдать багаж на стойке', [
+        ['passport', 'паспорт'], ['luggage', 'багаж'], ['weight', 'вес'],
+        ['ticket', 'билет'], ['weigh', 'взвешивать'], ['seat', 'место'],
+      ]),
+      puzzle('boarding-gate', 'Найти свой выход на посадку', [
+        ['flight', 'рейс'], ['screen', 'экран'], ['boarding', 'посадка'],
+        ['number', 'номер'], ['gate', 'выход на посадку'], ['depart', 'отправляться'],
+      ]),
+    ] },
+    { id: 'arrivals', title: 'После посадки', bookChapters: [12, 13], puzzles: [
+      puzzle('baggage-belt', 'Узнать свой чемодан на ленте', [
+        ['suitcase', 'чемодан'], ['handle', 'ручка чемодана'], ['wheel', 'колесо'],
+        ['belt', 'багажная лента'], ['tag', 'бирка'], ['lock', 'замок'],
+        ['colour', 'цвет'],
+      ]),
+      puzzle('airport-pickup', 'Встретиться в зале прилёта', [
+        ['arrival', 'прибытие'], ['exit', 'выход'], ['sign', 'табличка'],
+        ['driver', 'водитель'], ['meet', 'встречать'], ['wait', 'ждать'],
+        ['message', 'сообщение'],
+      ]),
+    ] },
+  ] },
+  { id: 'day-at-museum', level: 'A2', title: 'День в музее', modules: [
+    { id: 'museum-visit', title: 'Посещение музея', bookChapters: [10, 11], puzzles: [
+      puzzle('museum-ticket', 'Выбрать музейный билет', [
+        ['adult', 'взрослый'], ['child', 'ребёнок'], ['student', 'студент'],
+        ['entry', 'вход'], ['price', 'цена'], ['free', 'бесплатный'],
+        ['group', 'группа'],
+      ]),
+      puzzle('museum-map', 'Найти нужный зал', [
+        ['floor', 'этаж'], ['stairs', 'лестница'], ['lift', 'лифт'],
+        ['hall', 'зал'], ['gallery', 'галерея'], ['shop', 'магазин'],
+        ['toilet', 'туалет'],
+      ]),
+    ] },
+    { id: 'exhibits', title: 'Экспонаты', bookChapters: [10, 12], puzzles: [
+      puzzle('art-gallery', 'Рассмотреть картину в галерее', [
+        ['painting', 'картина'], ['artist', 'художник'], ['frame', 'рама'],
+        ['portrait', 'портрет'], ['brush', 'кисть'], ['wall', 'стена'],
+      ]),
+      puzzle('old-objects', 'Узнать предметы из прошлого', [
+        ['coin', 'монета'], ['pot', 'горшок'], ['ring', 'кольцо'],
+        ['comb', 'гребень'], ['lamp', 'лампа'], ['mirror', 'зеркало'],
+      ]),
+    ] },
+  ] },
+  { id: 'weekend-sports', level: 'A2', title: 'Спортивные выходные', modules: [
+    { id: 'pool', title: 'В бассейне', bookChapters: [11, 14], puzzles: [
+      puzzle('pool-bag', 'Собрать сумку для бассейна', [
+        ['towel', 'полотенце'], ['goggles', 'очки для плавания'], ['soap', 'мыло'],
+        ['swimsuit', 'купальник'], ['comb', 'расчёска'], ['slippers', 'тапочки'],
+      ]),
+      puzzle('swim-lesson', 'Понять тренера по плаванию', [
+        ['kick', 'работать ногами'], ['float', 'держаться на воде'], ['turn', 'поворачивать'],
+        ['swim', 'плыть'], ['slow', 'медленный'], ['fast', 'быстрый'],
+      ]),
+    ] },
+    { id: 'match-day', title: 'День матча', bookChapters: [11, 12], puzzles: [
+      puzzle('football-kit', 'Подготовиться к футбольному матчу', [
+        ['ball', 'мяч'], ['boots', 'бутсы'], ['shirt', 'футболка'],
+        ['team', 'команда'], ['kit', 'форма'], ['goal', 'ворота'],
+      ]),
+      puzzle('stadium-seats', 'Найти место на стадионе', [
+        ['stand', 'трибуна'], ['row', 'ряд'], ['seat', 'место'],
+        ['section', 'сектор'], ['ticket', 'билет'], ['number', 'номер'],
+        ['crowd', 'толпа'],
+      ]),
     ] },
   ] },
   { id: 'services', level: 'B1', title: 'Покупки и услуги', modules: [
@@ -81,6 +220,77 @@ export const fillwordChapters: FillwordChapter[] = [
       puzzle('job-interview', 'На собеседовании', [['vacancy','вакансия'],['employer','работодатель'],['training','обучение'],['strength','сильная сторона'],['interview','собеседование'],['hire','нанимать']]),
     ] },
   ] },
+  { id: 'renting-home', level: 'B1', title: 'Аренда квартиры', modules: [
+    { id: 'viewing', title: 'Осмотр квартиры', bookChapters: [15, 16], puzzles: [
+      puzzle('flat-listing', 'Прочитать объявление об аренде', [
+        ['furnished', 'меблированный'], ['rent', 'арендная плата'], ['deposit', 'залог'],
+        ['balcony', 'балкон'], ['central', 'в центре'], ['available', 'свободный'],
+        ['shared', 'общий'],
+      ]),
+      puzzle('inspect-flat', 'Осмотреть квартиру с хозяином', [
+        ['heating', 'отопление'], ['socket', 'розетка'], ['tap', 'кран'],
+        ['leak', 'протечка'], ['lock', 'замок'], ['ceiling', 'потолок'],
+        ['floor', 'пол'],
+      ]),
+    ] },
+    { id: 'moving', title: 'Переезд', bookChapters: [17, 18], puzzles: [
+      puzzle('moving-boxes', 'Упаковать вещи для переезда', [
+        ['label', 'подписывать'], ['wrap', 'заворачивать'], ['tape', 'клейкая лента'],
+        ['box', 'коробка'], ['stack', 'складывать стопкой'], ['load', 'грузить'],
+      ]),
+      puzzle('handover-keys', 'Принять квартиру и ключи', [
+        ['landlord', 'арендодатель'], ['tenant', 'арендатор'], ['meter', 'счётчик'],
+        ['keys', 'ключи'], ['inventory', 'опись'], ['sign', 'подписывать'],
+      ]),
+    ] },
+  ] },
+  { id: 'eating-out', level: 'B1', title: 'В ресторане', modules: [
+    { id: 'ordering-meal', title: 'Выбор блюда', bookChapters: [15, 16], puzzles: [
+      puzzle('dietary-needs', 'Уточнить состав блюда', [
+        ['ingredient', 'ингредиент'], ['dairy', 'молочные продукты'], ['nuts', 'орехи'],
+        ['allergy', 'аллергия'], ['avoid', 'избегать'], ['wheat', 'пшеница'],
+      ]),
+      puzzle('order-dinner', 'Заказать ужин из нескольких блюд', [
+        ['starter', 'закуска'], ['main', 'основное блюдо'], ['dessert', 'десерт'],
+        ['side', 'гарнир'], ['special', 'фирменное блюдо'], ['portion', 'порция'],
+      ]),
+    ] },
+    { id: 'table-service', title: 'Обслуживание за столом', bookChapters: [18, 19], puzzles: [
+      puzzle('wrong-order', 'Объяснить, что перепутали заказ', [
+        ['ordered', 'заказал'], ['missing', 'отсутствующий'], ['instead', 'вместо'],
+        ['wrong', 'ошибочный'], ['waiter', 'официант'], ['cold', 'холодный'],
+      ]),
+      puzzle('split-bill', 'Разделить счёт с друзьями', [
+        ['split', 'разделять'], ['share', 'доля'], ['charge', 'сбор'],
+        ['tip', 'чаевые'], ['total', 'итого'], ['separate', 'отдельный'],
+        ['each', 'каждый'],
+      ]),
+    ] },
+  ] },
+  { id: 'volunteering', level: 'B1', title: 'Волонтёрский день', modules: [
+    { id: 'event-team', title: 'Команда мероприятия', bookChapters: [15, 17], puzzles: [
+      puzzle('assign-roles', 'Распределить роли на ярмарке', [
+        ['volunteer', 'волонтёр'], ['organiser', 'организатор'], ['shift', 'смена'],
+        ['welcome', 'встречать гостей'], ['collect', 'собирать'], ['donate', 'жертвовать'],
+        ['helper', 'помощник'],
+      ]),
+      puzzle('event-supplies', 'Подготовить площадку для ярмарки', [
+        ['banner', 'баннер'], ['stall', 'прилавок'], ['poster', 'афиша'],
+        ['table', 'стол'], ['notice', 'объявление'], ['rope', 'верёвка'],
+        ['hang', 'вешать'],
+      ]),
+    ] },
+    { id: 'cleanup', title: 'Уборка в парке', bookChapters: [16, 18], puzzles: [
+      puzzle('park-cleanup', 'Выдать инвентарь для уборки', [
+        ['gloves', 'перчатки'], ['tongs', 'щипцы'], ['sack', 'мешок'],
+        ['broom', 'метла'], ['brush', 'щётка'],
+      ]),
+      puzzle('sort-waste', 'Разложить находки по контейнерам', [
+        ['plastic', 'пластик'], ['metal', 'металл'], ['glass', 'стекло'],
+        ['cardboard', 'картон'], ['bottle', 'бутылка'], ['foil', 'фольга'],
+      ]),
+    ] },
+  ] },
   { id: 'decisions', level: 'B2', title: 'Мнения и решения', modules: [
     { id: 'discussion', title: 'Обсуждение вариантов', bookChapters: [16, 20, 23, 26], puzzles: [
       fromLesson('opinions', 'Предложить другой вариант'),
@@ -99,6 +309,77 @@ export const fillwordChapters: FillwordChapter[] = [
     { id: 'reasoning', title: 'Построение аргумента', bookChapters: [24, 25, 27, 28], puzzles: [
       puzzle('cause-effect', 'Объяснить причину и следствие', [['factor','фактор'],['trigger','вызывать'],['impact','воздействие'],['outcome','результат'],['arise','возникать'],['affect','влиять']]),
       puzzle('draw-conclusion', 'Сформулировать вывод', [['infer','делать вывод'],['premise','предпосылка'],['imply','подразумевать'],['support','подкреплять'],['limit','ограничивать'],['conclude','заключать']]),
+    ] },
+  ] },
+  { id: 'the-newsroom', level: 'B2', title: 'Работа редакции', modules: [
+    { id: 'reporting', title: 'Репортаж с места событий', bookChapters: [21, 22], puzzles: [
+      puzzle('interview-witness', 'Взять интервью у очевидца', [
+        ['eyewitness', 'очевидец'], ['account', 'рассказ свидетеля'], ['recall', 'вспоминать'],
+        ['sequence', 'последовательность'], ['quote', 'цитата'], ['detail', 'подробность'],
+        ['observe', 'наблюдать'],
+      ]),
+      puzzle('write-headline', 'Подобрать точный заголовок', [
+        ['headline', 'заголовок'], ['angle', 'ракурс подачи'], ['concise', 'лаконичный'],
+        ['wording', 'формулировка'], ['mislead', 'вводить в заблуждение'], ['emphasis', 'акцент'],
+        ['capture', 'передавать суть'],
+      ]),
+    ] },
+    { id: 'editing', title: 'Выпуск материала', bookChapters: [25, 28], puzzles: [
+      puzzle('edit-copy', 'Отредактировать текст перед выпуском', [
+        ['revise', 'перерабатывать'], ['omit', 'опускать'], ['redundant', 'избыточный'],
+        ['paragraph', 'абзац'], ['coherent', 'связный'], ['proofread', 'вычитывать'],
+        ['edit', 'редактировать'],
+      ]),
+      puzzle('issue-correction', 'Опубликовать исправление', [
+        ['correction', 'исправление'], ['inaccurate', 'неточный'], ['retract', 'отзывать'],
+        ['acknowledge', 'признавать'], ['apology', 'извинение'], ['clarification', 'уточнение'],
+        ['update', 'обновление'],
+      ]),
+    ] },
+  ] },
+  { id: 'sustainable-city', level: 'B2', title: 'Город и экология', modules: [
+    { id: 'urban-mobility', title: 'Городская мобильность', bookChapters: [23, 26], puzzles: [
+      puzzle('cycle-network', 'Обсудить сеть велодорожек', [
+        ['junction', 'перекрёсток'], ['accessible', 'доступный'], ['network', 'сеть'],
+        ['congestion', 'дорожные заторы'], ['lane', 'полоса'], ['pedestrian', 'пешеход'],
+      ]),
+      puzzle('compare-transit', 'Сравнить проекты общественного транспорта', [
+        ['capacity', 'вместимость'], ['frequency', 'частота движения'], ['coverage', 'охват'],
+        ['reliability', 'надёжность'], ['emissions', 'выбросы'], ['fare', 'тариф'],
+      ]),
+    ] },
+    { id: 'city-energy', title: 'Энергия для города', bookChapters: [24, 27], puzzles: [
+      puzzle('energy-audit', 'Обсудить потери тепла в здании', [
+        ['insulation', 'теплоизоляция'], ['glazing', 'остекление'], ['draught', 'сквозняк'],
+        ['efficiency', 'эффективность'], ['consumption', 'потребление'], ['loss', 'потеря'],
+      ]),
+      puzzle('public-consultation', 'Собрать отзывы о ветропарке', [
+        ['consultation', 'общественное обсуждение'], ['resident', 'местный житель'], ['impact', 'воздействие'],
+        ['landscape', 'ландшафт'], ['objection', 'возражение'], ['noise', 'шум'],
+      ]),
+    ] },
+  ] },
+  { id: 'research-lab', level: 'B2', title: 'Исследовательская лаборатория', modules: [
+    { id: 'experiment', title: 'Планирование эксперимента', bookChapters: [23, 24], puzzles: [
+      puzzle('test-hypothesis', 'Сформулировать проверяемую гипотезу', [
+        ['hypothesis', 'гипотеза'], ['variable', 'переменная'], ['predict', 'предсказывать'],
+        ['control', 'контрольное условие'], ['replicate', 'воспроизводить'], ['testable', 'проверяемый'],
+      ]),
+      puzzle('select-sample', 'Обосновать выбор участников', [
+        ['sample', 'выборка'], ['random', 'случайный'], ['selection', 'отбор'],
+        ['recruit', 'набирать участников'], ['criteria', 'критерии'], ['exclude', 'исключать'],
+        ['subset', 'подмножество'],
+      ]),
+    ] },
+    { id: 'research-report', title: 'Отчёт о результатах', bookChapters: [25, 28], puzzles: [
+      puzzle('read-data', 'Описать результаты на графике', [
+        ['trend', 'тенденция'], ['fluctuate', 'колебаться'], ['decline', 'снижение'],
+        ['peak', 'пиковое значение'], ['outlier', 'выброс в данных'], ['axis', 'ось'],
+      ]),
+      puzzle('discuss-limits', 'Объяснить ограничения исследования', [
+        ['limitation', 'ограничение'], ['uncertainty', 'неопределённость'], ['assumption', 'допущение'],
+        ['interpret', 'интерпретировать'], ['scope', 'пределы исследования'], ['bias', 'систематическое смещение'],
+      ]),
     ] },
   ] },
 ];

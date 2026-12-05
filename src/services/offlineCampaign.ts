@@ -3,6 +3,7 @@ import { courseLessonText } from '../data/books/courseLessonText';
 import { readClassicDraft, saveClassicDraft, clearClassicDraft } from '../courses/classicDraft';
 import { additionalCourse, courseGridRules, courseLetters } from '../courses/activeCourse';
 import { generateServerLevel } from '../gameEngine';
+import { generateFillwordBoard } from '../courses/fillwordBoard';
 import { completeCourseLesson, syncCourseProgress } from '../courses/progress';
 import { progressOwner } from './progressStorage';
 import { readProgress, writeProgress } from './courseStorage';
@@ -194,10 +195,17 @@ export function offlineGetCampaignLevel(slug: string): CampaignLevelResponse {
   const rec = loadLevels()[slug];
   const course = additionalCourse();
   if (course) {
-    const size = Math.max(4, Math.ceil(Math.sqrt(l.words.reduce((n, w) => n + courseLetters(w.bur).length, 0))));
     const saved = readClassicDraft(slug);
-    const board = saved?.board ?? generateServerLevel(size, l.words, courseGridRules());
-    if (!saved) saveClassicDraft(slug, board, [], 0);
+    let board = saved?.board;
+    if (!board) {
+      if (course.id === 'en-ru') {
+        board = generateFillwordBoard(l.words, courseLetters);
+      } else {
+        const count = l.words.reduce((sum, word) => sum + courseLetters(word.bur).length, 0);
+        board = generateServerLevel(Math.max(4, Math.ceil(Math.sqrt(count))), l.words, courseGridRules());
+      }
+      saveClassicDraft(slug, board, [], 0);
+    }
     return { id: l.slug, slug: l.slug, name: l.name, words: l.words.map(w => ({ ...w })), timeLimitSeconds: l.timeLimitSeconds,
       maxStars: l.maxStars, currentStars: rec?.stars ?? 0, bestTimeSeconds: rec?.bestTimeSeconds,
       gridSize: board.size, grid: board.grid, wordPlacements: board.placedWords.map(p => ({ ...p.word, path: p.path })) };

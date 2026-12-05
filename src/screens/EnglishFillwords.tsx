@@ -1,10 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Grid3X3, Layers3, Star } from 'lucide-react';
+import { COURSE_CATALOG } from '../courses/catalog';
+import type { CourseLesson } from '../courses/model';
 import { fillwordChapters } from '../courses/englishFillwords';
 import { useBackButton } from '../hooks/useTelegram';
 import { api, type CampaignOverviewResponse } from '../services/api';
 import type { GameStore } from '../store/gameStore';
 import './englishFillwords.css';
+
+const plurals = new Intl.PluralRules('ru');
+function puzzleDetail(puzzle: CourseLesson) {
+  const count = puzzle.words.reduce((sum, word) => sum + COURSE_CATALOG['en-ru'].tokenize(word.text).length, 0);
+  const numberWithUnit = (n: number, one: string, few: string, many: string) => {
+    const form = plurals.select(n);
+    return n + ' ' + (form === 'one' ? one : form === 'few' ? few : many);
+  };
+  return numberWithUnit(puzzle.words.length, 'слово', 'слова', 'слов') + ' · ' + numberWithUnit(count, 'буква', 'буквы', 'букв');
+}
 
 export default function EnglishFillwords({ store }: { store: GameStore }) {
   const { state, goBack, navigate, openFillwordChapter, selectCategory } = store;
@@ -43,7 +55,7 @@ export default function EnglishFillwords({ store }: { store: GameStore }) {
     <h1 ref={titleRef} tabIndex={-1}>{title}</h1>
     {unavailable && <p role="status">Не удалось загрузить звёзды. Филлворды можно открыть.</p>}
     {module ? <section aria-label="Филлворды модуля"><h2>Выберите филлворд</h2><div className="fillword-choices">
-      {module.puzzles.map(item => card(item.id, item.title, item.words.length + ' слов', [item.id], () => selectCategory(item.id)))}
+      {module.puzzles.map(item => card(item.id, item.title, puzzleDetail(item), [item.id], () => selectCategory(item.id)))}
     </div></section> : chapter ? <section aria-label="Модули главы"><h2>Выберите модуль</h2><div className="fillword-choices">
       {chapter.modules.map(item => card(item.id, item.title, item.puzzles.map(p => p.title).join(' · '),
         item.puzzles.map(p => p.id), () => openFillwordChapter(chapter.id, item.id)))}

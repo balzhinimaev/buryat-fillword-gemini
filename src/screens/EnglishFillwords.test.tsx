@@ -5,14 +5,17 @@ import { chooseCourse, completedLessons } from '../courses/progress';
 import { englishCourse } from '../courses/english';
 import { fillwordChapters, fillwordModules, fillwordPuzzles } from '../courses/englishFillwords';
 import { englishBook } from '../data/books/en-ru';
-import { readClassicDraft } from '../courses/classicDraft';
+import { readClassicDraft, saveClassicDraft } from '../courses/classicDraft';
 import { offlineGetCampaignLevel, offlineGetCampaignOverview, offlineStartCampaignLevel, offlineSubmitCampaignLevel } from '../services/offlineCampaign';
 import EnglishFillwords from './EnglishFillwords';
 import GameScreen from './GameScreen';
 import { BookChapter } from '../learning/book/BookChapter';
 import { ThemeProvider } from '../theme/ThemeContext';
 
-vi.mock('../store/authStore', () => ({ useAuth: () => ({ state: { user: null }, refreshUser: vi.fn() }) }));
+vi.mock('../store/authStore', () => {
+  const auth = { state: { user: null }, refreshUser: vi.fn() };
+  return { useAuth: () => auth };
+});
 
 beforeEach(() => {
   localStorage.clear();
@@ -52,6 +55,8 @@ it('keeps every vocabulary puzzle and makes every new subtopic playable with a r
   const ids = new Set(fillwordPuzzles.map(p => p.id));
   expect(ids.size).toBe(fillwordPuzzles.length);
   expect(new Set(fillwordModules.map(m => m.id)).size).toBe(fillwordModules.length);
+  for (const level of ['A1', 'A2', 'B1', 'B2'])
+    expect(fillwordChapters.filter(chapter => chapter.level === level).length).toBeGreaterThanOrEqual(5);
   for (const chapter of fillwordChapters) {
     expect(chapter.modules.length).toBeGreaterThan(1);
     for (const module of chapter.modules) expect(module.puzzles.length).toBeGreaterThan(1);
@@ -62,7 +67,14 @@ it('keeps every vocabulary puzzle and makes every new subtopic playable with a r
   for (const puzzle of fillwordPuzzles) {
     const level = offlineGetCampaignLevel(puzzle.id);
     expect(level.name).toBe(puzzle.title);
+    const count = puzzle.words.reduce((sum, word) => sum + word.text.length, 0);
+    expect(level.grid?.flat().filter(Boolean)).toHaveLength(count);
     expect(level.wordPlacements).toHaveLength(puzzle.words.length);
+    const cells = new Set(level.wordPlacements!.flatMap(word => word.path.map(({ r, c }) => r + ',' + c)));
+    expect(cells.size).toBe(count);
+    for (const word of level.wordPlacements!) {
+      expect(word.path.map(({ r, c }) => level.grid![r][c]).join('')).toBe(word.bur);
+    }
     expect(readClassicDraft(puzzle.id)?.board.grid).toEqual(level.grid);
   }
   for (const slug of ['bus-stop','transport']) {
@@ -100,4 +112,60 @@ it('plays the named subtopic from a reading chapter, then returns through its mo
   expect(screen.getByRole('heading', {name:'Транспорт'})).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', {name:'Назад'}));
   expect(screen.getByRole('heading', {name:englishBook.chapters[9].title})).toBeInTheDocument();
+});
+
+it.each([
+  { module: 'Школьные принадлежности', title: 'Собрать пенал', slug: 'pencil-case', letters: 32, label: '32 буквы' },
+  { module: 'На уроке', title: 'Прочитать школьное расписание', slug: 'school-subjects', letters: 36, label: '36 букв' },
+])('renders only the $letters playable cells when opening «$title» from the catalogue', async puzzle => {
+  function CampaignFlow() {
+    const store = useGameStore();
+    if (store.state.currentScreen === 'game') return <GameScreen store={store} />;
+    if (store.state.currentScreen === 'menu') return <button onClick={() => {
+      store.updateSettings({ timerEnabled: false, hasSeenTimerOnboarding: true }, { localOnly: true });
+      store.navigate('levels');
+    }}>Кампания</button>;
+    return <EnglishFillwords store={store} />;
+  }
+  render(<ThemeProvider themeId="light"><CampaignFlow /></ThemeProvider>);
+  const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+  click('Кампания');
+  click(/^Школьный день /);
+  click(new RegExp('^' + puzzle.module + ' '));
+  const card = screen.getByRole('button', { name: new RegExp('^' + puzzle.title) });
+  expect(card).toHaveTextContent(puzzle.label);
+  fireEvent.click(card);
+  await waitFor(() => expect(document.querySelectorAll('[data-r][data-c]')).toHaveLength(puzzle.letters));
+  const board = readClassicDraft(puzzle.slug)!.board;
+  const edge = [...document.querySelectorAll<HTMLElement>('[data-r="5"]')];
+  expect(edge.map(el => Number(el.dataset.c))).toEqual(puzzle.letters === 36 ? [0, 1, 2, 3, 4, 5] : [2, 3]);
+  for (const word of board.placedWords) {
+    for (const { r, c } of word.path) {
+      const tile = document.querySelector<HTMLElement>('[data-r="' + r + '"][data-c="' + c + '"]')!;
+      vi.spyOn(tile, 'getBoundingClientRect').mockReturnValue(new DOMRect(c * 40, r * 40, 40, 40));
+      expect(tile.textContent).toBe(board.grid[r][c]);
+      expect(tile.style.gridColumn).toBe(String(c + 1));
+      expect(tile.style.gridRow).toBe(String(r + 1));
+    }
+  }
+  const target = board.placedWords.find(item => item.path.some(cell => cell.r === 5))!;
+  const [first, ...rest] = target.path;
+  const start = document.querySelector<HTMLElement>('[data-r="' + first.r + '"][data-c="' + first.c + '"]')!;
+  fireEvent(start, new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+  for (const { r, c } of rest) {
+    fireEvent(window, new MouseEvent('pointermove', { clientX: c * 40 + 20, clientY: r * 40 + 20 }));
+  }
+  fireEvent(window, new MouseEvent('pointerup'));
+  await waitFor(() => expect(readClassicDraft(puzzle.slug)?.found).toContain(target.word.bur));
+});
+
+it('resumes an already started board from the earlier generator with its found words', () => {
+  offlineGetCampaignLevel('greetings');
+  const board = readClassicDraft('greetings')!.board;
+  expect(board.grid.flat()).toContain('');
+  const previousBoard = { ...board, grid: board.grid.map(row => row.map(letter => letter || 'X')) };
+  const found = [board.placedWords[0].word.bur];
+  saveClassicDraft('greetings', previousBoard, found, 24);
+  expect(offlineGetCampaignLevel('greetings').grid).toEqual(previousBoard.grid);
+  expect(readClassicDraft('greetings')).toMatchObject({ board: previousBoard, found, time: 24 });
 });

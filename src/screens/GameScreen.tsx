@@ -261,6 +261,8 @@ const LetterCell = React.memo(({
         isFound && "shadow-md"
       )}
       style={{
+        gridRow: r + 1,
+        gridColumn: c + 1,
         ...(isFound && wordColor 
           ? { backgroundColor: wordColor.bg, color: wordColor.text }
           : undefined),
@@ -1909,7 +1911,7 @@ ${levelInfo}
               }}
             >
               {gridLetters.map((row, r) => (
-                row.map((char, c) => (
+                row.map((char, c) => char ? (
                   <LetterCell
                     key={`${r}-${c}`}
                     char={char}
@@ -1924,7 +1926,7 @@ ${levelInfo}
                     styles={styles}
                     onPointerDown={(e) => handlePointerDown(e, r, c)}
                   />
-                ))
+                ) : null)
               ))}
             </div>
 
