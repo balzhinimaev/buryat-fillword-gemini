@@ -13,3 +13,12 @@ it('keeps guest tutorial completion local while ordinary settings still sync', (
   act(() => result.current.updateSettings({ hasSeenHowTo: true }));
   expect(patch).toHaveBeenCalledOnce();
 });
+
+it('starts guest profiles in light and restores an explicit theme after reopening', () => {
+  const view = renderHook(() => useGameStore());
+  expect(view.result.current.state.settings.theme).toBe('light');
+  act(() => view.result.current.updateSettings({theme:'steppe'}, {localOnly:true}));
+  view.unmount();
+  const reopened = renderHook(() => useGameStore());
+  expect(reopened.result.current.state.settings.theme).toBe('steppe');
+});

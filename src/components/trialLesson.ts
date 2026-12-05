@@ -1,3 +1,5 @@
+import { extendGridPath } from '../hooks/useGridDrag';
+
 // Self-contained practice. No account, API, XP or ranked results.
 export const TRIAL_LETTERS = [...'НАРАНҮБЭСОУҺАНДМҮЛЭАГЭРБО'];
 export const TRIAL_WORDS = [
@@ -7,13 +9,7 @@ export const TRIAL_WORDS = [
 ];
 export function extendTrialPath(path: number[], cell: number): number[] {
   if (!Number.isInteger(cell) || cell < 0 || cell >= TRIAL_LETTERS.length) return path;
-  if (!path.length) return [cell];
-  const last = path[path.length - 1];
-  if (cell === last) return path;
-  if (path.length > 1 && cell === path[path.length - 2]) return path.slice(0, -1);
-  if (path.includes(cell)) return path;
-  const distance = Math.abs(Math.floor(cell / 5) - Math.floor(last / 5)) + Math.abs(cell % 5 - last % 5);
-  return distance === 1 ? [...path, cell] : path;
+  return extendGridPath(path, cell, 5);
 }
 export function matchTrialWord(path: number[], words = TRIAL_WORDS): number {
   return words.findIndex(word => word.path.length === path.length && (

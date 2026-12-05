@@ -64,3 +64,10 @@ it.each(['loading', 'error'])('allows native Back while the article is %s', asyn
   nativeBack();
   expect(screen.getByRole('heading', {name:'Главная'})).toBeInTheDocument();
 });
+it('retries a failed feed instead of presenting it as an empty collection', async () => {
+  vi.mocked(api.getCommunityLore).mockRejectedValueOnce(new Error('offline'));
+  render(<Flow />);
+  expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось загрузить истории');
+  fireEvent.click(screen.getByRole('button', { name: 'Повторить загрузку' }));
+  expect(await screen.findByRole('button', { name: article.title })).toBeInTheDocument();
+});

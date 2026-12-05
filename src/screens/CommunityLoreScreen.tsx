@@ -52,6 +52,8 @@ export const CommunityLoreScreen: React.FC<Props> = ({ store }) => {
   const [items, setItems] = useState<LoreItem[] | null>(null);
   const [filter, setFilter] = useState<'all' | LoreType>('all');
   const [votingId, setVotingId] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [formOpen, setFormOpen] = useState(false);
 
   useBackButton(() => {
@@ -72,9 +74,9 @@ export const CommunityLoreScreen: React.FC<Props> = ({ store }) => {
     let cancelled = false;
     getCommunityLore()
       .then((list) => { if (!cancelled) setItems(list); })
-      .catch(() => { if (!cancelled) setItems([]); });
+      .catch(() => { if (!cancelled) setLoadFailed(true); });
     return () => { cancelled = true; };
-  }, []);
+  }, [loadAttempt]);
 
   const list = useMemo(() => items ?? [], [items]);
   const counts = useMemo(() => {
@@ -148,6 +150,7 @@ export const CommunityLoreScreen: React.FC<Props> = ({ store }) => {
               <button
                 key={f.id}
                 type="button"
+                aria-pressed={filter === f.id}
                 onClick={() => setFilter(f.id)}
                 className={cn(
                   'px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition',
@@ -162,8 +165,14 @@ export const CommunityLoreScreen: React.FC<Props> = ({ store }) => {
           </div>
         )}
 
-        {items === null ? (
-          <div className="flex items-center justify-center py-20">
+        {loadFailed ? (
+          <section role="alert" className="ui-card rounded-2xl border p-5 text-center">
+            <h2 className="ui-text font-semibold">Не удалось загрузить истории</h2>
+            <button type="button" className="ui-secondary min-h-11 px-4 border rounded-xl mt-3"
+              onClick={() => { setLoadFailed(false); setLoadAttempt(attempt => attempt + 1); }}>Повторить загрузку</button>
+          </section>
+        ) : items === null ? (
+          <div role="status" className="flex items-center justify-center py-20"><span className="sr-only">Загружаем истории</span>
             <Loader2 className="animate-spin text-amber-500" size={28} />
           </div>
         ) : visible.length === 0 ? (
@@ -183,10 +192,6 @@ export const CommunityLoreScreen: React.FC<Props> = ({ store }) => {
               return (
                 <motion.div
                   key={item._id}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => store.navigateToLoreArticle(item._id)}
-                  onKeyDown={(e) => { if (e.key === 'Enter') store.navigateToLoreArticle(item._id); }}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(i * 0.03, 0.25) }}
@@ -216,7 +221,8 @@ export const CommunityLoreScreen: React.FC<Props> = ({ store }) => {
                     <span className={cn('ml-auto text-[10px]', theme.text.dimmed)}>{dateLabel(item.createdAt)}</span>
                   </div>
 
-                  <div className={cn('font-bold text-[14px] mt-2 leading-snug', theme.text.primary)}>{item.title}</div>
+                  <button type="button" onClick={() => store.navigateToLoreArticle(item._id)}
+                    className={cn('text-left font-bold text-sm mt-2 leading-snug after:absolute after:inset-0', theme.text.primary)}>{item.title}</button>
 
                   {item.bodyBur && (
                     <div className={cn('mt-1.5 rounded-lg px-2.5 py-2 border-l-[3px] text-[14px] font-bold leading-snug', isDark ? 'bg-white/[0.04] border-l-amber-400/70 text-amber-300' : 'bg-amber-50/70 border-l-amber-400 text-amber-800')}>
@@ -239,7 +245,7 @@ export const CommunityLoreScreen: React.FC<Props> = ({ store }) => {
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); store.navigateToTextbookUnit(item.lessonSlug); }}
-                        className={cn('text-[10px] font-semibold px-1.5 py-0.5 rounded-md ml-1', isDark ? 'bg-white/5 text-stone-400' : 'bg-stone-100 text-stone-500')}
+                        className={cn('relative text-[10px] font-semibold px-1.5 py-0.5 rounded-md ml-1', isDark ? 'bg-white/5 text-stone-400' : 'bg-stone-100 text-stone-500')}
                       >
                         {lessonTitle}
                       </button>
@@ -254,9 +260,9 @@ export const CommunityLoreScreen: React.FC<Props> = ({ store }) => {
                         type="button"
                         disabled={!myId || votingId === item._id}
                         onClick={(e) => { e.stopPropagation(); void toggleVote(item); }}
-                        aria-label="Нравится"
+                        aria-label="Нравится" aria-pressed={voted}
                         className={cn(
-                          'flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition active:scale-95 disabled:opacity-60',
+                          'relative flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition active:scale-95 disabled:opacity-60',
                           voted ? (isDark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-700') : (isDark ? 'bg-white/5 text-stone-400' : 'bg-stone-100 text-stone-500'),
                         )}
                       >

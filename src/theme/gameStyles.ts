@@ -174,7 +174,7 @@ export interface GameThemeStyles {
 }
 
 /**
- * Тема "Степь" (тёмная, по умолчанию) - тёплые степные оттенки
+ * Тема "Степь" (тёмная) - тёплые степные оттенки
  */
 const steppeGameStyles: GameThemeStyles = {
   page: {
@@ -624,7 +624,7 @@ export const gameThemes: Record<ThemeId, GameThemeStyles> = {
  * Получить стили игры по ID темы
  */
 export const getGameStyles = (themeId: ThemeId): GameThemeStyles => {
-  return gameThemes[themeId] || gameThemes.steppe;
+  return gameThemes[themeId] || gameThemes.light;
 };
 
 export default gameThemes;

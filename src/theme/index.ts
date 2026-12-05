@@ -147,7 +147,7 @@ export interface ThemeConfig {
 }
 
 // =============================================================================
-// ТЕМА "СТЕПЬ" (ТЁМНАЯ) - По умолчанию
+// ТЕМА "СТЕПЬ" (ТЁМНАЯ)
 // =============================================================================
 
 const steppeTheme: ThemeConfig = {
@@ -423,7 +423,7 @@ export const themeList: ThemeConfig[] = [steppeTheme, lightTheme, darkTheme];
  * Получить тему по ID
  */
 export const getTheme = (id: ThemeId): ThemeConfig => {
-  return themes[id] || themes.steppe;
+  return themes[id] || themes.light;
 };
 
 // =============================================================================
@@ -431,7 +431,7 @@ export const getTheme = (id: ThemeId): ThemeConfig => {
 // Будет заменена на контекст
 // =============================================================================
 
-export const theme = steppeTheme;
+export const theme = lightTheme;
 
 // =============================================================================
 // ХЕЛПЕРЫ
@@ -448,7 +448,7 @@ export const isDarkTheme = (id: ThemeId): boolean => {
  * Получить фон для App контейнера
  */
 export const getAppBackground = (id: ThemeId): string => {
-  return themes[id]?.backgrounds.primary || 'bg-stone-900';
+  return getTheme(id).backgrounds.primary;
 };
 
 // Реэкспорт стилей меню

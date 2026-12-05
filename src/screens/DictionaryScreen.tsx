@@ -1,9 +1,8 @@
 import { supportsWordCommunity } from '../courses/access';
 // src/screens/DictionaryScreen.tsx
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, Search, Check, Volume2, ArrowLeft, Loader2, RefreshCw, ChevronDown, ChevronRight, Mic, Square, X } from 'lucide-react';
+import { BookOpen, Search, Check, ArrowLeft, Loader2, RefreshCw, ChevronDown, ChevronRight, Mic, Square, X } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { StickyHeader } from '../components/StickyHeader';
 import { useTheme } from '../theme/ThemeContext';
@@ -150,9 +149,10 @@ const QuickRecord: React.FC<{
 const EMPTY_WORDS: ApiWord[] = [];
 
 export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => {
-  useGameLang(); // перерисовка подсказок при смене языка
+  const language = useGameLang(); // перерисовка подсказок при смене языка
   const { state, goBack, navigateToWord } = store;
   const { stats } = state;
+  const learned = useMemo(() => new Set(stats.learnedWords.map(word => word.trim().toUpperCase())), [stats.learnedWords]);
   const { theme, isDark } = useTheme();
 
   useBackButton(() => goBack());
@@ -162,23 +162,25 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [showLearnedOnly, setShowLearnedOnly] = useState(false);
   const [expandedWordId, setExpandedWordId] = useState<string | null>(null);
-  const [tooltipWordId, setTooltipWordId] = useState<string | null>(null);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [visibleLimit, setVisibleLimit] = useState(WORDS_PER_PAGE);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const query = searchQuery.trim().toLocaleLowerCase();
+  const filtering = Boolean(query || showLearnedOnly);
+  const searchUnloaded = filtering && (!showLearnedOnly || learned.size > 0);
+  const hasFilters = filtering || selectedCategory !== null;
 
   // API data
   const [apiCategories, setApiCategories] = useState<ApiCategory[]>([]);
   const { state: authState } = useAuth();
   const canRecordAudio = authState.user?.role === 'moderator' || authState.user?.role === 'admin';
-  const [page, setPage] = useState<{ category: string | null; words: ApiWord[]; total: number; error: string | null } | null>(null);
-  const [loadingMorePage, setLoadingMorePage] = useState<typeof page>(null);
+  const [page, setPage] = useState<{ category: string | null; words: ApiWord[]; total: number; error: string | null; moreError?: boolean } | null>(null);
   const [retryKey, setRetryKey] = useState(0);
   const activePage = page?.category === selectedCategory ? page : null;
   const words = activePage?.words ?? EMPTY_WORDS;
   const totalWords = activePage?.total ?? 0;
   const loading = !activePage;
-  const loadingMore = !!activePage && loadingMorePage === activePage;
+  const hasUnloaded = words.length < totalWords;
+  const loadingMore = Boolean(activePage && !activePage.moreError && hasUnloaded && (searchUnloaded || (!filtering && words.length < visibleLimit)));
   const error = activePage?.error ?? null;
 
   // Fetch categories on mount
@@ -189,7 +191,7 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
   }, []);
 
   // Fetch words
-  const fetchWords = useCallback(async (categoryId: string | null, offset = 0) => {
+  const fetchWords = useCallback(async (categoryId: string | null, offset = 0, limit = WORDS_PER_PAGE) => {
     const params: {
       status: 'verified';
       limit: number;
@@ -197,7 +199,7 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
       categoryId?: string;
     } = {
       status: 'verified',
-      limit: WORDS_PER_PAGE,
+      limit,
       offset,
     };
     if (categoryId) params.categoryId = categoryId;
@@ -218,16 +220,23 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
     return () => { cancelled = true; };
   }, [selectedCategory, fetchWords, retryKey]);
 
-  const handleLoadMore = useCallback(() => {
-    if (!activePage || loadingMore || words.length >= totalWords) return;
-    const requestedPage = activePage;
-    setLoadingMorePage(requestedPage);
-    fetchWords(selectedCategory, words.length)
-      .then(res => setPage(prev => prev === requestedPage
-        ? { ...prev, words: [...prev.words, ...res.words], total: res.total } : prev))
-      .catch(err => console.error('Failed to load more:', err))
-      .finally(() => setLoadingMorePage(prev => prev === requestedPage ? null : prev));
-  }, [activePage, loadingMore, words.length, totalWords, selectedCategory, fetchWords]);
+  useEffect(() => {
+    if (!activePage || !loadingMore) return;
+    let current = true;
+    fetchWords(activePage.category, activePage.words.length, filtering ? 200 : WORDS_PER_PAGE)
+      .then(result => {
+        if (!current) return;
+        setPage(previous => previous === activePage ? {
+          ...previous,
+          words: [...previous.words, ...result.words],
+          total: result.words.length ? result.total : previous.words.length,
+        } : previous);
+      })
+      .catch(() => {
+        if (current) setPage(previous => previous === activePage ? { ...previous, moreError: true } : previous);
+      });
+    return () => { current = false; };
+  }, [activePage, fetchWords, filtering, loadingMore]);
 
   const handleRetry = useCallback(() => {
     setPage(null);
@@ -236,34 +245,35 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
 
   // Client-side filtering (search + learned)
   const filteredWords = useMemo(() => {
+    void language;
     let result = words;
 
     if (showLearnedOnly) {
-      result = result.filter(w => stats.learnedWords.includes(w.bur));
+      result = result.filter(w => learned.has(w.bur.trim().toUpperCase()));
     }
 
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
+    if (query) {
       result = result.filter(
-        w => w.bur.toLowerCase().includes(query) || w.ru.toLowerCase().includes(query)
+        w => w.bur.toLowerCase().includes(query) || w.ru.toLowerCase().includes(query) || hintOf(w).toLowerCase().includes(query)
       );
     }
 
     return result;
-  }, [words, showLearnedOnly, searchQuery, stats.learnedWords]);
+  }, [words, showLearnedOnly, query, learned, language]);
 
   // Group by categories
   const wordsByCategory = useMemo(() => {
+    const visible = filteredWords.slice(0, visibleLimit);
     if (selectedCategory) {
       const cat = apiCategories.find(c => c._id === selectedCategory);
-      return [{ category: cat ?? null, words: filteredWords }];
+      return [{ category: cat ?? null, words: visible }];
     }
 
     const categoryMap = new Map(apiCategories.map(c => [c._id, c]));
     const grouped = new Map<string, ApiWord[]>();
     const uncategorized: ApiWord[] = [];
 
-    for (const word of filteredWords) {
+    for (const word of visible) {
       if (word.categoryId && categoryMap.has(word.categoryId)) {
         const arr = grouped.get(word.categoryId) || [];
         arr.push(word);
@@ -287,162 +297,55 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
     }
 
     return result;
-  }, [selectedCategory, filteredWords, apiCategories]);
+  }, [selectedCategory, filteredWords, apiCategories, visibleLimit]);
 
-  const handleSpeakClick = (wordId: string) => {
-    setTooltipWordId(prev => prev === wordId ? null : wordId);
-    setTimeout(() => setTooltipWordId(prev => prev === wordId ? null : prev), 2000);
-  };
-
-  // --- Category dropdown logic ---
-  const selectedCategoryData = useMemo(
-    () => apiCategories.find(c => c._id === selectedCategory) ?? null,
-    [apiCategories, selectedCategory]
-  );
-
-  const toggleDropdown = useCallback(() => {
-    if (!dropdownOpen && triggerRef.current) {
-      const rect = triggerRef.current.getBoundingClientRect();
-      setDropdownStyle({
-        position: 'fixed',
-        top: rect.bottom + 6,
-        left: rect.left,
-        width: rect.width,
-      });
-    }
-    setDropdownOpen(prev => !prev);
-  }, [dropdownOpen]);
-
-  // Close dropdown on Escape
-  useEffect(() => {
-    if (!dropdownOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDropdownOpen(false);
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [dropdownOpen]);
-
-  const hasMore = words.length < totalWords;
+  function resetFilters() {
+    setSearchQuery('');
+    setSelectedCategory(null);
+    setShowLearnedOnly(false);
+    setVisibleLimit(WORDS_PER_PAGE);
+    searchRef.current?.focus();
+  }
 
   return (
-    <div className={cn(theme.backgrounds.primaryGradient, "min-h-[100dvh] flex flex-col relative overflow-x-hidden")}>
-      {/* Sticky Header при скролле */}
-      <StickyHeader
-        title="Словарь"
-        onBack={() => goBack()}
-        rightElement={
-          <div className={cn(
-            "text-sm px-3 py-1 rounded-full flex items-center gap-1",
-            isDark ? "bg-white/20 text-white" : "bg-black/10 text-stone-700"
-          )}>
-            <BookOpen size={14} />
-            {stats.learnedWords.length}/{totalWords}
+    <div className="ui-page min-h-[100dvh]">
+      <StickyHeader title="Словарь" onBack={goBack} />
+      <header className="ui-header border-b pt-[max(1rem,env(safe-area-inset-top))]">
+        <div className="max-w-2xl mx-auto px-4 pb-5">
+          <div className="flex items-center gap-3 mb-4">
+            <button type="button" onClick={goBack} aria-label="Назад" className="ui-secondary border min-w-11 h-11 grid place-items-center rounded-xl"><ArrowLeft size={20} /></button>
+            <div className="min-w-0">
+              <h1 className="ui-text text-2xl font-semibold">Словарь</h1>
+              <p className="ui-dimmed text-sm">Выучено слов · {learned.size}</p>
+            </div>
           </div>
-        }
-      />
-
-      {/* Декоративный фон */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-
-
-      </div>
-
-      {/* Header */}
-      <header className={cn(theme.header.bg, theme.header.text, "relative z-10 p-4 pb-4 border-b overflow-visible")}>
-
-        <div className="flex items-center gap-3 mb-1">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => goBack()}
-            className="p-2 -ml-1 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
-          >
-            <ArrowLeft size={22} className={theme.header.text} />
-          </motion.button>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] opacity-60">раздел</span>
-        </div>
-        <div className="flex items-end justify-between gap-3 mb-3 px-1">
-          <div className="flex-1 min-w-0">
-            <h1 className="text-[24px] font-semibold leading-tight">Словарь</h1>
-            <p className="text-xs opacity-70 mt-0.5">
-              Выучено {stats.learnedWords.length} из {totalWords} слов
-            </p>
+          <div className="relative mb-3">
+            <Search size={19} aria-hidden className="ui-dimmed absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input ref={searchRef} type="text" aria-label="Поиск по слову или переводу" placeholder="Слово или перевод" value={searchQuery}
+              onChange={event => { setSearchQuery(event.target.value); setVisibleLimit(WORDS_PER_PAGE); }}
+              className="w-full min-h-12 pl-10 pr-12 rounded-xl" />
+            {searchQuery && <button type="button" aria-label="Очистить поиск" onClick={() => { setSearchQuery(''); setVisibleLimit(WORDS_PER_PAGE); searchRef.current?.focus(); }}
+              className="absolute right-0 inset-y-0 w-11 grid place-items-center ui-dimmed"><X size={18} /></button>}
           </div>
-          <div className="text-sm bg-white/20 px-3 py-1 rounded-full flex items-center gap-1 flex-shrink-0">
-            <BookOpen size={14} />
-            {stats.learnedWords.length}/{totalWords}
-          </div>
-        </div>
-        <div className="mb-4 mx-1 h-1.5 rounded-full bg-white/20 overflow-hidden">
-          <motion.div
-            className="h-full rounded-full bg-amber-400"
-            initial={{ width: 0 }}
-            animate={{ width: `${totalWords > 0 ? (stats.learnedWords.length / totalWords) * 100 : 0}%` }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-          />
-        </div>
-
-        {/* Search */}
-        <div className="relative mb-3">
-          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" />
-          <input
-            type="text"
-            placeholder="Поиск слова..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/30"
-          />
-        </div>
-
-        {/* Filters row */}
-        <div className="flex items-center gap-2">
-          {/* Learned toggle */}
-          <button
-            onClick={() => setShowLearnedOnly(!showLearnedOnly)}
-            className={cn(
-              'flex-none px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1',
-              showLearnedOnly
-                ? cn('bg-white/90', theme.text.accent)
-                : 'bg-white/20 text-white'
-            )}
-          >
-            <Check size={14} />
-            Выученные
-          </button>
-
-          {/* Category dropdown trigger */}
-          <div className="flex-1 min-w-0">
-            <button
-              ref={triggerRef}
-              onClick={toggleDropdown}
-              className={cn(
-                'w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-sm font-medium transition-all',
-                'focus:outline-none text-white',
-                selectedCategoryData
-                  ? 'bg-white/30 active:bg-white/35'
-                  : 'bg-white/20 active:bg-white/25',
-                dropdownOpen && 'ring-1 ring-white/30',
-              )}
-            >
-              <span className="truncate">
-                {selectedCategoryData
-                  ? `${selectedCategoryData.emoji ?? ''} ${selectedCategoryData.name}`
-                  : 'Все категории'}
-              </span>
-              <motion.span
-                animate={{ rotate: dropdownOpen ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <ChevronDown size={14} className="text-white/70" />
-              </motion.span>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" aria-pressed={showLearnedOnly} onClick={() => { setShowLearnedOnly(!showLearnedOnly); setVisibleLimit(WORDS_PER_PAGE); }}
+              className={cn('inline-flex gap-2 items-center min-h-11 px-3 rounded-xl border text-sm font-medium', showLearnedOnly ? 'ui-primary' : 'ui-secondary')}>
+              <Check size={16} aria-hidden />Выученные
             </button>
+            {apiCategories.length > 0 && <select aria-label="Категория слов" value={selectedCategory ?? ''}
+              onChange={event => { setSelectedCategory(event.target.value || null); setVisibleLimit(WORDS_PER_PAGE); }}
+              className="ui-secondary flex-1 min-w-32 max-w-full min-h-11 px-2 rounded-xl border text-sm">
+              <option value="">Все категории</option>
+              {apiCategories.map(cat => <option key={cat._id} value={cat._id}>{cat.name}</option>)}
+            </select>}
           </div>
         </div>
       </header>
-
-      {/* Content */}
-      <main className="flex-1 p-4 overflow-auto relative z-10 pb-24">
+      <main className="max-w-2xl mx-auto px-4 py-5 pb-24">
+        <p role="status" className="ui-dimmed mb-3 text-sm">
+          {loading ? 'Загружаем слова…' : loadingMore && filtering ? 'Ищем по всему словарю…'
+            : activePage?.moreError && filtering ? 'Поиск прерван' : error ? '' : filtering ? `Найдено слов · ${filteredWords.length}` : `Слов в списке · ${totalWords}`}
+        </p>
         {/* Loading state */}
         {loading && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-2">
@@ -496,7 +399,7 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
         )}
 
         {/* Empty state */}
-        {!loading && !error && filteredWords.length === 0 && (
+        {!loading && !error && !loadingMore && !activePage?.moreError && filteredWords.length === 0 && (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -506,11 +409,12 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
               <BookOpen size={40} className={theme.text.muted} />
             </div>
             <h3 className={cn("text-lg font-semibold mb-2", theme.text.secondary)}>
-              Слов не найдено
+              {showLearnedOnly && !learned.size ? 'Пока нет выученных слов' : 'Слов не найдено'}
             </h3>
             <p className={theme.text.muted}>
-              Попробуйте изменить фильтры поиска
+              {showLearnedOnly && !learned.size ? 'Найди слово в игре три раза, и оно появится здесь.' : hasFilters ? 'Попробуй другой запрос или сбрось фильтры.' : 'Список пока пуст.'}
             </p>
+            {hasFilters && <button type="button" onClick={resetFilters} className="ui-secondary border mt-4 px-4 min-h-11 rounded-xl">Сбросить фильтры</button>}
           </motion.div>
         )}
 
@@ -534,9 +438,8 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
                 )}
 
                 {/* Word cards */}
-                {catWords.map((word, index) => {
-                  const isLearned = stats.learnedWords.includes(word.bur);
-                  const globalIdx = groupIdx * 100 + index;
+                {catWords.map(word => {
+                  const isLearned = learned.has(word.bur.trim().toUpperCase());
                   const isExpanded = expandedWordId === word._id;
 
                   const hasExample = word.exampleBur || word.exampleRu;
@@ -548,14 +451,10 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
                   const hasExtra = hasExample || hasPronunciation || hasSynonyms || hasAntonyms || hasDialect || hasPartOfSpeech;
 
                   return (
-                    <motion.div
+                    <div
                       key={word._id}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: Math.min(globalIdx * 0.025, 0.4) }}
-                      onClick={() => setExpandedWordId(prev => prev === word._id ? null : word._id)}
                       className={cn(
-                        'relative rounded-2xl px-3 py-2.5 cursor-pointer',
+                        'relative rounded-2xl px-3 py-2.5',
                         'transition-all duration-200',
                         // Фон
                         isDark ? 'bg-white/[0.06]' : 'bg-white/80',
@@ -576,61 +475,20 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
                     >
                       {/* Collapsed row */}
                       <div className="flex items-center gap-3">
-                        <span
-                          className={cn(
-                            'w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 font-extrabold text-sm',
-                            isLearned
-                              ? isDark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-100 text-emerald-700'
-                              : isDark ? 'bg-amber-500/12 text-amber-300' : 'bg-amber-50 text-amber-700',
-                          )}
-                        >
-                          {word.bur.charAt(0)}
-                        </span>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className={cn(
-                              'font-semibold text-[15px] truncate leading-tight',
-                              theme.text.primary,
-                            )}>
-                              {word.bur.charAt(0) + word.bur.slice(1).toLowerCase()}
-                            </span>
-                            {word.audioUrl && (
-                              <WaveAudioButton src={word.audioUrl} size="sm" className="flex-shrink-0" />
-                            )}
-                            {canRecordAudio && supportsWordCommunity(word._id) && (
-                              <QuickRecord
-                                wordId={word._id}
-                                hasAudio={!!word.audioUrl}
-                                isDark={isDark}
-                                onSaved={(audioUrl) =>
-                                  setPage(prev => prev ? { ...prev, words: prev.words.map(w => w._id === word._id ? { ...w, audioUrl } : w) } : prev)
-                                }
-                              />
-                            )}
-                            {isLearned && (
-                              <span className={cn(
-                                'text-[10px] font-medium px-1.5 py-0.5 rounded-full flex-shrink-0',
-                                isDark ? 'bg-emerald-400/15 text-emerald-400' : 'bg-emerald-100 text-emerald-600',
-                              )}>
-                                выучено
-                              </span>
-                            )}
-                          </div>
-                          <div className={cn('text-[11px] truncate mt-0.5 leading-none', theme.text.muted)}>
-                            {hintOf(word)}
-                          </div>
-                        </div>
-
-                        {/* Chevron */}
-                        <motion.div
-                          animate={{ rotate: isExpanded ? 180 : 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="flex-shrink-0 pl-1"
-                        >
-                          <ChevronDown size={16} className={cn(
-                            isDark ? 'text-white/25' : 'text-stone-400',
-                          )} />
-                        </motion.div>
+                        <button type="button" aria-expanded={isExpanded}
+                          onClick={() => setExpandedWordId(prev => prev === word._id ? null : word._id)}
+                          className="flex items-center gap-3 text-left min-h-11 min-w-0 flex-1 rounded-lg">
+                          <span className="ui-soft ui-accent-text w-10 h-10 grid place-items-center rounded-xl shrink-0 font-bold" aria-hidden>{isLearned ? <Check size={18} /> : word.bur.charAt(0)}</span>
+                          <span className="min-w-0 flex-1 break-words">
+                            <span className="ui-text block font-semibold">{word.bur}</span>
+                            <span className="ui-dimmed block text-sm">{hintOf(word)}</span>
+                            {isLearned && <span className="ui-accent-text text-xs">Выучено</span>}
+                          </span>
+                          <ChevronDown size={16} aria-hidden className={cn('ui-dimmed shrink-0', isExpanded && 'rotate-180')} />
+                        </button>
+                        {word.audioUrl && <WaveAudioButton src={word.audioUrl} size="sm" />}
+                        {canRecordAudio && supportsWordCommunity(word._id) && <QuickRecord wordId={word._id} hasAudio={!!word.audioUrl} isDark={isDark}
+                          onSaved={audioUrl => setPage(prev => prev ? { ...prev, words: prev.words.map(w => w._id === word._id ? { ...w, audioUrl } : w) } : prev)} />}
                       </div>
 
                       {/* Expanded content */}
@@ -750,39 +608,6 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
 
                               {/* Actions row */}
                               <div className="flex items-center gap-2 pt-1">
-                                {/* Audio button (disabled) */}
-                                <div className="relative">
-                                  <button
-                                    onClick={(e) => { e.stopPropagation(); handleSpeakClick(word._id); }}
-                                    className={cn(
-                                      "flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-medium cursor-not-allowed opacity-40",
-                                      isDark ? 'bg-white/[0.06] text-white/60' : 'bg-stone-100 text-stone-500',
-                                    )}
-                                    title="В разработке"
-                                  >
-                                    <Volume2 size={12} />
-                                    Озвучка
-                                  </button>
-                                  <AnimatePresence>
-                                    {tooltipWordId === word._id && (
-                                      <motion.div
-                                        initial={{ opacity: 0, y: 4 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: 4 }}
-                                        transition={{ duration: 0.15 }}
-                                        className={cn(
-                                          "absolute -top-8 left-0 px-2 py-0.5 rounded-md text-[10px] font-medium whitespace-nowrap z-50 shadow-lg",
-                                          isDark ? "bg-stone-700 text-stone-200" : "bg-stone-800 text-white",
-                                        )}
-                                      >
-                                        В разработке
-                                      </motion.div>
-                                    )}
-                                  </AnimatePresence>
-                                </div>
-
-                                <div className="flex-1" />
-
                                 {/* Open full page */}
                                 <button
                                   onClick={(e) => { e.stopPropagation(); navigateToWord(word._id); }}
@@ -801,114 +626,23 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
                           </motion.div>
                         )}
                       </AnimatePresence>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </React.Fragment>
             ))}
 
-            {/* Load more */}
-            {hasMore && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="flex justify-center pt-3"
-              >
-                <motion.button
-                  whileTap={{ scale: 0.95 }}
-                  onClick={handleLoadMore}
-                  disabled={loadingMore}
-                  className={cn(
-                    "flex items-center gap-2 px-5 py-2 rounded-2xl font-medium text-sm transition-colors",
-                    isDark
-                      ? "bg-white/[0.06] border border-white/[0.06] text-white/70 hover:bg-white/10 disabled:opacity-50"
-                      : "bg-white/80 border border-stone-200/60 text-stone-600 hover:bg-white disabled:opacity-50"
-                  )}
-                >
-                  {loadingMore ? (
-                    <>
-                      <Loader2 size={14} className="animate-spin" />
-                      Загрузка...
-                    </>
-                  ) : (
-                    <>
-                      Показать ещё {Math.min(WORDS_PER_PAGE, totalWords - words.length)}
-                    </>
-                  )}
-                </motion.button>
-              </motion.div>
-            )}
           </div>
         )}
+        {activePage?.moreError && <div role="alert" className="ui-card border rounded-xl mt-3 p-4 text-sm">
+          Не удалось загрузить остальные слова.
+          <button type="button" className="ui-accent-text min-h-11 px-3 font-semibold" onClick={() => setPage({ ...activePage, moreError: false })}>Повторить загрузку</button>
+        </div>}
+        {!error && !loading && (filteredWords.length > visibleLimit || (!filtering && hasUnloaded)) && (
+          <button type="button" disabled={loadingMore || activePage?.moreError} onClick={() => setVisibleLimit(limit => limit + WORDS_PER_PAGE)}
+            className="ui-secondary min-h-11 w-full mt-4 rounded-xl border font-semibold disabled:opacity-60">{loadingMore ? 'Загружаем…' : 'Показать ещё'}</button>
+        )}
       </main>
-
-      {/* Category dropdown portal — rendered outside stacking contexts */}
-      {createPortal(
-        <AnimatePresence>
-          {dropdownOpen && (
-            <div key="category-dropdown">
-              {/* Invisible backdrop to catch outside clicks */}
-              <div
-                className="fixed inset-0 z-[9998]"
-                onClick={() => setDropdownOpen(false)}
-              />
-              {/* Dropdown menu */}
-              <motion.div
-                initial={{ opacity: 0, y: -4, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -4, scale: 0.97 }}
-                transition={{ duration: 0.15 }}
-                style={dropdownStyle}
-                className={cn(
-                  "fixed z-[9999] rounded-xl shadow-xl max-h-64 overflow-y-auto overscroll-contain",
-                  isDark
-                    ? "bg-stone-800 border border-white/10"
-                    : "bg-white border border-stone-200 shadow-stone-200/50",
-                )}
-              >
-                {/* All categories option */}
-                <button
-                  onClick={() => { setSelectedCategory(null); setDropdownOpen(false); }}
-                  className={cn(
-                    'w-full text-left px-3 py-2.5 text-sm font-medium transition-colors flex items-center gap-2',
-                    'focus:outline-none',
-                    !selectedCategory
-                      ? (isDark ? 'bg-white/10 text-white' : 'bg-stone-100 text-stone-900')
-                      : (isDark ? 'text-white/80 hover:bg-white/[0.06] active:bg-white/10' : 'text-stone-700 hover:bg-stone-50 active:bg-stone-100'),
-                  )}
-                >
-                  <span className="text-base">📚</span>
-                  <span>Все категории</span>
-                  {!selectedCategory && <Check size={14} className="ml-auto opacity-60" />}
-                </button>
-
-                {/* Divider */}
-                <div className={cn("h-px", isDark ? "bg-white/[0.08]" : "bg-stone-100")} />
-
-                {/* Category items */}
-                {apiCategories.map((cat) => (
-                  <button
-                    key={cat._id}
-                    onClick={() => { setSelectedCategory(cat._id); setDropdownOpen(false); }}
-                    className={cn(
-                      'w-full text-left px-3 py-2.5 text-sm font-medium transition-colors flex items-center gap-2',
-                      'focus:outline-none',
-                      selectedCategory === cat._id
-                        ? (isDark ? 'bg-white/10 text-white' : 'bg-stone-100 text-stone-900')
-                        : (isDark ? 'text-white/80 hover:bg-white/[0.06] active:bg-white/10' : 'text-stone-700 hover:bg-stone-50 active:bg-stone-100'),
-                    )}
-                  >
-                    <span className="text-base">{cat.emoji}</span>
-                    <span className="truncate">{cat.name}</span>
-                    {selectedCategory === cat._id && <Check size={14} className="ml-auto flex-shrink-0 opacity-60" />}
-                  </button>
-                ))}
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>,
-        document.body
-      )}
     </div>
   );
 };

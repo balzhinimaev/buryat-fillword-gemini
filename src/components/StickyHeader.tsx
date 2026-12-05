@@ -51,7 +51,9 @@ export const StickyHeader: React.FC<StickyHeaderProps> = ({
       setHasScrolled(false);
     }
     
-    lastScrollY.current = currentScrollY;
+    if (currentScrollY <= scrollThreshold || Math.abs(scrollDiff) > scrollUpThreshold) {
+      lastScrollY.current = currentScrollY;
+    }
   }, [scrollThreshold, scrollUpThreshold]);
 
   useEffect(() => {

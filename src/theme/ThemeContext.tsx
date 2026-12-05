@@ -1,6 +1,6 @@
 // src/theme/ThemeContext.tsx
 import React, { createContext, useContext, useMemo, useEffect } from 'react';
-import { themes, type ThemeConfig } from './index';
+import { getTheme, themes, isDarkTheme, type ThemeConfig } from './index';
 import type { ThemeId } from '../types';
 
 interface ThemeContextValue {
@@ -17,16 +17,17 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ themeId, children }) => {
+  const resolvedId = getTheme(themeId).id;
   useEffect(() => {
-    document.documentElement.dataset.fillwordTheme = themeId;
+    document.documentElement.dataset.fillwordTheme = resolvedId;
     return () => { delete document.documentElement.dataset.fillwordTheme; };
-  }, [themeId]);
+  }, [resolvedId]);
 
   const value = useMemo(() => ({
-    theme: themes[themeId] || themes.steppe,
-    themeId,
-    isDark: themeId === 'steppe' || themeId === 'dark',
-  }), [themeId]);
+    theme: themes[resolvedId],
+    themeId: resolvedId,
+    isDark: isDarkTheme(resolvedId),
+  }), [resolvedId]);
 
   return (
     <ThemeContext.Provider value={value}>
@@ -45,9 +46,9 @@ export const useTheme = (): ThemeContextValue => {
   if (!context) {
     // Fallback на дефолтную тему если контекст не найден
     return {
-      theme: themes.steppe,
-      themeId: 'steppe',
-      isDark: true,
+      theme: themes.light,
+      themeId: 'light',
+      isDark: false,
     };
   }
   return context;

@@ -485,6 +485,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ store }) => {
                 <motion.button
                   key={l.value}
                   whileTap={{ scale: 0.98 }}
+                  aria-pressed={isSelected}
                   onClick={() => setGameLang(l.value)}
                   className={cn(
                     'p-3 rounded-xl border-2 text-sm font-semibold transition-all',
@@ -535,6 +536,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ store }) => {
                   <motion.button
                     key={d.code || 'any'}
                     whileTap={{ scale: 0.98 }}
+                    aria-pressed={isSelected}
                     onClick={() => selectDialect(d.code)}
                     className={cn(
                       'p-3 rounded-xl border-2 text-sm font-semibold transition-all',
@@ -584,6 +586,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ store }) => {
                   key={t.id}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
+                  aria-pressed={isSelected}
                   onClick={() => handleThemeChange(t.id)}
                   className={cn(
                     'relative p-3 rounded-xl border-2 transition-all',
@@ -698,6 +701,7 @@ const ToggleSwitchThemed: React.FC<ToggleSwitchThemedProps> = ({
   theme,
 }) => (
   <button
+    type="button" role="switch" aria-checked={enabled} aria-label={label}
     onClick={() => onChange(!enabled)}
     className={cn(
       "w-full flex items-center justify-between p-4 transition-colors",
@@ -797,6 +801,7 @@ const DifficultySelector: React.FC<DifficultySelectorProps> = ({
           key={opt.id}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
+          aria-pressed={isSelected}
           onClick={() => onChange(opt.id)}
           className={cn(
             'relative flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-all',

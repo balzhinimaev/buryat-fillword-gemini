@@ -92,7 +92,7 @@ export interface MenuThemeStyles {
 }
 
 /**
- * Тема "Степь" (тёмная, по умолчанию)
+ * Тема "Степь" (тёмная)
  */
 const steppeMenuStyles: MenuThemeStyles = {
   pageBackground: 'bg-stone-900',
@@ -332,7 +332,7 @@ export const menuThemes: Record<ThemeId, MenuThemeStyles> = {
  * Получить стили меню по ID темы
  */
 export const getMenuStyles = (themeId: ThemeId): MenuThemeStyles => {
-  return menuThemes[themeId] || menuThemes.steppe;
+  return menuThemes[themeId] || menuThemes.light;
 };
 
 export default menuThemes;

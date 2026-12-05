@@ -86,15 +86,15 @@ it('plays English with the original drag field and stars, restores it, and leave
   const draft = readClassicDraft('home')!;
   const letters = () => [...document.querySelectorAll<HTMLElement>('[data-r]')];
   const draw = (index: number) => {
-    letters().forEach(cell => {
-      const r = Number(cell.dataset.r), c = Number(cell.dataset.c);
-      cell.getBoundingClientRect = () => ({ x: c*50, y: r*50, left: c*50, top: r*50, right: c*50+48, bottom: r*50+48, width: 48, height: 48, toJSON: () => ({}) });
-    });
+    const board = screen.getByRole('group', { name: 'Игровое поле' });
+    Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: (x: number, y: number) =>
+      board.querySelector(`[data-r="${Math.floor(y / 50)}"][data-c="${Math.floor(x / 50)}"]`) });
     const path = draft.board.placedWords[index].path;
     const start = document.querySelector(`[data-r="${path[0].r}"][data-c="${path[0].c}"]`)!;
     fireEvent.pointerDown(start, { button: 0, clientX: path[0].c*50+20, clientY: path[0].r*50+20 });
-    path.slice(1).forEach(c => fireEvent.pointerMove(window, { clientX: c.c*50+20, clientY: c.r*50+20 }));
-    fireEvent.pointerUp(window);
+    path.slice(1, -1).forEach(c => fireEvent.pointerMove(board, { clientX: c.c*50+20, clientY: c.r*50+20 }));
+    const last = path[path.length - 1];
+    fireEvent.pointerUp(board, { clientX: last.c*50+20, clientY: last.r*50+20 });
   };
   draw(0);
   await waitFor(() => expect(readClassicDraft('home')?.found).toHaveLength(1));
@@ -103,7 +103,9 @@ it('plays English with the original drag field and stars, restores it, and leave
   // The store clears the resume hint on entry; the new draft recovery supplies it on return.
   view = render(<Harness />);
   fireEvent.click(await screen.findByRole('button', { name: /Продолжить игру/ }));
-  await waitFor(() => expect(screen.getByText('1/6')).toBeInTheDocument());
+  const progress = await screen.findByRole('progressbar', { name: 'Найдено слов' });
+  await waitFor(() => expect(progress).toHaveAttribute('aria-valuenow', '1'));
+  expect(progress).toHaveAttribute('aria-valuemax', '6');
   expect(letters().map(c => c.textContent)).toEqual(before);
   for (let i = 1; i < draft.board.placedWords.length; i++) draw(i);
   await waitFor(() => expect(completedLessons(undefined, englishCourse)).toEqual(['home']));

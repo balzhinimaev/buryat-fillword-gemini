@@ -103,9 +103,9 @@ it('offers theme selection between settings and profile using the existing setti
   expect(trigger.parentElement?.previousElementSibling).toBe(screen.getByRole('button', {name: 'Открыть настройки'}));
   expect(trigger.parentElement?.nextElementSibling).toBe(screen.getByRole('button', {name: 'Открыть профиль'}));
   fireEvent.click(trigger);
-  expect(screen.getByRole('radio', {name: 'Степь'})).toBeChecked();
-  fireEvent.click(screen.getByRole('radio', {name: 'Светлая'}));
-  expect(store.updateSettings).toHaveBeenCalledWith({theme: 'light'});
+  expect(screen.getByRole('radio', {name: 'Светлая'})).toBeChecked();
+  fireEvent.click(screen.getByRole('radio', {name: 'Степь'}));
+  expect(store.updateSettings).toHaveBeenCalledWith({theme: 'steppe'});
   expect(trigger).toHaveAttribute('aria-expanded', 'false');
   expect(trigger).toHaveFocus();
   expect(store.navigate).not.toHaveBeenCalled();

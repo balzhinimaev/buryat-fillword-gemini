@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
+  BarChart3,
   ChevronRight,
   Hammer,
   Loader2,
@@ -34,25 +35,21 @@ export const ProfileScreen: React.FC<Props> = ({ store }) => {
   useBackButton(() => goBack());
 
   const myId = authState.user?._id ?? null;
-  const [profile, setProfile] = useState<UserProfileResponse | null>(null);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
+  const [response, setResponse] = useState<{ id: string; attempt: number; profile: UserProfileResponse | null } | null>(null);
+  const currentResponse = response && response.id === myId && response.attempt === attempt ? response : null;
+  const loading = Boolean(myId && !currentResponse);
+  const profile = currentResponse?.profile;
+  const error = currentResponse && !profile ? 'Не удалось загрузить данные профиля.' : '';
 
-  const load = () => {
-    if (!myId) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    setError('');
+  useEffect(() => {
+    if (!myId) return;
+    let current = true;
     api.getUserProfile(myId)
-      .then(setProfile)
-      .catch((e) => setError((e as { message?: string })?.message || 'Не удалось загрузить профиль'))
-      .finally(() => setLoading(false));
-  };
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(load, [myId]);
+      .then(profile => { if (current) setResponse({ id: myId, attempt, profile }); })
+      .catch(() => { if (current) setResponse({ id: myId, attempt, profile: null }); });
+    return () => { current = false; };
+  }, [myId, attempt]);
 
   const providerLabel = authState.user?.telegramId
     ? 'Telegram'
@@ -143,10 +140,10 @@ export const ProfileScreen: React.FC<Props> = ({ store }) => {
             'rounded-2xl p-6 border text-center',
             isDark ? 'ui-card border-stone-700/50' : 'bg-white border-stone-200 shadow-sm',
           )}>
-            <p className={cn('text-sm mb-3', theme.text.muted)}>{error}</p>
+            <p role="alert" className={cn('text-sm mb-3', theme.text.muted)}>{error}</p>
             <button
               type="button"
-              onClick={load}
+              onClick={() => setAttempt(value => value + 1)}
               className="px-4 py-2 rounded-xl ui-primary text-sm font-semibold inline-flex items-center gap-1.5"
             >
               <RefreshCw size={14} /> Повторить
@@ -167,6 +164,7 @@ export const ProfileScreen: React.FC<Props> = ({ store }) => {
         {/* Быстрые действия */}
         <div className="space-y-2 pt-2">
           {!isAdditionalCourse() && actionRow(<Hammer size={17} />, 'Мой вклад в словарь', () => navigate('contribute'))}
+          {error && actionRow(<BarChart3 size={17} />, 'Открыть статистику', () => navigate('stats'))}
           {actionRow(<Settings size={17} />, 'Настройки', () => navigate('settings'))}
           {myId && actionRow(<LogOut size={17} />, 'Выйти из аккаунта', handleLogout, true)}
         </div>

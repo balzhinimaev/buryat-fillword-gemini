@@ -5,7 +5,7 @@ import { additionalCourse, courseTitle, isAdditionalCourse } from '../courses/ac
 import { completedLessons, syncCourseProgress } from '../courses/progress';
 import ReviewPractice from '../courses/ReviewPractice';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, AudioLines, Grid3X3, BarChart3, BookOpen, CheckCircle2, Flame, GraduationCap, Heart, HelpCircle, Home, MessageCircle, Play, RotateCcw, Settings, Shield, Star, Trophy, UserRound } from 'lucide-react';
+import { ArrowRight, AudioLines, Grid3X3, BarChart3, BookOpen, ChevronDown, CheckCircle2, Flame, GraduationCap, Heart, HelpCircle, Home, MessageCircle, Play, RotateCcw, Settings, Shield, Star, Trophy, UserRound } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { GameStore } from '../store/gameStore';
 import { useTheme } from '../theme/ThemeContext';
@@ -160,30 +160,11 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
                 <span><strong>Филлворды по главам</strong><small>Выбрать модуль и тему игры</small></span>
                 <ArrowRight size={20} aria-hidden />
               </button>
-            </div> : <>
-            <p className={cn('text-sm mb-3', styles.buttons.text.secondary)}>Несколько минут — ещё один шаг в изучении языка.</p>
-            <button type="button" onClick={continueLearning} className={cn('lesson-hero w-full rounded-[24px] p-6 sm:p-7 text-left text-white relative overflow-hidden', styles.buttons.play.gradient, focus)}>
+            </div> : <button type="button" onClick={continueLearning} className={cn('lesson-hero w-full rounded-[24px] p-6 sm:p-7 text-left text-white relative overflow-hidden', styles.buttons.play.gradient, focus)}>
               <svg aria-hidden="true" viewBox="0 0 120 120" className="hero-pattern absolute -right-4 -top-4 w-32 h-32 text-white/[0.07] pointer-events-none"><path d="M10 10h100v100H10zM43 10v100M77 10v100M10 43h100M10 77h100" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M27 27h66M27 60h33M60 60v33" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" /></svg>
-              <span className="text-xs font-medium tracking-wide text-white/75">{hasResume ? 'Игра ждёт тебя' : first ? 'Первый шаг' : 'Твой следующий шаг'}</span>
-              <span className="flex items-center gap-3 mt-3"><span className="flex-1 min-w-0"><span className="block text-[22px] sm:text-2xl font-semibold leading-tight">{primaryTitle}</span><span className="block text-sm mt-2 text-white/90 leading-relaxed">{primaryHint}</span></span><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/25"><Play size={23} aria-hidden /></span></span>
-            </button>
-            <button type="button" onClick={() => navigate('gameCatalog')} className={cn(card, focus, 'mt-3 w-full min-h-12 px-4 py-3 flex items-center justify-between gap-3 text-sm font-semibold', styles.buttons.text.primary)}><span className="flex items-center gap-2"><Play size={18} aria-hidden />Выбрать игру</span><ArrowRight size={18} aria-hidden /></button>
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mt-2">
-              <p className={cn('text-xs', styles.buttons.text.muted)}>{OFFLINE ? 'Можно играть без интернета' : 'Занимайся в своём темпе'}</p>
-
-            </div>
-            </>}
-          </section>
-
-          <section aria-label="План на сегодня" className={cn(card, 'p-4 sm:p-5')}>
-            <div className="flex items-start gap-3">
-              <CheckCircle2 size={20} className={cn('shrink-0 mt-0.5', goalDone ? 'text-emerald-500' : styles.buttons.text.muted)} />
-              <div className="flex-1 min-w-0"><h2 className={cn('font-semibold text-sm', styles.buttons.text.primary)}>{goalDone ? 'Цель дня выполнена' : 'Один игровой уровень сегодня'}</h2><p className={cn('text-xs mt-1 leading-relaxed', styles.buttons.text.muted)}>{goalDone ? 'Можно отдохнуть или повторить трудные слова.' : 'Небольшой шаг тоже считается. Начни с удобного режима.'}</p></div>
-              <span className={cn('text-sm tabular-nums shrink-0', styles.buttons.text.muted)}>{goalDone ? '1 / 1' : '0 / 1'}</span>
-            </div>
-            <div className={cn('grid grid-cols-3 gap-2 border-t mt-4 pt-4 text-xs', styles.buttons.card.border, styles.buttons.text.secondary)}>
-              <span className="flex flex-col gap-1.5"><span className="flex items-center gap-1.5"><Flame size={16} aria-hidden />Серия</span><strong className={cn("text-lg tabular-nums", styles.buttons.text.primary)}>{streak} дн.</strong></span><span className="flex flex-col gap-1.5"><span className="flex items-center gap-1.5"><Star size={16} aria-hidden />Звёзды</span><strong className={cn("text-lg tabular-nums", styles.buttons.text.primary)}>{stars}</strong></span><span className="flex flex-col gap-1.5"><span>Уровень</span><strong className={cn("text-lg tabular-nums", styles.buttons.text.primary)}>{level}</strong></span>
-            </div>
+              <span className="flex items-center gap-3"><span className="flex-1 min-w-0"><span className="block text-[22px] sm:text-2xl font-semibold leading-tight">{primaryTitle}</span><span className="block text-sm mt-2 text-white/90 leading-relaxed">{primaryHint}</span></span><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/25"><Play size={23} aria-hidden /></span></span>
+            </button>}
+            {OFFLINE && !english && <p className={cn('text-xs mt-2', styles.buttons.text.muted)}>Можно играть без интернета</p>}
           </section>
 
           <section aria-label="Занятия и игры" className="space-y-3">
@@ -209,9 +190,20 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
                 ? secondary('Повторить трудные слова', RotateCcw, () => setReviewOpen(true), `На повторение: ${mistakes}. Без таймера.`)
                 : <p className={cn('p-3 text-sm', styles.buttons.text.muted)}>Здесь появятся слова для повторения после проверки знаний.</p>}
               {course && completedLessons(undefined, course).length > 0 && secondary('Повторить слова по расписанию', RotateCcw, () => setSpacedReview(true), 'Вспомни слова из пройденных уроков')}
-              {secondary('Филворд дня', Play, () => { if (first) navigate('howto'); else store.startDailyGame(); }, 'Одна новая задача каждый день')}
+              {secondary('Филворд дня', Play, () => store.startDailyGame(), 'Одна новая задача каждый день')}
             </div>
           </section>
+          <section aria-label="План на сегодня" className={cn(card, 'p-4 sm:p-5')}>
+            <div className="flex items-start gap-3">
+              <CheckCircle2 size={20} className={cn('shrink-0 mt-0.5', goalDone ? 'text-emerald-500' : styles.buttons.text.muted)} />
+              <div className="flex-1 min-w-0"><h2 className={cn('font-semibold text-sm', styles.buttons.text.primary)}>{goalDone ? 'Цель дня выполнена' : 'Один игровой уровень сегодня'}</h2><p className={cn('text-xs mt-1 leading-relaxed', styles.buttons.text.muted)}>{goalDone ? 'Можно отдохнуть или повторить трудные слова.' : 'Небольшой шаг тоже считается. Начни с удобного режима.'}</p></div>
+              <span className={cn('text-sm tabular-nums shrink-0', styles.buttons.text.muted)}>{goalDone ? '1 / 1' : '0 / 1'}</span>
+            </div>
+            <div className={cn('grid grid-cols-3 gap-2 border-t mt-4 pt-4 text-xs', styles.buttons.card.border, styles.buttons.text.secondary)}>
+              <span className="flex flex-col gap-1.5"><span className="flex items-center gap-1.5"><Flame size={16} aria-hidden />Серия</span><strong className={cn("text-lg tabular-nums", styles.buttons.text.primary)}>{streak} дн.</strong></span><span className="flex flex-col gap-1.5"><span className="flex items-center gap-1.5"><Star size={16} aria-hidden />Звёзды</span><strong className={cn("text-lg tabular-nums", styles.buttons.text.primary)}>{stars}</strong></span><span className="flex flex-col gap-1.5"><span>Уровень</span><strong className={cn("text-lg tabular-nums", styles.buttons.text.primary)}>{level}</strong></span>
+            </div>
+          </section>
+
           {lessonLoadFailed && <section role="status" className={cn(card, 'p-4 text-sm', styles.buttons.text.secondary)}>
             <p>Не удалось обновить звёзды. Учебник и доступные игры можно открывать.</p>
             <button type="button" disabled={lessonsLoading} onClick={() => { setLessonsLoading(true); setLoadAttempt(value => value + 1); }} className={cn('mt-2 min-h-11 font-semibold disabled:opacity-50', focus)}>{lessonsLoading ? 'Обновляем…' : 'Повторить загрузку'}</button>
@@ -221,8 +213,8 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
             <summary className={cn('min-h-11 flex items-center cursor-pointer text-sm font-semibold', focus)}>Сохранение прогресса</summary>
             <p>{syncStatus} Звёзды, XP и результаты проверок пока хранятся на этом устройстве отдельно для каждого языка.</p>
           </details>}
-          <section aria-labelledby="more-app-heading" className={cn(card, 'p-2')}>
-            <h2 id="more-app-heading" className={cn('min-h-12 px-2 flex items-center font-semibold text-sm', styles.buttons.text.primary)}>Ещё в приложении</h2>
+          <details className={cn(card, 'p-2')}>
+            <summary className={cn('min-h-12 px-3 flex items-center justify-between cursor-pointer font-semibold text-sm', styles.buttons.text.primary)}>Ещё в приложении<ChevronDown size={18} aria-hidden /></summary>
             <div className="pt-2">
               {secondary('Словарь', BookOpen, () => navigate('dictionary'), 'Переводы и произношение')}
               {secondary('Статистика', BarChart3, () => navigate('stats'), `До следующего уровня: ${(isAdditionalCourse() ? undefined : auth.user)?.xp?.xpRemainingToNextLevel ?? store.xpToNextLevel} XP`)}
@@ -237,8 +229,7 @@ export const MainMenu = ({ store }: { store: GameStore }) => {
               {secondary('Задать вопрос', HelpCircle, () => openLink('https://t.me/frntdev'))}
               {!course && auth.user?.role === 'admin' && secondary('Админ-панель', Shield, () => navigate('admin'))}
             </div>
-          </section>
-          <p className={cn('text-xs text-center pt-1 pb-6', styles.footer.text)}>Учись понемногу. Возвращайся, когда удобно.</p>
+          </details>
         </main>
       </div>
       <nav aria-label="Основные разделы" className={cn('learning-nav fixed inset-x-0 bottom-0 border-t z-20', styles.pageBackground, styles.buttons.card.border)} style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>

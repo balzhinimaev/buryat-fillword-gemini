@@ -1,7 +1,8 @@
+import { extendGridPath, useGridDrag } from '../hooks/useGridDrag';
 import { useBackButton } from '../hooks/useTelegram';
 import { afterCompletedRound } from '../services/postGame';
 import { readClassicDraft, saveClassicDraft } from '../courses/classicDraft';
-import { courseGridRules, isAdditionalCourse } from '../courses/activeCourse';
+import { courseTitle, courseGridRules, isAdditionalCourse } from '../courses/activeCourse';
 // src/screens/GameScreen.tsx
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -23,6 +24,7 @@ import {
   Globe,
   Flag
 } from 'lucide-react';
+import { TextbookFlashcards } from '../components/TextbookFlashcards';
 import { StarsDisplay } from '../components/ui';
 import { cn } from '../utils/cn';
 import { ReportIssueModal } from '../components/ReportIssueModal';
@@ -30,7 +32,7 @@ import { PostGameRating } from '../components/PostGameRating';
 import type { GameStore } from '../store/gameStore';
 import { LEVEL_PACKS } from '../store/gameStore';
 import { generateServerLevel, generateCampaignLevel, findWordByPath, isPalindromeWord, type PlacedWord } from '../gameEngine';
-import type { Coord, CellStatus, WordData } from '../types';
+import type { CellStatus, WordData } from '../types';
 import { hintOf, toggleGameLang, useGameLang } from '../services/gameLang';
 import { useTheme } from '../theme/ThemeContext';
 import { getGameStyles, type GameThemeStyles } from '../theme/gameStyles';
@@ -47,6 +49,13 @@ interface GameScreenProps {
   store: GameStore;
 }
 
+interface RoundSummary {
+  found: Set<string>;
+  reason: 'completed' | 'timeout';
+  time: number;
+  score: number;
+}
+
 // Информация о найденной клетке (для красивого отображения слов)
 type FoundCellInfo = {
   wordIndex: number;
@@ -60,31 +69,31 @@ type FoundCellInfo = {
 
 // Палитра цветов для слов (адаптивная к теме)
 const getWordColors = (isDark: boolean) => isDark ? [
-  { bg: '#ef4444', text: '#fff' }, // red
-  { bg: '#f97316', text: '#fff' }, // orange
-  { bg: '#eab308', text: '#1a1a1a' }, // yellow
-  { bg: '#22c55e', text: '#fff' }, // green
-  { bg: '#14b8a6', text: '#fff' }, // teal
-  { bg: '#0ea5e9', text: '#fff' }, // sky
-  { bg: '#3b82f6', text: '#fff' }, // blue
-  { bg: '#8b5cf6', text: '#fff' }, // violet
-  { bg: '#d946ef', text: '#fff' }, // fuchsia
-  { bg: '#ec4899', text: '#fff' }, // pink
-  { bg: '#06b6d4', text: '#fff' }, // cyan
-  { bg: '#84cc16', text: '#1a1a1a' }, // lime
+  { bg: '#ef4444', text: '#080b09' }, // red
+  { bg: '#f97316', text: '#080b09' }, // orange
+  { bg: '#eab308', text: '#080b09' }, // yellow
+  { bg: '#22c55e', text: '#080b09' }, // green
+  { bg: '#14b8a6', text: '#080b09' }, // teal
+  { bg: '#0ea5e9', text: '#080b09' }, // sky
+  { bg: '#3b82f6', text: '#080b09' }, // blue
+  { bg: '#8b5cf6', text: '#080b09' }, // violet
+  { bg: '#d946ef', text: '#080b09' }, // fuchsia
+  { bg: '#ec4899', text: '#080b09' }, // pink
+  { bg: '#06b6d4', text: '#080b09' }, // cyan
+  { bg: '#84cc16', text: '#080b09' }, // lime
 ] : [
   { bg: '#dc2626', text: '#fff' }, // red
-  { bg: '#ea580c', text: '#fff' }, // orange
-  { bg: '#ca8a04', text: '#fff' }, // yellow (darker for light theme)
-  { bg: '#16a34a', text: '#fff' }, // green
-  { bg: '#0d9488', text: '#fff' }, // teal
-  { bg: '#0284c7', text: '#fff' }, // sky
+  { bg: '#ea580c', text: '#080b09' }, // orange
+  { bg: '#ca8a04', text: '#080b09' }, // yellow (darker for light theme)
+  { bg: '#16a34a', text: '#080b09' }, // green
+  { bg: '#0d9488', text: '#080b09' }, // teal
+  { bg: '#0284c7', text: '#080b09' }, // sky
   { bg: '#2563eb', text: '#fff' }, // blue
   { bg: '#7c3aed', text: '#fff' }, // violet
   { bg: '#c026d3', text: '#fff' }, // fuchsia
   { bg: '#db2777', text: '#fff' }, // pink
-  { bg: '#0891b2', text: '#fff' }, // cyan
-  { bg: '#65a30d', text: '#fff' }, // lime
+  { bg: '#0891b2', text: '#080b09' }, // cyan
+  { bg: '#65a30d', text: '#080b09' }, // lime
 ];
 
 // Компонент слова с эффектом раскрытия
@@ -94,7 +103,6 @@ const FlippableWordChip = React.memo(({
   color, 
   styles,
   isDark,
-  index,
   onHint,
   lang,
 }: { 
@@ -103,13 +111,11 @@ const FlippableWordChip = React.memo(({
   color: { bg: string; text: string };
   styles: GameThemeStyles;
   isDark: boolean;
-  index: number;
   onHint?: () => void;
   lang: string;
 }) => {
   void lang; // используется только для инвалидации React.memo при смене языка
   const [isRevealed, setIsRevealed] = useState(false);
-  const [hasBeenClicked, setHasBeenClicked] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleClick = () => {
@@ -123,7 +129,6 @@ const FlippableWordChip = React.memo(({
     }
 
     setIsRevealed(true);
-    setHasBeenClicked(true);
     onHint?.();
 
     // Автоматически скрываем через 2 секунды
@@ -142,9 +147,6 @@ const FlippableWordChip = React.memo(({
     };
   }, [isFound]);
 
-  // Показываем анимацию-подсказку только для первого незнайденного слова
-  const showHintAnimation = !isFound && !hasBeenClicked && index === 0;
-
   // Найденное слово - компактный вид
   if (isFound) {
     return (
@@ -152,8 +154,8 @@ const FlippableWordChip = React.memo(({
         className="px-3 py-1.5 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-all duration-300"
         style={{ backgroundColor: color.bg, color: color.text }}
       >
-        <span className="line-through opacity-60">{hintOf(word)}</span>
-        <span className="text-xs opacity-80">({word.bur})</span>
+        <span className="line-through">{hintOf(word)}</span>
+        <span className="text-xs">({word.bur})</span>
       </div>
     );
   }
@@ -161,32 +163,29 @@ const FlippableWordChip = React.memo(({
   return (
     <motion.button
       onClick={handleClick}
+      aria-label={isRevealed ? `${word.bur} — ${hintOf(word)}` : `Подсказка: ${hintOf(word)}`}
       animate={isRevealed ? { scale: [1, 1.05, 1] } : {}}
       transition={{ duration: 0.2 }}
       className={cn(
-        "px-3 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition-all duration-300",
+        "max-w-full min-h-11 px-3 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition-all duration-300",
         !isRevealed && styles.wordChip.idle.background,
         !isRevealed && styles.wordChip.idle.text,
         !isRevealed && "hover:shadow-md hover:ring-2 hover:ring-amber-400/30 hover:-translate-y-0.5",
         isRevealed && "bg-gradient-to-r shadow-lg",
         isRevealed && (isDark 
-          ? "from-amber-500 to-orange-500 text-white shadow-black/5"
-          : "from-amber-400 to-orange-400 text-white shadow-orange-400/30"),
-        "active:scale-95",
-        showHintAnimation && "animate-[gentle-bounce_2s_ease-in-out_infinite]"
+          ? "from-amber-500 to-orange-500 text-stone-950 shadow-black/5"
+          : "from-amber-400 to-orange-400 text-stone-950 shadow-orange-400/30"),
+        "active:scale-95"
       )}
     >
       {isRevealed ? (
-        <span className="whitespace-nowrap font-bold">{word.bur}</span>
+        <span className="break-words min-w-0 font-bold">{word.bur}</span>
       ) : (
         <>
-          <span className="whitespace-nowrap">{hintOf(word)}</span>
+          <span className="break-words min-w-0">{hintOf(word)}</span>
           <Eye 
             size={14} 
-            className={cn(
-              "opacity-40 group-hover:opacity-70 transition-opacity flex-shrink-0",
-              showHintAnimation && "animate-pulse"
-            )} 
+            className="shrink-0 opacity-70"
           />
         </>
       )}
@@ -203,7 +202,9 @@ const LetterCell = React.memo(({
   isHint,
   neighbors,
   styles,
-  onPointerDown 
+  tapMode,
+  index,
+  isLastLetter
 }: { 
   char: string; 
   status: CellStatus; 
@@ -213,7 +214,9 @@ const LetterCell = React.memo(({
   isHint?: boolean;
   neighbors?: { top: boolean; bottom: boolean; left: boolean; right: boolean };
   styles: GameThemeStyles;
-  onPointerDown: (e: React.PointerEvent) => void; 
+  tapMode: boolean;
+  index: number;
+  isLastLetter: boolean;
 }) => {
   const isFound = status === 'found';
   const isSelected = status === 'selected';
@@ -249,14 +252,20 @@ const LetterCell = React.memo(({
   };
 
   return (
-    <div
+    <button
+      type="button" disabled={isFound}
+      tabIndex={tapMode ? 0 : -1}
+      aria-label={`${char}, строка ${r + 1}, столбец ${c + 1}`}
+      aria-pressed={isSelected}
+      aria-current={isLastLetter ? 'step' : undefined}
       className={cn(
-        "select-none touch-none aspect-square flex items-center justify-center",
+        "select-none aspect-square flex items-center justify-center",
         "text-xl sm:text-2xl font-bold cursor-pointer relative",
-        "transition-all duration-100 ease-out",
-        "will-change-transform",
-        isSelected && `${styles.cell.selected.background} ${styles.cell.selected.text} ${styles.cell.selected.shadow} ${styles.cell.selected.ring} rounded-xl scale-105 z-10`,
-        isIdle && `${styles.cell.idle.background} ${styles.cell.idle.text} ${styles.cell.idle.shadow} ${styles.cell.idle.backgroundHover} active:scale-95 rounded-xl`,
+        "transition-transform duration-100 ease-out motion-reduce:transition-none",
+        tapMode ? "touch-manipulation" : "touch-none",
+        isSelected && `${styles.cell.selected.background} ${styles.cell.selected.text} rounded-xl`,
+        isLastLetter && `${styles.cell.selected.ring} ${styles.cell.selected.shadow} motion-safe:scale-[1.03] z-10`,
+        isIdle && `${styles.cell.idle.background} ${styles.cell.idle.text} ${styles.cell.idle.shadow} ${styles.cell.idle.backgroundHover} motion-safe:active:scale-95 rounded-xl`,
         isHint && isIdle && `ring-2 ${styles.cell.hint.ring} ring-offset-1 ${styles.cell.hint.ringOffset}`,
         isFound && "shadow-md"
       )}
@@ -273,16 +282,19 @@ const LetterCell = React.memo(({
       data-c={c}
       onDragStart={(e) => e.preventDefault()} 
       onContextMenu={(e) => e.preventDefault()}
-      onPointerDown={onPointerDown}
+      data-grid-cell={index}
     >
       {char}
       {isHint && isIdle && (
-        <div className={cn("absolute -top-1 -left-1 w-3 h-3 rounded-full shadow-sm animate-[pulse_2s_ease-in-out_infinite]", styles.cell.hint.dot)} />
+        <span className={cn("absolute -top-1 -left-1 w-3 h-3 rounded-full shadow-sm motion-safe:animate-[pulse_2s_ease-in-out_infinite]", styles.cell.hint.dot)} />
       )}
-    </div>
+    </button>
   );
 }, (prevProps, nextProps) => {
-  return prevProps.char === nextProps.char &&
+  return prevProps.index === nextProps.index &&
+         prevProps.isLastLetter === nextProps.isLastLetter &&
+         prevProps.tapMode === nextProps.tapMode &&
+         prevProps.char === nextProps.char &&
          prevProps.status === nextProps.status &&
          prevProps.r === nextProps.r &&
          prevProps.c === nextProps.c &&
@@ -317,6 +329,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
 
   // Campaign level data (server)
   const [campaignLevel, setCampaignLevel] = useState<CampaignLevelResponse | null>(null);
+  const [campaignLoadAttempt, setCampaignLoadAttempt] = useState(0);
   const [campaignLevelLoading, setCampaignLevelLoading] = useState(false);
   const [campaignLevelError, setCampaignLevelError] = useState<string | null>(null);
 
@@ -485,7 +498,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     })();
 
     return () => { isMounted = false; };
-  }, [isCampaignMode, campaignSlug]);
+  }, [isCampaignMode, campaignSlug, campaignLoadAttempt]);
 
   // Получаем текущий пакет для бесконечного режима
   const currentPack = isEndlessMode 
@@ -508,12 +521,30 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     return placed ? hintOf(placed.word) : fallbackRu;
   };
   const [foundWordIds, setFoundWordIds] = useState<Set<string>>(new Set());
-  const [selectedPath, setSelectedPath] = useState<Coord[]>([]);
-  const [isSelecting, setIsSelecting] = useState(false);
+  const [tapPath, setTapPath] = useState<number[]>([]);
+  const [tapMode, setTapMode] = useState(() => {
+    try { return localStorage.getItem('fillword.inputMode') === 'tap'; } catch { return false; }
+  });
+  const switchInputMode = (tap: boolean) => {
+    if (tap === tapMode) return;
+    setTapMode(tap);
+    cancelDrag();
+    setTapPath([]);
+    try { localStorage.setItem('fillword.inputMode', tap ? 'tap' : 'drag'); } catch { /* session only */ }
+  };
   const [foundCellsRegistry, setFoundCellsRegistry] = useState<Map<string, FoundCellInfo>>(new Map());
   const [manualHintCells, setManualHintCells] = useState<Set<string>>(new Set());
   const manualHintTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [pendingRound, setPendingRound] = useState<RoundSummary | null>(null);
+  const [saveError, setSaveError] = useState<{ retryable: boolean } | null>(null);
+  const [reviewWords, setReviewWords] = useState(false);
+  const reviewDeck = useMemo(() => {
+    const missed = placedWords.filter(p => !foundWordIds.has(p.word.bur));
+    const found = placedWords.filter(p => foundWordIds.has(p.word.bur));
+    return [...missed, ...found].map(({ word }) => ({ bur: word.bur, ru: word.ru, en: word.translations?.en }));
+  }, [placedWords, foundWordIds]);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [showWinModal, setShowWinModal] = useState(false);
   const [showTimerOnboardingModal, setShowTimerOnboardingModal] = useState(false);
   const [time, setTime] = useState(0);
@@ -526,8 +557,18 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
   const lastWoodTapAtRef = useRef<number>(0);
   const lastFailedAttemptRef = useRef<string | null>(null); // Для отслеживания повторных неудачных попыток
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const cellRectsRef = useRef<Map<string, DOMRect>>(new Map());
+  const drag = useGridDrag(gridSize, {
+    blocked: cell => foundCellsRegistry.has(`${Math.floor(cell / gridSize)}-${cell % gridSize}`),
+    onAdvance: () => {
+      const now = Date.now();
+      if (now - lastWoodTapAtRef.current > 35) {
+        playSfx('wood', state.settings.soundEnabled);
+        lastWoodTapAtRef.current = now;
+      }
+    },
+  });
+  const cancelDrag = drag.cancel;
+  const selectedPath = tapMode ? tapPath : drag.path;
 
   // Инициализация уровневого режима (server-driven)
   const initLevelModeGame = useCallback(async () => {
@@ -547,7 +588,10 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     setFoundWordIds(new Set());
     setFoundCellsRegistry(new Map());
     setShowWinModal(false);
-    setSelectedPath([]);
+    setPendingRound(null);
+    setSaveError(null);
+    cancelDrag();
+    setTapPath([]);
     setTime(0);
     setScore(0);
     setCombo(0);
@@ -583,7 +627,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     } finally {
       setLevelModeLoading(false);
     }
-  }, [endlessLevel, trackGameEvent]);
+  }, [cancelDrag, endlessLevel, trackGameEvent]);
 
   const initCampaignGame = useCallback(async (forceStart = false) => {
     if (!campaignSlug || !campaignLevel) return;
@@ -603,7 +647,10 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     setFoundWordIds(new Set());
     setFoundCellsRegistry(new Map());
     setShowWinModal(false);
-    setSelectedPath([]);
+    setPendingRound(null);
+    setSaveError(null);
+    cancelDrag();
+    setTapPath([]);
     setTime(0);
     setScore(0);
     setCombo(0);
@@ -688,7 +735,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     } finally {
       setIsCampaignStarting(false);
     }
-  }, [campaignSlug, campaignLevel, shouldAskTimerOnFirstLesson, trackGameEvent]);
+  }, [cancelDrag, campaignSlug, campaignLevel, shouldAskTimerOnFirstLesson, trackGameEvent]);
 
   // Инициализация филлворда дня (server-driven)
   const initDailyGame = useCallback(async () => {
@@ -708,7 +755,10 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     setFoundWordIds(new Set());
     setFoundCellsRegistry(new Map());
     setShowWinModal(false);
-    setSelectedPath([]);
+    setPendingRound(null);
+    setSaveError(null);
+    cancelDrag();
+    setTapPath([]);
     setTime(0);
     setScore(0);
     setCombo(0);
@@ -754,7 +804,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     } finally {
       setDailyLoading(false);
     }
-  }, [trackGameEvent]);
+  }, [cancelDrag, trackGameEvent]);
 
   useEffect(() => {
     if (isEndlessMode) void initLevelModeGame();
@@ -806,7 +856,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
 
   // Таймер
   useEffect(() => {
-    const canRunTimer = !showWinModal && !showTimerOnboardingModal && (
+    const canRunTimer = !pendingRound && !showWinModal && !showTimerOnboardingModal && (
       (isEndlessMode && !!levelModeSessionId && !levelModeLoading && !isLevelModeSubmitting) ||
       (isDailyMode && !!dailySessionId && !dailyLoading && !isDailySubmitting) ||
       (isCampaignMode && !!campaignSessionId && !isCampaignStarting && !isCampaignSubmitting)
@@ -820,7 +870,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [showWinModal, showTimerOnboardingModal, isEndlessMode, isDailyMode, levelModeSessionId, levelModeLoading, isLevelModeSubmitting, dailySessionId, dailyLoading, isDailySubmitting, isCampaignMode, campaignSessionId, isCampaignStarting, isCampaignSubmitting]);
+  }, [pendingRound, showWinModal, showTimerOnboardingModal, isEndlessMode, isDailyMode, levelModeSessionId, levelModeLoading, isLevelModeSubmitting, dailySessionId, dailyLoading, isDailySubmitting, isCampaignMode, campaignSessionId, isCampaignStarting, isCampaignSubmitting]);
 
   // Лидерборд дня на экране результата
   useEffect(() => {
@@ -845,28 +895,22 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
-  // Обработчики указателя
-  const handlePointerDown = (e: React.PointerEvent, r: number, c: number) => {
-    e.preventDefault();
-    if (e.button !== 0) return;
-    if (foundCellsRegistry.has(`${r}-${c}`)) return;
-
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-
-    // Кешируем позиции клеток при начале выделения
-    updateCellRects();
-
-    playSfx('wood', state.settings.soundEnabled);
-    lastWoodTapAtRef.current = Date.now();
-    setIsSelecting(true);
-    setSelectedPath([{ r, c }]);
-  };
-
-  const finishGame = useCallback(async (finalFoundWords: Set<string>, reason: 'completed' | 'timeout') => {
+  const finishGame = useCallback(async (round: RoundSummary, retry = false) => {
+    if (submitInFlightRef.current) return;
+    const { found: finalFoundWords, reason, time, score } = round;
+    setPendingRound(round);
+    cancelDrag();
+    setTapPath([]);
+    setSaveError(null);
+    const handleSaveFailure = (error: unknown) => {
+      const status = (error as Partial<ApiError> | null)?.statusCode ?? 0;
+      submitInFlightRef.current = false;
+      setSaveError({ retryable: status === 0 || status === 408 || status === 429 || status >= 500 });
+    };
     if (timerRef.current) clearInterval(timerRef.current);
 
     // Конфетти — только при полной победе
-    if (reason === 'completed') {
+    if (!retry && reason === 'completed') {
       playSfx('win', state.settings.soundEnabled);
       const confettiColors = isDark 
         ? ['#FACC15', '#F97316', '#10B981', '#0EA5E9']
@@ -879,7 +923,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
         origin: { y: 0.6 }, 
         colors: confettiColors
       });
-    } else {
+    } else if (!retry) {
       playSfx('timeout', state.settings.soundEnabled);
     }
 
@@ -890,7 +934,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     if (isDailyMode) {
       // Отправляем результат на сервер (Daily Word API)
       if (!dailySessionId) {
-        showToast('Нет сессии филлворда дня');
+        setSaveError({ retryable: false });
         return;
       }
       if (submitInFlightRef.current) return;
@@ -913,8 +957,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
 
         setTimeout(() => setShowWinModal(true), 500);
       } catch (e) {
-        showToast(errorToMessage(e));
-        submitInFlightRef.current = false;
+        handleSaveFailure(e);
       } finally {
         setIsDailySubmitting(false);
       }
@@ -924,7 +967,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     if (isEndlessMode) {
       // Отправляем результат на сервер (Level Mode API)
       if (!levelModeSessionId) {
-        showToast('Нет сессии уровня');
+        setSaveError({ retryable: false });
         return;
       }
       if (submitInFlightRef.current) return;
@@ -952,8 +995,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
 
         setTimeout(() => setShowWinModal(true), 500);
       } catch (e) {
-        showToast(errorToMessage(e));
-        submitInFlightRef.current = false;
+        handleSaveFailure(e);
       } finally {
         setIsLevelModeSubmitting(false);
       }
@@ -962,7 +1004,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
 
     // Campaign: submit result to server
     if (!campaignSlug) {
-      showToast('Уровень не выбран');
+      setSaveError({ retryable: false });
       return;
     }
 
@@ -997,16 +1039,15 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
 
       setTimeout(() => setShowWinModal(true), 500);
     } catch (e) {
-      showToast(errorToMessage(e));
-      submitInFlightRef.current = false;
+      handleSaveFailure(e);
     } finally {
       setIsCampaignSubmitting(false);
     }
   }, [
+    cancelDrag,
     isEndlessMode,
     endlessLevel,
     placedWords,
-    time,
     isDark,
     completeEndlessLevel,
     recordRoundPlayed,
@@ -1016,18 +1057,16 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     isDailyMode,
     levelModeSessionId,
     mistakes,
-    score,
     addToLeaderboard,
     state.settings.playerName,
     state.settings.soundEnabled,
-    showToast,
     trackGameEvent,
   ]);
 
   // Таймаут уровня (кампания или level mode) — отправляем неполный результат
   useEffect(() => {
     if (!isTimerEnabled) return;
-    if (showWinModal) return;
+    if (showWinModal || pendingRound) return;
     if (submitInFlightRef.current) return;
 
     // Campaign timeout
@@ -1036,7 +1075,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
       if (!limit || limit <= 0) return;
       if (!campaignSessionId) return;
       if (time < limit) return;
-      void finishGame(foundWordIds, 'timeout');
+      void finishGame({ found: foundWordIds, reason: 'timeout', time, score });
       return;
     }
 
@@ -1046,7 +1085,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
       if (!limit || limit <= 0) return;
       if (!levelModeSessionId) return;
       if (time < limit) return;
-      void finishGame(foundWordIds, 'timeout');
+      void finishGame({ found: foundWordIds, reason: 'timeout', time, score });
     }
 
     // Daily Mode timeout
@@ -1055,13 +1094,13 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
       if (!limit || limit <= 0) return;
       if (!dailySessionId) return;
       if (time < limit) return;
-      void finishGame(foundWordIds, 'timeout');
+      void finishGame({ found: foundWordIds, reason: 'timeout', time, score });
     }
-  }, [isTimerEnabled, isCampaignMode, isEndlessMode, isDailyMode, campaignLevel?.timeLimitSeconds, levelModeData?.timeLimitSeconds, dailyData?.timeLimitSeconds, time, showWinModal, campaignSessionId, levelModeSessionId, dailySessionId, finishGame, foundWordIds]);
+  }, [isTimerEnabled, isCampaignMode, isEndlessMode, isDailyMode, campaignLevel?.timeLimitSeconds, levelModeData?.timeLimitSeconds, dailyData?.timeLimitSeconds, time, score, pendingRound, showWinModal, campaignSessionId, levelModeSessionId, dailySessionId, finishGame, foundWordIds]);
 
-  const handlePointerUp = useCallback(() => {
-    setIsSelecting(false);
-    if (selectedPath.length === 0) return;
+  const checkSelection = (cells: number[]) => {
+    if (!cells.length || pendingRound) return;
+    const selectedPath = cells.map(cell => ({ r: Math.floor(cell / gridSize), c: cell % gridSize }));
 
     const matchedWord = findWordByPath(placedWords, selectedPath, courseGridRules()?.letters);
     const wordId = matchedWord ? matchedWord.word.bur : null;
@@ -1092,6 +1131,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
         } else {
           // Запоминаем неудачную попытку
           lastFailedAttemptRef.current = selectedLetters;
+          showToast(`«${selectedLetters}» не подходит. Попробуй другую цепочку.`);
         }
       }
     }
@@ -1140,12 +1180,12 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
       playSfx('success', state.settings.soundEnabled);
 
       if (newFoundWordIds.size === placedWords.length) {
-        void finishGame(newFoundWordIds, 'completed');
+        void finishGame({ found: newFoundWordIds, reason: 'completed', time, score: score + wordScore });
       }
     }
 
-    setSelectedPath([]);
-  }, [selectedPath, placedWords, foundWordIds, combo, state.settings.vibrationEnabled, state.settings.soundEnabled, finishGame, gridLetters, showToast]);
+    setTapPath([]);
+  };
 
   useEffect(() => {
     if (!isAdditionalCourse() || !campaignSlug || !campaignSessionId || isCampaignStarting || isCampaignSubmitting ||
@@ -1153,168 +1193,8 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
     saveClassicDraft(campaignSlug, { grid: gridLetters, size: gridSize, placedWords }, [...foundWordIds], time);
   }, [campaignSlug, campaignSessionId, isCampaignStarting, isCampaignSubmitting, placedWords, foundWordIds, showWinModal, gridLetters, gridSize, time]);
 
-  // Кеширование позиций клеток при начале выделения
-  const updateCellRects = useCallback(() => {
-    if (!gridRef.current) return;
-    const cells = gridRef.current.querySelectorAll('[data-r][data-c]');
-    const newRects = new Map<string, DOMRect>();
-    cells.forEach(cell => {
-      const r = cell.getAttribute('data-r');
-      const c = cell.getAttribute('data-c');
-      if (r && c) {
-        newRects.set(`${r}-${c}`, cell.getBoundingClientRect());
-      }
-    });
-    cellRectsRef.current = newRects;
-  }, []);
-
-  // Найти клетку по координатам курсора (включая "умное" определение)
-  const findCellAtPoint = useCallback((clientX: number, clientY: number, lastCell: Coord | null): Coord | null => {
-    // Сначала проверяем, находится ли курсор прямо над какой-то клеткой
-    for (const [key, rect] of cellRectsRef.current.entries()) {
-      if (
-        clientX >= rect.left &&
-        clientX <= rect.right &&
-        clientY >= rect.top &&
-        clientY <= rect.bottom
-      ) {
-        const [r, c] = key.split('-').map(Number);
-        return { r, c };
-      }
-    }
-
-    // Если курсор за пределами клеток, определяем направление от последней клетки
-    if (lastCell) {
-      const lastRect = cellRectsRef.current.get(`${lastCell.r}-${lastCell.c}`);
-      if (!lastRect) return null;
-
-      // Центр последней клетки
-      const centerX = lastRect.left + lastRect.width / 2;
-      const centerY = lastRect.top + lastRect.height / 2;
-
-      // Вектор от центра последней клетки к курсору
-      const dx = clientX - centerX;
-      const dy = clientY - centerY;
-
-      // Минимальное расстояние для активации (половина размера клетки)
-      const threshold = lastRect.width * 0.3;
-
-      // Определяем преобладающее направление
-      let targetR = lastCell.r;
-      let targetC = lastCell.c;
-
-      // Если горизонтальное смещение больше вертикального
-      if (Math.abs(dx) > Math.abs(dy)) {
-        if (dx > threshold) {
-          targetC = lastCell.c + 1;
-        } else if (dx < -threshold) {
-          targetC = lastCell.c - 1;
-        }
-      } else {
-        if (dy > threshold) {
-          targetR = lastCell.r + 1;
-        } else if (dy < -threshold) {
-          targetR = lastCell.r - 1;
-        }
-      }
-
-      // Проверяем, что целевая клетка существует
-      if (cellRectsRef.current.has(`${targetR}-${targetC}`)) {
-        return { r: targetR, c: targetC };
-      }
-
-      // Если диагональное движение - пробуем вторичное направление
-      if (Math.abs(dx) > threshold && Math.abs(dy) > threshold) {
-        // Пробуем горизонтальное
-        const altC = dx > 0 ? lastCell.c + 1 : lastCell.c - 1;
-        if (cellRectsRef.current.has(`${lastCell.r}-${altC}`)) {
-          return { r: lastCell.r, c: altC };
-        }
-        // Пробуем вертикальное
-        const altR = dy > 0 ? lastCell.r + 1 : lastCell.r - 1;
-        if (cellRectsRef.current.has(`${altR}-${lastCell.c}`)) {
-          return { r: altR, c: lastCell.c };
-        }
-      }
-    }
-
-    return null;
-  }, []);
-
-  // Глобальные события движения (подключаем только во время выделения)
-  useEffect(() => {
-    if (!isSelecting) return;
-
-    const handleMove = (e: Event) => {
-      let clientX, clientY;
-      if ((e as TouchEvent).touches?.length > 0) {
-        clientX = (e as TouchEvent).touches[0].clientX;
-        clientY = (e as TouchEvent).touches[0].clientY;
-      } else if ((e as PointerEvent).clientX !== undefined) {
-        clientX = (e as PointerEvent).clientX;
-        clientY = (e as PointerEvent).clientY;
-      } else return;
-
-      setSelectedPath(prevPath => {
-        if (prevPath.length === 0) return prevPath;
-
-        const last = prevPath[prevPath.length - 1];
-        const foundCell = findCellAtPoint(clientX, clientY, last);
-
-        if (!foundCell) return prevPath;
-
-        const { r, c } = foundCell;
-
-        // Проверяем возврат назад
-        if (prevPath.length > 1) {
-          const preLast = prevPath[prevPath.length - 2];
-          if (preLast.r === r && preLast.c === c) {
-            return prevPath.slice(0, -1);
-          }
-        }
-
-        // Если та же клетка - ничего не делаем
-        if (last.r === r && last.c === c) return prevPath;
-
-        // Проверяем соседство
-        const isNeighbor = Math.abs(last.r - r) + Math.abs(last.c - c) === 1;
-
-        const isAlreadySelected = prevPath.some(p => p.r === r && p.c === c);
-        const isFound = foundCellsRegistry.has(`${r}-${c}`);
-
-        if (isNeighbor && !isAlreadySelected && !isFound) {
-          const now = Date.now();
-          if (now - lastWoodTapAtRef.current > 35) {
-            playSfx('wood', state.settings.soundEnabled);
-            lastWoodTapAtRef.current = now;
-          }
-          return [...prevPath, { r, c }];
-        }
-
-        return prevPath;
-      });
-    };
-
-    const handleEnd = () => { if (isSelecting) handlePointerUp(); };
-
-    window.addEventListener('pointermove', handleMove);
-    const cancel = () => { setIsSelecting(false); setSelectedPath([]); };
-    window.addEventListener('pointercancel', cancel);
-    window.addEventListener('blur', cancel);
-    window.addEventListener('pointerup', handleEnd);
-
-
-    return () => {
-      window.removeEventListener('pointermove', handleMove);
-      window.removeEventListener('pointercancel', cancel);
-      window.removeEventListener('blur', cancel);
-      window.removeEventListener('pointerup', handleEnd);
-
-    };
-  }, [isSelecting, foundCellsRegistry, handlePointerUp, findCellAtPoint, state.settings.soundEnabled]);
-
   const getCellStatus = (r: number, c: number): CellStatus => {
-    if (selectedPath.some(p => p.r === r && p.c === c)) return 'selected';
+    if (selectedPath.includes(r * gridSize + c)) return 'selected';
     if (foundCellsRegistry.has(`${r}-${c}`)) return 'found';
     return 'idle';
   };
@@ -1402,14 +1282,12 @@ export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
         ? `🎮 Уровень ${endlessLevel} ${currentPack?.emoji || ''}` 
         : `📚 ${campaignLevel?.name ?? campaignSlug ?? ''}`;
 
-    const text = `🎮 Бурятский Филлворд
+    const text = `🎮 Филлворд · ${courseTitle()}
 ${levelInfo}
 ⭐ ${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}
 🎯 ${foundWordIds.size}/${placedWords.length} слов
 ⏱️ ${formatTime(serverTimeSeconds ?? time)}
-🏆 ${score} очков
-
-Учи бурятский язык играя! 🇲🇳`;
+🏆 ${score} очков`;
 
     try {
       if (navigator.share) {
@@ -1478,7 +1356,30 @@ ${levelInfo}
     goBack();
   }, [goBack, isDailyMode, replaceScreen, trackDailyAbandonedIfNeeded]);
 
-  useBackButton(() => handleBack());
+  useBackButton(() => {
+    if (reviewWords) setReviewWords(false);
+    else if (reportOpen) setReportOpen(false);
+    else handleBack();
+  });
+  useEffect(() => {
+    if (showWinModal) resultRef.current?.focus();
+  }, [showWinModal]);
+
+  if (pendingRound && !showWinModal) {
+    return <main className="ui-page min-h-[100dvh] grid place-items-center px-5">
+      <section className="ui-card border rounded-2xl p-6 max-w-sm w-full">
+        <h1 className="ui-text font-semibold text-xl">Раунд завершён</h1>
+        <p className="ui-dimmed mt-2">Найдено {pendingRound.found.size} из {placedWords.length} · {formatTime(pendingRound.time)}</p>
+        <p role="status" className="ui-text mt-4">{saveError
+          ? 'Не удалось подтвердить сохранение результата.'
+          : 'Сохраняем результат…'}</p>
+        {saveError && <div className="grid gap-2 mt-4">
+          {saveError.retryable && <button type="button" className="ui-primary min-h-11 rounded-xl" onClick={() => void finishGame(pendingRound, true)}>Повторить сохранение</button>}
+          <button type="button" className="ui-secondary border min-h-11 rounded-xl" onClick={() => handleBack()}>К выбору уровня</button>
+        </div>}
+      </section>
+    </main>;
+  }
 
   // Проверка на валидность данных для игры
   if (isCampaignMode) {
@@ -1517,8 +1418,7 @@ ${levelInfo}
         } else if (isForbidden) {
           navigate('menu');
         } else {
-          // Просто повторяем попытку загрузки
-          void initCampaignGame();
+          setCampaignLoadAttempt(attempt => attempt + 1);
         }
       };
 
@@ -1685,13 +1585,13 @@ ${levelInfo}
     )}>
 
       {/* Header */}
-      <header className={cn("p-4 z-20", styles.header.background, styles.header.border)}>
+      <header inert={showWinModal || showTimerOnboardingModal} className={cn("p-4 pt-[max(1rem,env(safe-area-inset-top))] z-20", styles.header.background, styles.header.border)}>
         <div className="flex justify-between items-center mb-3">
           <button 
             onClick={() => handleBack()}
             aria-label="Назад"
             className={cn(
-              "p-2 rounded-xl transition-all duration-200",
+              "min-w-11 min-h-11 grid place-items-center rounded-xl",
               styles.headerButton.background,
               styles.headerButton.backgroundHover,
               styles.headerButton.text
@@ -1700,9 +1600,9 @@ ${levelInfo}
             <ArrowLeft size={20} />
           </button>
 
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">{levelEmoji}</span>
-            <h1 className={cn("text-lg font-bold", styles.categoryTitle.text)}>{levelTitle}</h1>
+          <div className="flex items-center justify-center min-w-0 px-1 gap-2">
+            <span aria-hidden className="text-xl">{levelEmoji}</span>
+            <h1 className={cn("text-base leading-tight break-words min-w-0 font-bold", styles.categoryTitle.text)}>{levelTitle}</h1>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -1736,9 +1636,12 @@ ${levelInfo}
             </button>
           )}
 
-          <button 
+          <button
+            aria-label="Начать уровень заново"
             onClick={() => {
-              if (isEndlessMode) {
+              if (isDailyMode) {
+                void initDailyGame();
+              } else if (isEndlessMode) {
                 void initLevelModeGame();
               } else {
                 void initCampaignGame();
@@ -1746,7 +1649,7 @@ ${levelInfo}
             }}
             disabled={isDailyMode ? (dailyLoading || isDailySubmitting) : isEndlessMode ? (levelModeLoading || isLevelModeSubmitting) : (isCampaignStarting || isCampaignSubmitting)}
             className={cn(
-              "p-2 rounded-xl active:rotate-180 transition-all duration-300",
+              "min-h-11 min-w-11 grid place-items-center rounded-xl motion-safe:active:scale-95",
               styles.headerButton.background,
               styles.headerButton.backgroundHover,
               styles.headerButton.text
@@ -1810,13 +1713,13 @@ ${levelInfo}
 
         {/* Progress */}
         <div className="mt-3 flex items-center gap-3">
-          <div className={cn("flex-1 h-3 rounded-full overflow-hidden", styles.progress.track)}>
+          <div role="progressbar" aria-label="Найдено слов" aria-valuemin={0} aria-valuemax={placedWords.length} aria-valuenow={foundWordIds.size} className={cn("flex-1 h-2 rounded-full overflow-hidden", styles.progress.track)}>
             <div 
               className={cn("h-full transition-[width] duration-300 ease-out", styles.progress.fill)}
               style={{ width: placedWords.length > 0 ? `${(foundWordIds.size / placedWords.length) * 100}%` : '0%' }}
             />
           </div>
-          <span className={cn("text-sm font-bold", styles.progress.text)}>{foundWordIds.size}/{placedWords.length}</span>
+          <span className={cn("text-sm font-semibold tabular-nums", styles.progress.text)}>Найдено {foundWordIds.size} из {placedWords.length}</span>
         </div>
 
         {/* Timer Progress */}
@@ -1866,7 +1769,24 @@ ${levelInfo}
       </header>
 
       {/* Grid */}
-      <main className="flex-1 p-4 flex flex-col items-center justify-center touch-none">
+      <main inert={showWinModal || showTimerOnboardingModal} className="flex-1 p-4 flex flex-col items-center justify-center gap-3">
+        {gridLetters.length > 0 && (!isCampaignMode || campaignSessionId) && <div role="group" aria-label="Способ выбора букв" className="ui-muted flex p-1 rounded-xl gap-1">
+          {[{ tap: false, label: 'Жестом' }, { tap: true, label: 'По буквам' }].map(mode =>
+            <button type="button" key={mode.label} aria-pressed={tapMode === mode.tap}
+              onClick={() => switchInputMode(mode.tap)} className={cn('min-h-11 px-4 rounded-lg text-sm font-semibold', tapMode === mode.tap ? 'ui-primary' : 'ui-ghost')}>
+              {mode.label}
+            </button>
+          )}
+        </div>}
+        {gridLetters.length > 0 && (!isCampaignMode || campaignSessionId) && (
+          <p role="status" aria-live={tapMode ? 'polite' : 'off'} aria-label="Выбранные буквы"
+            dir={selectedPath.length ? 'rtl' : 'ltr'}
+            className={cn("min-h-6 w-full text-center leading-6", selectedPath.length ? "truncate font-bold tracking-wider ui-accent-text" : "text-sm ui-dimmed")}>
+            {selectedPath.length
+              ? <bdi dir="ltr">{selectedPath.map(cell => gridLetters[Math.floor(cell / gridSize)][cell % gridSize]).join('')}</bdi>
+              : tapMode ? 'Нажимай на соседние буквы по порядку' : 'Проведи по буквам слова'}
+          </p>
+        )}
         {isCampaignMode && !campaignSessionId ? (
           <div className={cn(
             "w-full max-w-sm rounded-3xl p-5 border text-center",
@@ -1903,10 +1823,25 @@ ${levelInfo}
             }}
           >
             <div 
-              ref={gridRef}
-              className={cn("grid p-3 rounded-2xl touch-none", styles.grid.background, styles.grid.gap)}
+              role="group" aria-label="Игровое поле"
+              onPointerDown={tapMode || pendingRound ? undefined : drag.start}
+              onPointerMove={drag.move}
+              onPointerUp={event => {
+                const path = drag.finish(event);
+                if (path) checkSelection(path);
+              }}
+              onPointerCancel={drag.cancelPointer}
+              onLostPointerCapture={drag.cancelPointer}
+              onClick={event => {
+                if (!tapMode || pendingRound) return;
+                const cell = (event.target as Element).closest<HTMLButtonElement>('button[data-grid-cell]');
+                if (cell && !cell.disabled) {
+                  setTapPath(path => extendGridPath(path, Number(cell.dataset.gridCell), gridSize));
+                }
+              }}
+              className={cn("grid p-3 rounded-2xl", styles.grid.background, styles.grid.gap)}
               style={{ 
-                touchAction: 'none',
+                touchAction: tapMode ? 'manipulation' : 'none',
                 gridTemplateColumns: `repeat(${gridSize}, minmax(0, 1fr))`,
               }}
             >
@@ -1916,6 +1851,7 @@ ${levelInfo}
                     key={`${r}-${c}`}
                     char={char}
                     r={r} c={c}
+                    tapMode={tapMode}
                     status={getCellStatus(r, c)}
                     wordColor={getCellWordColor(r, c)}
                     neighbors={getCellNeighbors(r, c)}
@@ -1924,7 +1860,8 @@ ${levelInfo}
                     // - явная подсказка по клику на слово
                     isHint={hintCells.has(`${r}-${c}`) || manualHintCells.has(`${r}-${c}`)}
                     styles={styles}
-                    onPointerDown={(e) => handlePointerDown(e, r, c)}
+                    index={r * gridSize + c}
+                    isLastLetter={selectedPath.at(-1) === r * gridSize + c}
                   />
                 ) : null)
               ))}
@@ -1945,11 +1882,17 @@ ${levelInfo}
             )}
           </div>
         )}
+        {tapMode && gridLetters.length > 0 && (!isCampaignMode || campaignSessionId) && <div className="w-full max-w-sm">
+          <div className="flex gap-2">
+            <button type="button" disabled={selectedPath.length < 2} onClick={() => checkSelection(tapPath)} className="ui-primary flex-1 min-h-11 rounded-xl font-semibold disabled:opacity-50">Проверить слово</button>
+            <button type="button" aria-label="Сбросить выделение" disabled={!selectedPath.length} onClick={() => setTapPath([])} className="ui-secondary border w-11 min-h-11 grid place-items-center rounded-xl disabled:opacity-50"><RotateCcw size={18} /></button>
+          </div>
+        </div>}
       </main>
 
       {/* Footer - Words to find */}
       {((isDailyMode && !!dailySessionId) || (isEndlessMode && !!levelModeSessionId) || (isCampaignMode && !!campaignSessionId)) && (
-      <footer className={cn("p-4 pb-8 z-10", styles.footer.background, styles.footer.border)}>
+      <footer inert={showWinModal || showTimerOnboardingModal} className={cn("p-4 pb-8 z-10", styles.footer.background, styles.footer.border)}>
         <div className="flex items-center justify-between mb-3">
           <h3 className={cn("text-xs font-bold uppercase tracking-wider", styles.footer.title)}>
             Найди слова:
@@ -1982,12 +1925,6 @@ ${levelInfo}
             const isFound = foundWordIds.has(pw.word.bur);
             const colorIdx = idx % wordColors.length;
             const color = wordColors[colorIdx];
-            // Находим индекс среди незнайденных слов
-            const unfoundIndex = placedWords
-              .slice(0, idx)
-              .filter(p => !foundWordIds.has(p.word.bur))
-              .length;
-
             return (
               <FlippableWordChip
                 key={pw.word.bur}
@@ -1996,7 +1933,6 @@ ${levelInfo}
                 color={color}
                 styles={styles}
                 isDark={isDark}
-                index={isFound ? -1 : unfoundIndex}
                 onHint={() => showWordStartHint(pw)}
                 lang={gameLang}
               />
@@ -2010,6 +1946,7 @@ ${levelInfo}
       <AnimatePresence>
         {toastMessage && (
           <motion.div
+            role="status"
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
@@ -2094,7 +2031,7 @@ ${levelInfo}
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }}
-            role="dialog" aria-modal="true" aria-label="Результат игры"
+            ref={resultRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Результат игры"
             className={cn("fixed inset-0 z-50 flex flex-col", styles.winModal.overlay)}
           >
             <div className="flex-1 overflow-y-auto overscroll-contain touch-pan-y">
@@ -2139,7 +2076,7 @@ ${levelInfo}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5">
                           <h2 className={cn("text-2xl font-bold", styles.winModal.titleGradient)}>
-                            {calculateStars() > 0 ? 'Бэрхэ!' : 'Попробуем ещё?'}
+                            {calculateStars() > 0 ? (isAdditionalCourse() ? 'Уровень пройден!' : 'Бэрхэ!') : 'Попробуем ещё?'}
                           </h2>
                           <Sparkles size={16} className={styles.winModal.titleIcon} />
                         </div>
@@ -2202,6 +2139,9 @@ ${levelInfo}
                     </div>
                   </motion.div>
 
+                  {reviewDeck.length > 0 && <div className="px-5 mb-3">
+                    <button type="button" className="ui-secondary border w-full min-h-11 rounded-xl font-semibold" onClick={() => setReviewWords(true)}>Повторить слова раунда</button>
+                  </div>}
                   {/* Мини-рейтинг недели: ваша позиция после прохождения */}
                   {!OFFLINE && !isAdditionalCourse() && <PostGameRating onOpenLeaderboard={() => navigate('leaderboard')} />}
 
@@ -2674,6 +2614,7 @@ ${levelInfo}
           </motion.div>
         )}
       </AnimatePresence>
+      {showWinModal && reviewWords && <TextbookFlashcards title="Слова раунда" words={reviewDeck} onClose={() => setReviewWords(false)} />}
     </div>
   );
 };

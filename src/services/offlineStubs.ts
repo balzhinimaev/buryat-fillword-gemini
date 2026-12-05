@@ -45,7 +45,7 @@ export const offlineAnalyticsAck = (): IngestAnalyticsEventsResponse =>
 export const offlineSettings = (): ApiSettings => ({
   isPublicProfile: false, remindersEnabled: false, hasSeenHowTo: true,
   hasSeenTimerOnboarding: true, hintsEnabled: true, timerEnabled: true,
-  vibrationEnabled: true, soundEffectsEnabled: true, theme: 'steppe', difficulty: 'medium',
+  vibrationEnabled: true, soundEffectsEnabled: true, theme: 'light', difficulty: 'medium',
 });
 export function offlineMe(): MeResponse {
   let name = 'Игрок';

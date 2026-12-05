@@ -24,10 +24,12 @@ export const TextField: React.FC<TextFieldProps> = ({
   placeholder, autoComplete, autoFocus, inputMode, inputClassName,
 }) => {
   const cls = useAuthFieldClasses();
+  const id = React.useId();
   return (
     <div>
-      <label className={cls.label}>{label}</label>
+      <label htmlFor={id} className={cls.label}>{label}</label>
       <input
+        id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -56,12 +58,14 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({
   label, value, onChange, onEnter, autoComplete, show, onToggleShow,
 }) => {
   const cls = useAuthFieldClasses();
+  const id = React.useId();
   const { theme } = useTheme();
   return (
     <div>
-      <label className={cls.label}>{label}</label>
+      <label htmlFor={id} className={cls.label}>{label}</label>
       <div className="relative">
         <input
+          id={id}
           type={show ? 'text' : 'password'}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -74,7 +78,7 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({
           type="button"
           onClick={onToggleShow}
           aria-label={show ? 'Скрыть пароль' : 'Показать пароль'}
-          className={cn('absolute right-2.5 top-1/2 -translate-y-1/2', theme.text.dimmed)}
+          className={cn('absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 grid place-items-center', theme.text.dimmed)}
         >
           {show ? <EyeOff size={16} /> : <Eye size={16} />}
         </button>

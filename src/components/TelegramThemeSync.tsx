@@ -28,9 +28,9 @@ export function TelegramThemeSync({ themeId, screen }: TelegramThemeSyncProps) {
   const { isTelegram, setHeaderColor, setBackgroundColor } = useTelegram();
 
   useEffect(() => {
+    const colors = THEME_COLORS[themeId] || THEME_COLORS.light;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors.header);
     if (!isTelegram) return;
-
-    const colors = THEME_COLORS[themeId] || THEME_COLORS.steppe;
     
     // Устанавливаем цвета оболочки Telegram
     setHeaderColor(colors.header);

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import TrialLesson from './TrialLesson';
+import { extendGridPath } from '../hooks/useGridDrag';
 import { extendTrialPath, matchTrialWord, TRIAL_WORDS } from './trialLesson';
 
 beforeEach(() => {
@@ -47,14 +48,18 @@ describe('trial lesson', () => {
     Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: hit });
     const drag = () => {
       fireEvent.pointerDown(grid[0], { pointerId: 4, button: 0 });
-      for (const i of [1, 2, 3, 4]) {
+      for (const i of [3, 1, 3]) {
         hit.mockReturnValue(grid[i]);
         fireEvent.pointerMove(board, { pointerId: 4, clientX: i * 50, clientY: 10 });
       }
     };
     drag(); fireEvent.pointerCancel(board, { pointerId: 4 }); fireEvent.pointerUp(board, { pointerId: 4 });
     expect(screen.getByText('0 / 3 найдено')).toBeInTheDocument();
-    drag(); fireEvent.pointerUp(board, { pointerId: 4 });
+    drag();
+    expect(grid.slice(0, 4).every(cell => cell.getAttribute('aria-pressed') === 'true')).toBe(true);
+    fireEvent.pointerCancel(board, { pointerId: 5 });
+    hit.mockReturnValue(grid[4]);
+    fireEvent.pointerUp(board, { pointerId: 4, clientX: 200, clientY: 10 });
     expect(screen.getByText('1 / 3 найдено')).toBeInTheDocument();
     // Browser compatibility click after pointerup must not add a second selection.
     fireEvent.click(grid[4], { detail: 1 });
@@ -73,6 +78,13 @@ describe('trial lesson', () => {
     fireEvent.click(cells()[10]);
     fireEvent.blur(window);
     expect(screen.getByRole('button', { name: 'Проверить слово' })).toBeDisabled();
+  });
+  it('traces straight swipes up and down but stops at a solved cell or a diagonal', () => {
+    expect(extendGridPath([1], 16, 5, true)).toEqual([1, 6, 11, 16]);
+    expect(extendGridPath([1, 6, 11, 16], 6, 5, true)).toEqual([1, 6]);
+    expect(extendGridPath([1], 16, 5, true, cell => cell === 11)).toEqual([1, 6]);
+    expect(extendGridPath([1], 18, 5, true)).toEqual([1]);
+    expect(extendGridPath([4], 5, 5, true)).toEqual([4]);
   });
   it('rejects jumps, diagonals and row wrapping, while allowing backtracking', () => {
     expect(extendTrialPath([0], 2)).toEqual([0]);

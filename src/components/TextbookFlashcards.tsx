@@ -1,7 +1,8 @@
+import { courseTitle } from '../courses/activeCourse';
 import { CourseWordAudio } from './CourseWordAudio';
 // Флэш-карточки слов урока: настоящий 3D-переворот (perspective + rotateY),
 // листание со сдвигом, прогресс-точки.
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Layers, X } from 'lucide-react';
 import { cn } from '../utils/cn';
@@ -23,7 +24,17 @@ export const TextbookFlashcards: React.FC<Props> = ({ title, words, onClose }) =
   const [flipped, setFlipped] = useState(false);
   const [dir, setDir] = useState(1);
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    return () => { if (dialog.open) dialog.close?.(); };
+  }, []);
+
   const w = deck[i];
+  const translation = w ? hintOf({ ru: w.ru, translations: w.en ? { en: w.en } : undefined }) : '';
   const go = (d: -1 | 1) => {
     const next = i + d;
     if (next < 0 || next >= deck.length) return;
@@ -33,12 +44,14 @@ export const TextbookFlashcards: React.FC<Props> = ({ title, words, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px]" onClick={onClose}>
+    <dialog ref={dialogRef} aria-label={title} className="flashcard-dialog"
+      onCancel={event => { event.preventDefault(); onClose(); }}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <motion.div
         initial={{ y: 60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-        className={cn('w-full max-w-md rounded-t-3xl p-5 pb-8', isDark ? 'bg-stone-900' : 'bg-white')}
+        className="ui-card w-full rounded-t-3xl sm:rounded-3xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -48,7 +61,7 @@ export const TextbookFlashcards: React.FC<Props> = ({ title, words, onClose }) =
             </span>
             {title}
           </div>
-          <button onClick={onClose} aria-label="Закрыть" className={cn('p-1.5 rounded-lg', theme.text.muted)}>
+          <button onClick={onClose} aria-label="Закрыть" className={cn('w-11 h-11 grid place-items-center rounded-lg', theme.text.muted)}>
             <X size={18} />
           </button>
         </div>
@@ -62,6 +75,7 @@ export const TextbookFlashcards: React.FC<Props> = ({ title, words, onClose }) =
               <AnimatePresence initial={false} custom={dir} mode="popLayout">
                 <motion.button
                   key={w.bur}
+                  aria-label={flipped ? `${translation}. Показать слово` : `${w.bur}. Показать перевод`}
                   custom={dir}
                   initial={{ x: dir * 70, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
@@ -85,7 +99,7 @@ export const TextbookFlashcards: React.FC<Props> = ({ title, words, onClose }) =
                         isDark ? 'border-white/15 bg-gradient-to-br from-stone-800 to-stone-900' : 'border-stone-200 bg-gradient-to-br from-white to-stone-50 shadow-md',
                       )}
                     >
-                      <span className={cn('text-[10px] uppercase tracking-[0.2em]', theme.text.dimmed)}>по-бурятски</span>
+                      <span className={cn('text-[10px] uppercase tracking-[0.2em]', theme.text.dimmed)}>{courseTitle()}</span>
                       <span className={cn('text-3xl font-extrabold text-center leading-tight', theme.text.primary)}>
                         {w.bur}
                       </span>
@@ -102,7 +116,7 @@ export const TextbookFlashcards: React.FC<Props> = ({ title, words, onClose }) =
                     >
                       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500">перевод</span>
                       <span className={cn('text-2xl font-extrabold text-center leading-tight', theme.text.primary)}>
-                        {hintOf({ ru: w.ru, translations: w.en ? { en: w.en } : undefined })}
+                        {translation}
                       </span>
                     </div>
                   </motion.div>
@@ -113,7 +127,7 @@ export const TextbookFlashcards: React.FC<Props> = ({ title, words, onClose }) =
             <CourseWordAudio word={w.bur} />
 
             {/* прогресс-точки */}
-            <div className="flex justify-center gap-1 mt-4">
+            <div aria-hidden className="flex justify-center flex-wrap gap-1 mt-4">
               {deck.map((_, n) => (
                 <span
                   key={n}
@@ -149,6 +163,6 @@ export const TextbookFlashcards: React.FC<Props> = ({ title, words, onClose }) =
           </>
         )}
       </motion.div>
-    </div>
+    </dialog>
   );
 };

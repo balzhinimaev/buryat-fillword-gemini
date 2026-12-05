@@ -69,12 +69,17 @@ it.each(['header', 'telegram'])('returns from the actual campaign GameScreen via
   const handlers = new Set<() => void>();
   vi.stubGlobal('Telegram', {WebApp:{BackButton:{onClick:(fn:()=>void)=>handlers.add(fn),offClick:(fn:()=>void)=>handlers.delete(fn),show:vi.fn(),hide:vi.fn()}}});
   vi.spyOn(api, 'getCampaignOverview').mockResolvedValue({ categories: [], modules: [module('chapter2',2,'Вторая глава',24)], totalStars:72, earnedStars:0, progressPercent:0 });
-  vi.spyOn(api, 'getCampaignLevel').mockResolvedValue({id:'family',slug:'chapter2-0', name:'Семья и дом', words:[{bur:'АБА',ru:'Отец'}],gridSize:2,grid:[['А','Б'],['А','А']], wordPlacements:[{bur:'АБА',ru:'Отец',path:[{r:0,c:0},{r:0,c:1},{r:1,c:1}]}]});
+  const levelRequest = vi.spyOn(api, 'getCampaignLevel').mockResolvedValue({id:'family',slug:'chapter2-0', name:'Семья и дом', words:[{bur:'АБА',ru:'Отец'}],gridSize:2,grid:[['А','Б'],['А','А']], wordPlacements:[{bur:'АБА',ru:'Отец',path:[{r:0,c:0},{r:0,c:1},{r:1,c:1}]}]});
   vi.spyOn(api, 'startCampaignLevel').mockResolvedValue({sessionId:'test-session',expiresAt:'2099-01-01'});
   vi.spyOn(api, 'getLevelDifficultyThresholds').mockRejectedValue(new Error('optional'));
   vi.spyOn(api, 'trackActivity').mockResolvedValue({} as never);
+  if (back === 'header') levelRequest.mockRejectedValueOnce(new Error('offline'));
   render(<Flow direct realGame />);
   fireEvent.click(await screen.findByText('Семья и дом'));
+  if (back === 'header') {
+    fireEvent.click(await screen.findByRole('button', { name: 'Повторить' }));
+    expect(levelRequest).toHaveBeenCalledTimes(2);
+  }
   await screen.findByText('Отец');
   if (back === 'header') fireEvent.click(screen.getByLabelText('Назад'));
   else { expect(handlers.size).toBe(1); act(() => [...handlers][0]()); }
