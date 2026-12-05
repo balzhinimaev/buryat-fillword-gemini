@@ -114,6 +114,77 @@ export const fillwordChapters: FillwordChapter[] = [
       ]),
     ] },
   ] },
+  { id: 'pets-at-home', level: 'A1', title: 'Домашние питомцы', modules: [
+    { id: 'pet-portrait', title: 'Как выглядит питомец', bookChapters: [2, 3], puzzles: [
+      puzzle('name-a-pet', 'Назвать животных в зоомагазине', [
+        ['puppy', 'щенок'], ['kitten', 'котёнок'], ['rabbit', 'кролик'],
+        ['hamster', 'хомяк'], ['parrot', 'попугай'], ['turtle', 'черепаха'],
+      ]),
+      puzzle('describe-a-pet', 'Описать питомца по фотографии', [
+        ['tail', 'хвост'], ['ears', 'уши'], ['paws', 'лапы'],
+        ['nose', 'нос'], ['eyes', 'глаза'], ['wings', 'крылья'],
+      ]),
+    ] },
+    { id: 'pet-care', title: 'Уход за питомцем', bookChapters: [4, 5], puzzles: [
+      puzzle('pet-corner', 'Устроить питомцу уголок', [
+        ['bed', 'лежанка'], ['bowl', 'миска'], ['blanket', 'одеяло'],
+        ['toy', 'игрушка'], ['mat', 'коврик'], ['water', 'вода'],
+      ]),
+      puzzle('walk-the-dog', 'Позвать собаку на прогулку', [
+        ['walk', 'гулять'], ['lead', 'поводок'], ['collar', 'ошейник'],
+        ['park', 'парк'], ['run', 'бегать'], ['come', 'подойди'],
+      ]),
+    ] },
+  ] },
+  { id: 'birthday-party', level: 'A1', title: 'День рождения', modules: [
+    { id: 'party-room', title: 'Подготовка к празднику', bookChapters: [3, 5], puzzles: [
+      puzzle('party-decor', 'Украсить комнату к приходу гостей', [
+        ['balloon', 'воздушный шарик'], ['flag', 'флажок'], ['light', 'огонёк'],
+        ['star', 'звезда'], ['paper', 'бумага'],
+      ]),
+      puzzle('birthday-cake', 'Украсить праздничный торт', [
+        ['cake', 'торт'], ['candle', 'свеча'], ['cream', 'сливки'],
+        ['cherry', 'вишня'], ['berry', 'ягода'], ['icing', 'глазурь'],
+        ['sugar', 'сахар'],
+      ]),
+    ] },
+    { id: 'birthday-guests', title: 'Подарки и поздравления', bookChapters: [4, 7], puzzles: [
+      puzzle('wrap-present', 'Завернуть подарок другу', [
+        ['gift', 'подарок'], ['box', 'коробка'], ['wrap', 'заворачивать'],
+        ['bow', 'бант'], ['card', 'открытка'], ['tape', 'клейкая лента'],
+        ['tie', 'завязывать'],
+      ]),
+      puzzle('birthday-wishes', 'Подписать открытку ко дню рождения', [
+        ['happy', 'счастливый'], ['birthday', 'день рождения'], ['dear', 'дорогой'],
+        ['wish', 'пожелание'], ['love', 'любовь'], ['friend', 'друг'],
+        ['party', 'вечеринка'],
+      ]),
+    ] },
+  ] },
+  { id: 'playtime', level: 'A1', title: 'Время играть', modules: [
+    { id: 'toy-shelf', title: 'Полка с игрушками', bookChapters: [3, 5], puzzles: [
+      puzzle('toy-box', 'Убрать игрушки в коробку', [
+        ['doll', 'кукла'], ['train', 'игрушечный поезд'], ['robot', 'робот'],
+        ['bear', 'медведь'], ['kite', 'воздушный змей'], ['plane', 'самолётик'],
+        ['boat', 'кораблик'], ['truck', 'грузовик'],
+      ]),
+      puzzle('block-city', 'Построить город из кубиков', [
+        ['block', 'кубик'], ['tower', 'башня'], ['bridge', 'мост'],
+        ['road', 'дорога'], ['house', 'дом'],
+      ]),
+    ] },
+    { id: 'playground', title: 'Игры во дворе', bookChapters: [6, 7], puzzles: [
+      puzzle('playground-rides', 'Выбрать занятие на площадке', [
+        ['swing', 'качели'], ['slide', 'горка'], ['sand', 'песок'],
+        ['bucket', 'ведёрко'], ['climb', 'лазить'],
+      ]),
+      puzzle('ball-game', 'Поиграть с друзьями в мяч', [
+        ['throw', 'бросать'], ['catch', 'ловить'], ['kick', 'пинать'],
+        ['pass', 'передавать мяч'], ['roll', 'катить'], ['bounce', 'ударять мяч о землю'],
+        ['ball', 'мяч'], ['jump', 'прыгать'],
+      ]),
+    ] },
+  ] },
   { id: 'town', level: 'A2', title: 'Город', modules: [
     { id: 'streets', title: 'Ориентирование', bookChapters: [5, 7, 10], puzzles: [
       fromLesson('city', 'Места на карте города'), fromLesson('directions', 'Как пройти по адресу'),
@@ -199,6 +270,75 @@ export const fillwordChapters: FillwordChapter[] = [
         ['stand', 'трибуна'], ['row', 'ряд'], ['seat', 'место'],
         ['section', 'сектор'], ['ticket', 'билет'], ['number', 'номер'],
         ['crowd', 'толпа'],
+      ]),
+    ] },
+  ] },
+  { id: 'cinema-visit', level: 'A2', title: 'Поход в кино', modules: [
+    { id: 'film-choice', title: 'Выбор фильма', bookChapters: [10, 11], puzzles: [
+      puzzle('choose-genre', 'Выбрать фильм по жанру', [
+        ['comedy', 'комедия'], ['drama', 'драма'], ['action', 'боевик'],
+        ['cartoon', 'мультфильм'], ['crime', 'криминальный жанр'], ['fantasy', 'фэнтези'],
+      ]),
+      puzzle('read-showtimes', 'Выбрать сеанс в афише', [
+        ['showing', 'сеанс'], ['start', 'начало'], ['early', 'ранний'],
+        ['late', 'поздний'], ['midnight', 'полночь'], ['tonight', 'сегодня вечером'],
+      ]),
+    ] },
+    { id: 'cinema-hall', title: 'В кинозале', bookChapters: [9, 14], puzzles: [
+      puzzle('cinema-snacks', 'Заказать перекус перед сеансом', [
+        ['popcorn', 'попкорн'], ['sweet', 'сладкий'], ['salty', 'солёный'],
+        ['drink', 'напиток'], ['cup', 'стаканчик'],
+      ]),
+      puzzle('cinema-seats', 'Найти своё кресло в темноте', [
+        ['row', 'ряд'], ['aisle', 'проход'], ['seat', 'кресло'],
+        ['screen', 'экран'], ['front', 'передняя часть'], ['middle', 'середина'],
+        ['balcony', 'балкон'],
+      ]),
+    ] },
+  ] },
+  { id: 'camping-trip', level: 'A2', title: 'Ночь в кемпинге', modules: [
+    { id: 'pitch-tent', title: 'Палаточный лагерь', bookChapters: [11, 14], puzzles: [
+      puzzle('tent-parts', 'Поставить палатку вдвоём', [
+        ['tent', 'палатка'], ['pole', 'дуга палатки'], ['peg', 'колышек'],
+        ['rope', 'верёвка'], ['ground', 'земля'], ['door', 'вход'],
+      ]),
+      puzzle('sleep-outdoors', 'Приготовить спальное место', [
+        ['pillow', 'подушка'], ['mat', 'коврик'], ['torch', 'фонарик'],
+        ['warm', 'тёплый'], ['dry', 'сухой'], ['soft', 'мягкий'],
+      ]),
+    ] },
+    { id: 'campsite-day', title: 'День в лагере', bookChapters: [9, 12], puzzles: [
+      puzzle('camp-breakfast', 'Сварить завтрак на горелке', [
+        ['stove', 'горелка'], ['kettle', 'чайник'], ['oats', 'овсяные хлопья'],
+        ['boil', 'кипятить'], ['mug', 'кружка'], ['pan', 'сковорода'],
+      ]),
+      puzzle('pack-up-camp', 'Собрать лагерь перед отъездом', [
+        ['fold', 'складывать'], ['roll', 'сворачивать'], ['empty', 'опорожнять'],
+        ['pack', 'упаковывать'], ['clean', 'чистить'], ['bag', 'сумка'],
+      ]),
+    ] },
+  ] },
+  { id: 'at-the-post-office', level: 'A2', title: 'На почте', modules: [
+    { id: 'send-mail', title: 'Отправка писем', bookChapters: [9, 11], puzzles: [
+      puzzle('address-envelope', 'Подписать конверт для письма', [
+        ['address', 'адрес'], ['postcode', 'почтовый индекс'], ['street', 'улица'],
+        ['town', 'город'], ['name', 'имя'], ['country', 'страна'],
+      ]),
+      puzzle('mail-postcard', 'Отправить открытку из отпуска', [
+        ['postcard', 'почтовая открытка'], ['stamp', 'марка'], ['postbox', 'почтовый ящик'],
+        ['write', 'писать'], ['send', 'отправлять'], ['picture', 'картинка'],
+      ]),
+    ] },
+    { id: 'parcel-desk', title: 'Посылки', bookChapters: [10, 13], puzzles: [
+      puzzle('pack-parcel', 'Упаковать посылку у стойки', [
+        ['parcel', 'посылка'], ['tape', 'скотч'], ['weigh', 'взвешивать'],
+        ['label', 'этикетка'], ['wrap', 'заворачивать'], ['weight', 'вес'],
+        ['string', 'бечёвка'],
+      ]),
+      puzzle('collect-parcel', 'Получить посылку по извещению', [
+        ['collect', 'забирать'], ['counter', 'стойка'], ['code', 'код'],
+        ['sign', 'расписываться'], ['show', 'показывать'], ['queue', 'очередь'],
+        ['ready', 'готовый'],
       ]),
     ] },
   ] },
@@ -291,6 +431,75 @@ export const fillwordChapters: FillwordChapter[] = [
       ]),
     ] },
   ] },
+  { id: 'photo-walk', level: 'B1', title: 'Фотопрогулка', modules: [
+    { id: 'framing', title: 'В поисках кадра', bookChapters: [15, 17], puzzles: [
+      puzzle('frame-shot', 'Выбрать ракурс для снимка', [
+        ['angle', 'ракурс'], ['frame', 'кадр'], ['subject', 'объект съёмки'],
+        ['distance', 'расстояние'], ['background', 'задний план'], ['position', 'положение'],
+        ['detail', 'деталь'],
+      ]),
+      puzzle('follow-light', 'Найти свет для портрета', [
+        ['shade', 'тень'], ['sunlight', 'солнечный свет'], ['shadow', 'отбрасываемая тень'],
+        ['bright', 'яркий'], ['soft', 'мягкий'], ['reflect', 'отражать'],
+      ]),
+    ] },
+    { id: 'photo-album', title: 'Снимки после прогулки', bookChapters: [17, 18], puzzles: [
+      puzzle('edit-picture', 'Подправить фотографию в редакторе', [
+        ['crop', 'обрезать'], ['rotate', 'поворачивать'], ['sharpen', 'добавлять резкость'],
+        ['undo', 'отменять правку'], ['save', 'сохранять'],
+      ]),
+      puzzle('share-album', 'Отправить друзьям подборку снимков', [
+        ['album', 'альбом'], ['caption', 'подпись к фото'], ['upload', 'загружать'],
+        ['folder', 'папка'], ['private', 'закрытый'], ['share', 'делиться'],
+      ]),
+    ] },
+  ] },
+  { id: 'cycling-tour', level: 'B1', title: 'Велопоездка', modules: [
+    { id: 'prepare-ride', title: 'Подготовка велосипеда', bookChapters: [15, 16], puzzles: [
+      puzzle('bike-check', 'Проверить велосипед перед поездкой', [
+        ['tyre', 'шина'], ['brake', 'тормоз'], ['chain', 'цепь'],
+        ['pedal', 'педаль'], ['saddle', 'седло'],
+      ]),
+      puzzle('choose-route', 'Сравнить два веломаршрута', [
+        ['route', 'маршрут'], ['slope', 'склон'], ['surface', 'покрытие дороги'],
+        ['distance', 'расстояние'], ['flat', 'ровный'], ['traffic', 'движение транспорта'],
+      ]),
+    ] },
+    { id: 'roadside-stop', title: 'Остановка в пути', bookChapters: [16, 18], puzzles: [
+      puzzle('flat-tyre', 'Объяснить мастеру, что спустило колесо', [
+        ['puncture', 'прокол'], ['tube', 'камера'], ['pump', 'насос'],
+        ['valve', 'вентиль'], ['patch', 'заплатка'], ['hole', 'отверстие'],
+        ['repair', 'ремонтировать'],
+      ]),
+      puzzle('ride-break', 'Договориться, где передохнуть', [
+        ['break', 'перерыв'], ['bench', 'скамейка'], ['refill', 'наполнять снова'],
+        ['snack', 'перекус'], ['rest', 'отдыхать'],
+      ]),
+    ] },
+  ] },
+  { id: 'library-club', level: 'B1', title: 'Книжный клуб', modules: [
+    { id: 'borrow-book', title: 'Книга из библиотеки', bookChapters: [15, 19], puzzles: [
+      puzzle('find-on-shelf', 'Найти книгу по каталогу', [
+        ['catalogue', 'каталог'], ['author', 'автор'], ['title', 'название'],
+        ['shelf', 'полка'], ['edition', 'издание'], ['copy', 'экземпляр'],
+      ]),
+      puzzle('library-loan', 'Продлить срок возврата книги', [
+        ['borrow', 'брать на время'], ['renew', 'продлевать'], ['overdue', 'просроченный'],
+        ['fine', 'штраф'], ['reserve', 'бронировать'], ['loan', 'выдача на дом'],
+        ['due', 'подлежащий возврату'],
+      ]),
+    ] },
+    { id: 'readers-circle', title: 'Встреча читателей', bookChapters: [19, 20], puzzles: [
+      puzzle('retell-plot', 'Пересказать сюжет без спойлеров', [
+        ['plot', 'сюжет'], ['setting', 'место и время действия'], ['character', 'персонаж'],
+        ['ending', 'концовка'], ['scene', 'сцена'], ['twist', 'неожиданный поворот'],
+      ]),
+      puzzle('recommend-read', 'Посоветовать книгу участнику клуба', [
+        ['gripping', 'захватывающий'], ['moving', 'трогательный'], ['funny', 'забавный'],
+        ['style', 'стиль'], ['humour', 'юмор'], ['reader', 'читатель'],
+      ]),
+    ] },
+  ] },
   { id: 'decisions', level: 'B2', title: 'Мнения и решения', modules: [
     { id: 'discussion', title: 'Обсуждение вариантов', bookChapters: [16, 20, 23, 26], puzzles: [
       fromLesson('opinions', 'Предложить другой вариант'),
@@ -379,6 +588,77 @@ export const fillwordChapters: FillwordChapter[] = [
       puzzle('discuss-limits', 'Объяснить ограничения исследования', [
         ['limitation', 'ограничение'], ['uncertainty', 'неопределённость'], ['assumption', 'допущение'],
         ['interpret', 'интерпретировать'], ['scope', 'пределы исследования'], ['bias', 'систематическое смещение'],
+      ]),
+    ] },
+  ] },
+  { id: 'podcast-studio', level: 'B2', title: 'Запись подкаста', modules: [
+    { id: 'podcast-outline', title: 'Подготовка выпуска', bookChapters: [21, 25], puzzles: [
+      puzzle('pitch-episode', 'Предложить тему выпуска', [
+        ['pitch', 'кратко представлять идею'], ['angle', 'ракурс подачи'], ['audience', 'аудитория'],
+        ['relevance', 'актуальность'], ['outline', 'план'], ['approach', 'подход'],
+        ['purpose', 'цель'],
+      ]),
+      puzzle('plan-interview', 'Выстроить разговор с гостем', [
+        ['prompt', 'подсказка для ответа'], ['elaborate', 'развивать мысль'], ['clarify', 'уточнять'],
+        ['transition', 'переход'], ['rapport', 'взаимопонимание'], ['probe', 'расспрашивать подробнее'],
+        ['pause', 'пауза'],
+      ]),
+    ] },
+    { id: 'podcast-production', title: 'Звук и монтаж', bookChapters: [22, 27], puzzles: [
+      puzzle('check-recording', 'Проверить звук перед записью', [
+        ['microphone', 'микрофон'], ['distortion', 'искажение звука'], ['echo', 'эхо'],
+        ['input', 'звуковой вход'], ['monitor', 'контролировать звук'],
+      ]),
+      puzzle('edit-episode', 'Смонтировать выпуск перед публикацией', [
+        ['trim', 'подрезать запись'], ['segment', 'фрагмент'], ['overlap', 'наложение'],
+        ['fade', 'плавное затухание'], ['sequence', 'последовательность'], ['splice', 'склеивать фрагменты'],
+      ]),
+    ] },
+  ] },
+  { id: 'accessible-services', level: 'B2', title: 'Доступность цифровых сервисов', modules: [
+    { id: 'accessible-content', title: 'Текст и изображение', bookChapters: [24, 25], puzzles: [
+      puzzle('image-description', 'Написать описание изображения для незрячего читателя', [
+        ['description', 'описание'], ['context', 'контекст'], ['convey', 'передавать смысл'],
+        ['decorative', 'декоративный'], ['relevant', 'относящийся к делу'], ['concise', 'краткий'],
+      ]),
+      puzzle('readable-form', 'Сделать форму удобной для чтения', [
+        ['contrast', 'контраст'], ['legible', 'разборчивый'], ['spacing', 'интервал'],
+        ['instruction', 'указание'], ['consistent', 'единообразный'], ['layout', 'компоновка'],
+      ]),
+    ] },
+    { id: 'usability-study', title: 'Проверка удобства сервиса', bookChapters: [23, 28], puzzles: [
+      puzzle('keyboard-navigation', 'Проверить навигацию с клавиатуры', [
+        ['focus', 'фокус ввода'], ['shortcut', 'сочетание клавиш'], ['sequence', 'порядок переходов'],
+        ['activate', 'активировать'], ['visible', 'видимый'], ['skip', 'пропускать'],
+        ['indicator', 'индикатор'],
+      ]),
+      puzzle('usability-feedback', 'Записать наблюдения после теста с пользователем', [
+        ['participant', 'участник'], ['obstacle', 'препятствие'], ['hesitate', 'колебаться'],
+        ['observe', 'наблюдать'], ['feedback', 'обратная связь'], ['priority', 'приоритет'],
+        ['recommendation', 'рекомендация'],
+      ]),
+    ] },
+  ] },
+  { id: 'literary-translation', level: 'B2', title: 'Художественный перевод', modules: [
+    { id: 'meaning-in-context', title: 'Смысл в контексте', bookChapters: [25, 27], puzzles: [
+      puzzle('choose-equivalent', 'Выбрать перевод многозначного слова', [
+        ['ambiguity', 'неоднозначность'], ['context', 'контекст'], ['nuance', 'оттенок смысла'],
+        ['literal', 'буквальный'], ['render', 'передавать при переводе'], ['sense', 'значение'],
+        ['interpret', 'истолковывать'],
+      ]),
+      puzzle('translate-idiom', 'Подобрать аналог идиомы', [
+        ['idiom', 'идиома'], ['figurative', 'переносный'], ['expression', 'выражение'],
+        ['meaning', 'значение'], ['substitute', 'заменять'], ['imagery', 'образность'],
+      ]),
+    ] },
+    { id: 'authors-voice', title: 'Голос автора', bookChapters: [26, 28], puzzles: [
+      puzzle('dialogue-register', 'Передать стиль речи персонажа', [
+        ['register', 'речевой регистр'], ['formal', 'официальный'], ['dialect', 'диалект'],
+        ['tone', 'тон'], ['accent', 'акцент'], ['slang', 'сленг'],
+      ]),
+      puzzle('poem-revision', 'Сверить ритм и звучание стихотворения', [
+        ['rhythm', 'ритм'], ['rhyme', 'рифма'], ['syllable', 'слог'],
+        ['stress', 'ударение'], ['verse', 'стих'], ['stanza', 'строфа'],
       ]),
     ] },
   ] },
