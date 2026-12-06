@@ -1,3 +1,4 @@
+import { shuffle } from '../utils/shuffle';
 import { courseLessonText } from '../data/books/courseLessonText';
 import { completedLessons } from '../courses/progress';
 import { additionalCourse, courseTextbookTitle, activeCourseId } from '../courses/activeCourse';
@@ -304,15 +305,6 @@ export interface QuizQuestion {
   correctIndex: number;
   /** озвучка вопроса (только для audio2tr) */
   audioUrl?: string;
-}
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 function allCourseWords(): TextbookWord[] {

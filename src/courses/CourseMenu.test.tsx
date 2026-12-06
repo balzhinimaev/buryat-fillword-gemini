@@ -84,6 +84,12 @@ it('plays English with the original drag field and stars, restores it, and leave
   fireEvent.click(await screen.findByRole('button', { name: /Продолжить игру/ }));
   await waitFor(() => expect(document.querySelector('[data-r]')).toBeTruthy());
   const draft = readClassicDraft('home')!;
+  const spoken: string[] = [];
+  vi.stubGlobal('Audio', class {
+    constructor(url: string) { spoken.push(url.split('/').pop()!.replace(/\.mp3$/, '')); }
+    play = () => Promise.resolve();
+    pause = vi.fn();
+  });
   const letters = () => [...document.querySelectorAll<HTMLElement>('[data-r]')];
   const draw = (index: number, roundBoard = draft.board) => {
     const board = screen.getByRole('group', { name: 'Игровое поле' });
@@ -98,6 +104,9 @@ it('plays English with the original drag field and stars, restores it, and leave
   };
   draw(0);
   await waitFor(() => expect(readClassicDraft('home')?.found).toHaveLength(1));
+  const firstWord = draft.board.placedWords[0].word;
+  fireEvent.click(screen.getByRole('button', { name: 'Послушать ' + firstWord.bur.toLowerCase() + ' — ' + firstWord.ru }));
+  expect(spoken.at(-1)).toBe(firstWord.bur.toLowerCase());
   const before = letters().map(c => c.textContent);
   view.unmount();
   // The store clears the resume hint on entry; the new draft recovery supplies it on return.
@@ -111,7 +120,34 @@ it('plays English with the original drag field and stars, restores it, and leave
   await waitFor(() => expect(completedLessons(undefined, englishCourse)).toEqual(['home']));
   expect(offlineGetCampaignOverview().earnedStars).toBe(3);
   expect(readClassicDraft('home')).toBeNull();
-  fireEvent.click(await screen.findByRole('button', { name: 'Ещё раз' }, { timeout: 5000 }));
+  const win = within(await screen.findByRole('dialog', { name: 'Результат игры' }, { timeout: 5000 }));
+  fireEvent.click(win.getByRole('button', { name: 'Аудиоблиц' }));
+  const words = draft.board.placedWords.map(p => p.word);
+  let missedWord = '';
+  for (let i = 0; i < 3; i++) {
+    const prompt = spoken.at(-1)!;
+    const word = words.find(w => w.bur.toLowerCase() === prompt)!;
+    const options = within(win.getByRole('group', { name: 'Варианты перевода' })).getAllByRole('button');
+    if (i === 0) {
+      missedWord = prompt;
+      expect(win.queryByText(prompt)).toBeNull();
+      fireEvent.click(win.getByRole('button', { name: 'Показать слово' }));
+      expect(win.getByText(prompt)).toBeInTheDocument();
+      fireEvent.click(options.find(b => b.textContent !== word.ru)!);
+      expect(win.getByText('Правильный ответ')).toBeInTheDocument();
+    } else {
+      fireEvent.click(options.find(b => b.textContent === word.ru)!);
+    }
+    fireEvent.click(win.getByRole('button', { name: i === 2 ? 'Итог блица' : 'Следующее слово' }));
+  }
+  expect(win.getByRole('heading', { name: 'Верных ответов 2 из 3' })).toBeInTheDocument();
+  fireEvent.click(win.getByRole('button', { name: 'Повторить ошибки' }));
+  expect(spoken.at(-1)).toBe(missedWord);
+  fireEvent.click(win.getByRole('button', { name: words.find(w => w.bur.toLowerCase() === missedWord)!.ru }));
+  fireEvent.click(win.getByRole('button', { name: 'Итог блица' }));
+  expect(win.getByRole('heading', { name: 'Верных ответов 1 из 1' })).toBeInTheDocument();
+  expect(offlineGetCampaignOverview().earnedStars).toBe(3);
+  fireEvent.click(win.getByRole('button', { name: 'Ещё раз' }));
   await waitFor(() => {
     const replay = readClassicDraft('home');
     expect(replay?.found).toEqual([]);

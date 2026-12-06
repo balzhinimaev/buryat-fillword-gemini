@@ -1,14 +1,17 @@
 import { extendGridPath, useGridDrag } from '../hooks/useGridDrag';
+import { FillwordListening } from '../components/FillwordListening';
+import { useEnglishWordAudio } from '../hooks/useEnglishWordAudio';
 import { useBackButton } from '../hooks/useTelegram';
 import { afterCompletedRound } from '../services/postGame';
 import { clearClassicDraft, readClassicDraft, saveClassicDraft } from '../courses/classicDraft';
-import { courseTitle, courseGridRules, isAdditionalCourse } from '../courses/activeCourse';
+import { activeCourseId, courseTitle, courseGridRules, isAdditionalCourse } from '../courses/activeCourse';
 // src/screens/GameScreen.tsx
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { 
   ArrowLeft, 
+  Volume2,
   Trophy, 
   Clock, 
   Share2,
@@ -104,6 +107,7 @@ const FlippableWordChip = React.memo(({
   styles,
   isDark,
   onHint,
+  onListen,
   lang,
 }: { 
   word: { bur: string; ru: string; translations?: Record<string, string> };
@@ -112,6 +116,7 @@ const FlippableWordChip = React.memo(({
   styles: GameThemeStyles;
   isDark: boolean;
   onHint?: () => void;
+  onListen?: (word: string) => void;
   lang: string;
 }) => {
   void lang; // используется только для инвалидации React.memo при смене языка
@@ -149,14 +154,19 @@ const FlippableWordChip = React.memo(({
 
   // Найденное слово - компактный вид
   if (isFound) {
+    const Chip = onListen ? 'button' : 'div';
     return (
-      <div
-        className="px-3 py-1.5 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-all duration-300"
+      <Chip
+        type={onListen ? 'button' : undefined}
+        onClick={onListen ? () => onListen(word.bur) : undefined}
+        aria-label={onListen ? 'Послушать ' + word.bur.toLowerCase() + ' — ' + word.ru : undefined}
+        className={cn("px-3 py-1.5 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-all duration-300", onListen && "min-h-11")}
         style={{ backgroundColor: color.bg, color: color.text }}
       >
         <span className="line-through">{hintOf(word)}</span>
         <span className="text-xs">({word.bur})</span>
-      </div>
+        {onListen && <Volume2 size={16} aria-hidden="true" />}
+      </Chip>
     );
   }
 
@@ -527,6 +537,8 @@ const GameRound = ({ store, onReplay }: GameScreenProps & { onReplay: () => void
   const [gridSize, setGridSize] = useState(5);
   const [placedWords, setPlacedWords] = useState<PlacedWord[]>([]);
   const gameLang = useGameLang();
+  const englishCampaign = isCampaignMode && activeCourseId() === 'en-ru';
+  const wordAudio = useEnglishWordAudio();
 
   // подсказка по бурятскому слову для итогового экрана (submit-ответ не несёт переводов)
   const hintByBur = (bur: string, fallbackRu: string): string => {
@@ -1939,11 +1951,13 @@ ${levelInfo}
                 styles={styles}
                 isDark={isDark}
                 onHint={() => showWordStartHint(pw)}
+                onListen={englishCampaign ? wordAudio.play : undefined}
                 lang={gameLang}
               />
             );
           })}
         </div>
+        {englishCampaign && !showWinModal && wordAudio.notice && <p role="status" className={cn('text-xs', styles.footer.title)}>{wordAudio.notice}</p>}
       </footer>
       )}
 
@@ -2143,6 +2157,11 @@ ${levelInfo}
                       )}
                     </div>
                   </motion.div>
+
+                  {englishCampaign && <FillwordListening
+                    words={placedWords.filter(p => foundWordIds.has(p.word.bur)).map(p => p.word)}
+                    audio={wordAudio}
+                  />}
 
                   {reviewDeck.length > 0 && <div className="px-5 mb-3">
                     <button type="button" className="ui-secondary border w-full min-h-11 rounded-xl font-semibold" onClick={() => setReviewWords(true)}>Повторить слова раунда</button>
