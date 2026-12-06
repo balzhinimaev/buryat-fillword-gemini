@@ -1,7 +1,7 @@
 import { extendGridPath, useGridDrag } from '../hooks/useGridDrag';
 import { useBackButton } from '../hooks/useTelegram';
 import { afterCompletedRound } from '../services/postGame';
-import { readClassicDraft, saveClassicDraft } from '../courses/classicDraft';
+import { clearClassicDraft, readClassicDraft, saveClassicDraft } from '../courses/classicDraft';
 import { courseTitle, courseGridRules, isAdditionalCourse } from '../courses/activeCourse';
 // src/screens/GameScreen.tsx
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
@@ -309,6 +309,19 @@ const LetterCell = React.memo(({
 
 
 export const GameScreen: React.FC<GameScreenProps> = ({ store }) => {
+  const [round, setRound] = useState(0);
+  const replay = () => {
+    const { gameMode, selectedCategory } = store.state;
+    if (gameMode === 'campaign' && selectedCategory && isAdditionalCourse()) {
+      clearClassicDraft(selectedCategory);
+    }
+    setRound(previous => previous + 1);
+  };
+
+  return <GameRound key={round} store={store} onReplay={replay} />;
+};
+
+const GameRound = ({ store, onReplay }: GameScreenProps & { onReplay: () => void }) => {
   const { state, navigate, goBack, replaceScreen, completeEndlessLevel, recordRoundPlayed, addToLeaderboard, selectEndlessLevel, navigateToLevelEditor, updateSettings } = store;
   const { state: authState, refreshUser } = useAuth();
   const isAdmin = !isAdditionalCourse() && authState.user?.role === 'admin';
@@ -1638,15 +1651,7 @@ ${levelInfo}
 
           <button
             aria-label="Начать уровень заново"
-            onClick={() => {
-              if (isDailyMode) {
-                void initDailyGame();
-              } else if (isEndlessMode) {
-                void initLevelModeGame();
-              } else {
-                void initCampaignGame();
-              }
-            }}
+            onClick={onReplay}
             disabled={isDailyMode ? (dailyLoading || isDailySubmitting) : isEndlessMode ? (levelModeLoading || isLevelModeSubmitting) : (isCampaignStarting || isCampaignSubmitting)}
             className={cn(
               "min-h-11 min-w-11 grid place-items-center rounded-xl motion-safe:active:scale-95",
@@ -2448,15 +2453,7 @@ ${levelInfo}
                   >
                     <div className="flex gap-2">
                       <button 
-                        onClick={() => {
-                          if (isDailyMode) {
-                            void initDailyGame();
-                          } else if (isEndlessMode) {
-                            void initLevelModeGame();
-                          } else {
-                            void initCampaignGame();
-                          }
-                        }}
+                        onClick={onReplay}
                         className={cn(
                           "flex-1 py-2.5 rounded-xl font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-sm",
                           styles.winModal.secondaryButton.background,

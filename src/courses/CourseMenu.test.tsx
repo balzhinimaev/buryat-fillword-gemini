@@ -85,11 +85,11 @@ it('plays English with the original drag field and stars, restores it, and leave
   await waitFor(() => expect(document.querySelector('[data-r]')).toBeTruthy());
   const draft = readClassicDraft('home')!;
   const letters = () => [...document.querySelectorAll<HTMLElement>('[data-r]')];
-  const draw = (index: number) => {
+  const draw = (index: number, roundBoard = draft.board) => {
     const board = screen.getByRole('group', { name: 'Игровое поле' });
     Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: (x: number, y: number) =>
       board.querySelector(`[data-r="${Math.floor(y / 50)}"][data-c="${Math.floor(x / 50)}"]`) });
-    const path = draft.board.placedWords[index].path;
+    const path = roundBoard.placedWords[index].path;
     const start = document.querySelector(`[data-r="${path[0].r}"][data-c="${path[0].c}"]`)!;
     fireEvent.pointerDown(start, { button: 0, clientX: path[0].c*50+20, clientY: path[0].r*50+20 });
     path.slice(1, -1).forEach(c => fireEvent.pointerMove(board, { clientX: c.c*50+20, clientY: c.r*50+20 }));
@@ -111,6 +111,24 @@ it('plays English with the original drag field and stars, restores it, and leave
   await waitFor(() => expect(completedLessons(undefined, englishCourse)).toEqual(['home']));
   expect(offlineGetCampaignOverview().earnedStars).toBe(3);
   expect(readClassicDraft('home')).toBeNull();
+  fireEvent.click(await screen.findByRole('button', { name: 'Ещё раз' }, { timeout: 5000 }));
+  await waitFor(() => {
+    const replay = readClassicDraft('home');
+    expect(replay?.found).toEqual([]);
+    expect(replay?.board.grid).not.toEqual(draft.board.grid);
+    expect(letters().map(c => c.textContent)).toEqual(replay!.board.grid.flat().filter(Boolean));
+  });
+  const replay = readClassicDraft('home')!;
+  expect(replay.board.placedWords.map(p => p.word.bur).sort()).toEqual(draft.board.placedWords.map(p => p.word.bur).sort());
+  draw(0, replay.board);
+  await waitFor(() => expect(readClassicDraft('home')?.found).toHaveLength(1));
+  fireEvent.click(screen.getByRole('button', { name: 'Начать уровень заново' }));
+  await waitFor(() => {
+    const restarted = readClassicDraft('home');
+    expect(restarted?.found).toEqual([]);
+    expect(restarted?.board.grid).not.toEqual(replay.board.grid);
+  });
+  expect(offlineGetCampaignOverview().earnedStars).toBe(3);
   expect(fetch).not.toHaveBeenCalled();
   view.unmount(); chooseCourse('cs-ru');
   expect(offlineGetCampaignOverview().earnedStars).toBe(0);
