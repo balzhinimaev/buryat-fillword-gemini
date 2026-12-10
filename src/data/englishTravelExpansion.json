@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "travel26-departure",
+      "text": "departure",
+      "ru": "отправление; вылет",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-terminal",
+      "text": "terminal",
+      "ru": "терминал аэропорта",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-runway",
+      "text": "runway",
+      "ru": "взлётно-посадочная полоса",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-customs",
+      "text": "customs",
+      "ru": "таможня",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-connection",
+      "text": "connection",
+      "ru": "стыковка; пересадка",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-destination",
+      "text": "destination",
+      "ru": "пункт назначения",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-itinerary",
+      "text": "itinerary",
+      "ru": "план поездки; маршрут",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-timetable",
+      "text": "timetable",
+      "ru": "расписание транспорта",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-transfer",
+      "text": "transfer",
+      "ru": "трансфер; переезд между пунктами",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-shuttle",
+      "text": "shuttle",
+      "ru": "шаттл; транспорт на коротком регулярном маршруте",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-stopover",
+      "text": "stopover",
+      "ru": "остановка в пути",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-passenger",
+      "text": "passenger",
+      "ru": "пассажир",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-reservation",
+      "text": "reservation",
+      "ru": "бронирование",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-reception",
+      "text": "reception",
+      "ru": "стойка регистрации в гостинице",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-receptionist",
+      "text": "receptionist",
+      "ru": "сотрудник стойки регистрации",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-vacancy",
+      "text": "vacancy",
+      "ru": "свободный номер в гостинице",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-accommodation",
+      "text": "accommodation",
+      "ru": "жильё на время поездки",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-hostel",
+      "text": "hostel",
+      "ru": "хостел",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-twin",
+      "text": "twin",
+      "ru": "с двумя отдельными кроватями (о номере)",
+      "pos": "adjective"
+    },
+    {
+      "id": "travel26-locker",
+      "text": "locker",
+      "ru": "запирающийся шкафчик",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-laundry",
+      "text": "laundry",
+      "ru": "стирка; прачечная",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-housekeeping",
+      "text": "housekeeping",
+      "ru": "уборка номеров",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-minibar",
+      "text": "minibar",
+      "ru": "мини-бар",
+      "pos": "noun"
+    },
+    {
+      "id": "travel26-amenities",
+      "text": "amenities",
+      "ru": "удобства; оснащение гостиницы",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "travel-connections-stays",
+      "title": "Поездки и заселение",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "travel-connections",
+          "title": "Аэропорт и пересадки",
+          "bookChapters": [
+            9,
+            11,
+            16
+          ],
+          "puzzles": [
+            {
+              "id": "read-departure-board",
+              "title": "Разобраться в аэропорту",
+              "words": [
+                {
+                  "id": "read-departure-board-departure",
+                  "sense": "travel26-departure"
+                },
+                {
+                  "id": "read-departure-board-terminal",
+                  "sense": "travel26-terminal"
+                },
+                {
+                  "id": "read-departure-board-runway",
+                  "sense": "travel26-runway"
+                },
+                {
+                  "id": "read-departure-board-customs",
+                  "sense": "travel26-customs"
+                },
+                {
+                  "id": "read-departure-board-connection",
+                  "sense": "travel26-connection"
+                },
+                {
+                  "id": "read-departure-board-destination",
+                  "sense": "travel26-destination"
+                }
+              ]
+            },
+            {
+              "id": "plan-connection",
+              "title": "Спланировать маршрут и пересадку",
+              "words": [
+                {
+                  "id": "plan-connection-itinerary",
+                  "sense": "travel26-itinerary"
+                },
+                {
+                  "id": "plan-connection-timetable",
+                  "sense": "travel26-timetable"
+                },
+                {
+                  "id": "plan-connection-transfer",
+                  "sense": "travel26-transfer"
+                },
+                {
+                  "id": "plan-connection-shuttle",
+                  "sense": "travel26-shuttle"
+                },
+                {
+                  "id": "plan-connection-stopover",
+                  "sense": "travel26-stopover"
+                },
+                {
+                  "id": "plan-connection-passenger",
+                  "sense": "travel26-passenger"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "travel-hotel",
+          "title": "Бронирование и гостиница",
+          "bookChapters": [
+            9,
+            14,
+            16,
+            19
+          ],
+          "puzzles": [
+            {
+              "id": "arrange-accommodation",
+              "title": "Уточнить бронирование и заселение",
+              "words": [
+                {
+                  "id": "arrange-accommodation-reservation",
+                  "sense": "travel26-reservation"
+                },
+                {
+                  "id": "arrange-accommodation-reception",
+                  "sense": "travel26-reception"
+                },
+                {
+                  "id": "arrange-accommodation-receptionist",
+                  "sense": "travel26-receptionist"
+                },
+                {
+                  "id": "arrange-accommodation-vacancy",
+                  "sense": "travel26-vacancy"
+                },
+                {
+                  "id": "arrange-accommodation-accommodation",
+                  "sense": "travel26-accommodation"
+                },
+                {
+                  "id": "arrange-accommodation-hostel",
+                  "sense": "travel26-hostel"
+                }
+              ]
+            },
+            {
+              "id": "hotel-facilities",
+              "title": "Уточнить удобства и услуги",
+              "words": [
+                {
+                  "id": "hotel-facilities-twin",
+                  "sense": "travel26-twin"
+                },
+                {
+                  "id": "hotel-facilities-locker",
+                  "sense": "travel26-locker"
+                },
+                {
+                  "id": "hotel-facilities-laundry",
+                  "sense": "travel26-laundry"
+                },
+                {
+                  "id": "hotel-facilities-housekeeping",
+                  "sense": "travel26-housekeeping"
+                },
+                {
+                  "id": "hotel-facilities-minibar",
+                  "sense": "travel26-minibar"
+                },
+                {
+                  "id": "hotel-facilities-amenities",
+                  "sense": "travel26-amenities"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

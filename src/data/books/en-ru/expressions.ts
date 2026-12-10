@@ -20,7 +20,7 @@ interface ExpressionTopic {
 const entry = (id: string, text: string, ru: string, en: string, translation: string, note: string, prompt: string, ...answers: string[]): Expression =>
   ({ id: 'expression-' + id, text, ru, example: [en, translation], note, prompt, answers });
 
-// Russian explanations and examples are authored for this course. Sources are listed in docs/content-expansion-20261210.md.
+// Original Russian explanations and bilingual examples. Editorial sources: docs/*content*-20261210.md.
 export const expressionTopics: ExpressionTopic[] = [
   { id: 'polite-phrases', chapter: 'en-07', title: 'Вежливые фразы на каждый день',
     body: 'Готовая фраза помогает начать разговор, но её нужно выбирать по ситуации. Просьба, благодарность и ответ на благодарность выполняют разные задачи. Сначала прочитайте пример, затем закройте перевод и произнесите свою реплику. В заданиях вписывайте только пропущенное слово, сохраняя смысл подсказки.',
@@ -103,6 +103,54 @@ export const expressionTopics: ExpressionTopic[] = [
       { id: 'shopping-indirect-warranty', type: 'order', prompt: 'Соберите вежливое уточнение «Не могли бы вы сказать, действует ли ещё гарантия?» для предмета, названного it.',
         tokens: ['warranty?', 'is', 'you', 'whether', 'tell', 'under', 'it', 'Could', 'me', 'still'], answer: 'Could you tell me whether it is still under warranty?',
         explanation: 'После Could you tell me whether используйте прямой порядок it is. Under warranty означает, что гарантия действует.' },
+    ] },
+  { id: 'travel-departure', chapter: 'en-11', title: 'В дорогу: расписание, посадка и заселение',
+    body: 'Сначала узнайте время отправления, затем договоритесь о поездке и заселении. Расписание обычно описывается Present Simple: The shuttle leaves at six. После when о будущем используйте настоящее время: We will check in when we arrive. On time — по расписанию, без опоздания; in time — достаточно рано, чтобы успеть что-то сделать. Разыграйте три реплики: во сколько вы выезжаете, на какой транспорт садитесь и когда заселяетесь. В пропусках нужно только одно слово.',
+    items: [
+      entry('set-off', 'set off', 'отправляться в путь', 'We are setting off at six to catch the early train.', 'Мы выезжаем в шесть, чтобы успеть на ранний поезд.', 'Set off здесь — начать поездку. Past Simple тоже set off: We set off yesterday. Другие значения, например срабатывание сигнализации, определяются контекстом.', 'We are setting ___ at six. — Мы выезжаем в шесть; используйте set off.', 'off'),
+      entry('get-on', 'get on', 'садиться в автобус, поезд или самолёт', 'Get on the train at platform three.', 'Садитесь на поезд на третьей платформе.', 'В обычном описании поездки: get on a bus/train/plane, но get in a car/taxi. Это не правило о любом транспорте без исключений; учите сочетание с конкретным видом транспорта.', 'Get ___ the train. — Садитесь в поезд.', 'on'),
+      entry('get-off', 'get off', 'выходить из автобуса, поезда или самолёта', 'We need to get off the bus at the next stop.', 'Нам нужно выйти из автобуса на следующей остановке.', 'Get off the bus — выйти из автобуса; get out of the taxi — выйти из такси. После get off перед названием транспорта дополнительный of не нужен.', 'Get ___ the bus at the next stop. — Выходите из автобуса на следующей остановке.', 'off'),
+      entry('check-in', 'check in', 'регистрироваться на рейс; оформлять заселение', 'We will check in at the hotel after three.', 'Мы оформим заселение в гостиницу после трёх.', 'Check in — глагол из двух слов. At the hotel уточняет место. Check-in с дефисом — существительное или определение: a check-in desk. Регистрация на рейс не равна посадке в самолёт.', 'We will check ___ at the hotel. — Мы оформим заселение в гостиницу.', 'in'),
+      entry('on-time', 'on time', 'вовремя; точно по расписанию', 'The train was due at ten and arrived on time.', 'Поезд ожидался в десять и прибыл по расписанию.', 'On time сравнивает фактическое время с назначенным. In time означает, что времени хватило для следующего действия. Не переводите русское «вовремя» всегда одним и тем же выражением.', 'The train arrived ___ time, exactly as scheduled. — Поезд прибыл точно по расписанию.', 'on'),
+      entry('in-time', 'in time', 'заблаговременно; так, чтобы успеть', 'We arrived in time to catch the last shuttle.', 'Мы приехали достаточно рано, чтобы успеть на последний шаттл.', 'In time to + глагол: in time to catch the train. In time for + существительное: in time for breakfast. Это не обязательно точное совпадение с расписанием.', 'We arrived in time ___ catch the shuttle. — Мы приехали так, чтобы успеть на шаттл.', 'to'),
+    ],
+    situations: [
+      { id: 'travel-two-times', type: 'choice', prompt: '“The train left on time. We reached the platform in time to catch it.” Какой смысл передан?',
+        options: ['Поезд ушёл по расписанию, а мы успели на него.', 'Поезд опоздал, а мы не успели на него.', 'Мы обязательно пришли ровно в минуту отправления.'], answer: 'Поезд ушёл по расписанию, а мы успели на него.',
+        explanation: 'On time — по расписанию; in time to catch it — достаточно рано для посадки. Наше точное время прибытия не указано.' },
+      { id: 'travel-taxi-preposition', type: 'choice', prompt: 'Такси остановилось. Вы приглашаете друга сесть внутрь. Выберите обычную реплику для этой ситуации.',
+        options: ['Get off the taxi.', 'Get on the taxi.', 'Get in the taxi.'], answer: 'Get in the taxi.',
+        explanation: 'С легковым автомобилем и такси обычно говорят get in. Get on употребляется, например, с bus, train и plane.' },
+      { id: 'travel-hotel-arrival', type: 'choice', prompt: 'Вы впервые подходите к стойке гостиницы с подтверждением брони. Выберите подходящую просьбу.',
+        options: ['I would like to check out, please.', 'I would like to check in, please.', 'I would like to get off, please.'], answer: 'I would like to check in, please.',
+        explanation: 'Check in — оформить прибытие и заселение. Check out — завершить проживание и оформить выезд; get off относится здесь к транспорту.' },
+      { id: 'travel-when-arrive', type: 'order', prompt: 'Соберите: «Мы оформим заселение, когда приедем». После when речь о будущем, но нужен Present Simple.',
+        tokens: ['arrive.', 'in', 'when', 'will', 'We', 'we', 'check'], answer: 'We will check in when we arrive.',
+        explanation: 'В придаточном времени о будущем используется when we arrive, не when we will arrive.' },
+    ] },
+  { id: 'travel-backup', chapter: 'en-16', title: 'Поездка: встреча, выезд и запасной план',
+    body: 'Если планы меняются, назовите условие и предложите действие: If there are no vacancies, we will try a hostel. Vacancy в гостинице — свободный номер, а не вакансия на работу. A twin room — номер с двумя отдельными кроватями. Accommodation в обычном значении «жильё на время поездки» неисчисляемое: some accommodation / a place to stay, не an accommodation. Luggage также неисчисляемое: two bags / two pieces of luggage. Идиомы hit the road и miss the boat — необязательное разговорное дополнение; они не обозначают официальный уровень сложности B1. Составьте свой план Б: где остановиться и кто встретит вас, если поезд опоздает.',
+    items: [
+      entry('check-out', 'check out', 'оформлять выезд из гостиницы', 'We need to check out of the hotel by eleven.', 'Нам нужно выехать из гостиницы не позднее одиннадцати.', 'Check out of + гостиница: check out of the hotel. By eleven означает не позднее одиннадцати, а не обязательно ровно в одиннадцать. Глагол пишется раздельно.', 'We need to check ___ by eleven. — Нам нужно оформить выезд не позднее одиннадцати.', 'out'),
+      entry('pick-up', 'pick up', 'забирать; подвозить, заезжая за человеком', 'Could you pick me up at the station?', 'Не могли бы вы забрать меня с вокзала?', 'Pick someone up в этой ситуации — заехать за человеком. С местоимением порядок фиксирован: pick me up, не pick up me. Значение «поднять» возможно в другом контексте.', 'Could you pick ___ up? — Не могли бы вы забрать меня? Впишите местоимение.', 'me'),
+      entry('drop-off', 'drop off', 'подвозить и высаживать', 'The driver will drop us off outside the hotel.', 'Водитель высадит нас у гостиницы.', 'Drop someone off — довезти и высадить. С местоимением: drop us off. Pick us up, наоборот, описывает момент, когда за нами заезжают.', 'The driver will drop us ___. — Водитель высадит нас.', 'off'),
+      entry('travel-light', 'travel light', 'путешествовать налегке', 'I travel light, so one small bag is enough.', 'Я путешествую налегке, поэтому одной небольшой сумки достаточно.', 'Travel light — брать мало багажа, а не путешествовать при свете. Здесь устойчивое сочетание с light, не lightly. Luggage обычно неисчисляемое: little luggage, не a luggage.', 'I travel ___. — Я путешествую налегке; используйте travel light.', 'light'),
+      entry('hit-road', 'hit the road', 'отправляться в путь (разговорное)', 'It is getting late. Let us hit the road.', 'Уже поздно. Давайте отправляться в путь.', 'Неформальное выражение о начале пути или уходе. Нейтральный вариант: leave / set off. Hit the road не означает, что нужно ударить по дороге.', 'Let us hit the ___. — Давайте отправляться в путь.', 'road'),
+      entry('miss-boat', 'miss the boat', 'упустить возможность, промедлив', 'We waited too long to book the cheap rooms and missed the boat.', 'Мы слишком долго откладывали бронирование недорогих номеров и упустили возможность.', 'В этом контексте miss the boat — упустить шанс из-за промедления, а не опоздать на реальную лодку. Нейтрально: miss an opportunity. Если речь действительно о судне, возможен буквальный смысл.', 'We missed the ___. — Мы упустили возможность, промедлив; используйте идиому miss the boat.', 'boat'),
+    ],
+    situations: [
+      { id: 'travel-pick-pronoun', type: 'order', prompt: 'Соберите вежливую просьбу «Не могли бы вы забрать меня с вокзала?».',
+        tokens: ['up', 'station?', 'me', 'Could', 'at', 'pick', 'you', 'the'], answer: 'Could you pick me up at the station?',
+        explanation: 'Местоимение me ставится между pick и up. At the station уточняет место встречи.' },
+      { id: 'travel-missed-opportunity', type: 'choice', prompt: 'Недорогие номера закончились, пока вы откладывали бронь. Друг говорит: “We missed the boat.” Что он имеет в виду?',
+        options: ['Мы опоздали на обязательную поездку на лодке.', 'Мы упустили возможность из-за промедления.', 'Мы уже успешно забронировали номер.'], answer: 'Мы упустили возможность из-за промедления.',
+        explanation: 'Контекст бронирования задаёт переносный смысл: возможность была, но ею не воспользовались вовремя.' },
+      { id: 'travel-backup-condition', type: 'choice', prompt: 'Нужно сказать: «Если свободных номеров не будет, мы попробуем остановиться в хостеле». Выберите стандартную конструкцию первого условного предложения.',
+        options: ['If there will be no vacancies, we try a hostel.', 'If there are no vacancies, we will try a hostel.', 'If there are no vacancies, we will to try a hostel.'], answer: 'If there are no vacancies, we will try a hostel.',
+        explanation: 'Для реального будущего условия: if + Present Simple, затем will + начальная форма без to. Vacancies здесь — свободные номера.' },
+      { id: 'travel-uncountable-accommodation', type: 'choice', prompt: 'В обычном британском английском вы ищете жильё на время поездки. Выберите нейтральное предложение.',
+        options: ['We need an accommodation for two nights.', 'We need some accommodation for two nights.', 'We need two accommodation for two nights.'], answer: 'We need some accommodation for two nights.',
+        explanation: 'Accommodation в этом значении обычно неисчисляемое. Можно сказать some accommodation, a room или a place to stay. Американское accommodations — отдельный вариант употребления.' },
     ] },
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);

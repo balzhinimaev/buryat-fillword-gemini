@@ -7,6 +7,7 @@ import { englishCourse } from '../courses/english';
 import { checkCatalog } from '../courses/fillwords/catalog';
 import expansion from '../data/englishExpansion.json';
 import shoppingExpansion from '../data/englishShoppingExpansion.json';
+import travelExpansion from '../data/englishTravelExpansion.json';
 import { generateFillwordBoard } from '../courses/fillwordBoard';
 import { fillwordPuzzles } from '../courses/englishFillwordFallback';
 import { answerText, isCorrect, searchText } from '../learning/book/model';
@@ -14,7 +15,7 @@ import { readBookProgress, recordPracticeResult, saveBookProgress } from '../lea
 
 afterEach(() => { localStorage.clear(); setRuntimeCourse('bua-ru'); });
 
-it.each([{ pack: expansion, games: 8, senses: 48 }, { pack: shoppingExpansion, games: 4, senses: 24 }])('makes the $games-game expansion playable without changing the twenty core lessons', ({ pack, games, senses }) => {
+it.each([{ pack: expansion, games: 8, senses: 48 }, { pack: shoppingExpansion, games: 4, senses: 24 }, { pack: travelExpansion, games: 4, senses: 24 }])('makes the $games-game expansion playable without changing the twenty core lessons', ({ pack, games, senses }) => {
   checkCatalog(pack, false);
   const added = pack.chapters.flatMap(ch => ch.modules.flatMap(m => m.puzzles));
   expect(added).toHaveLength(games);
@@ -48,7 +49,7 @@ it('includes the thematic dictionary and contextual phrases, deduplicates meanin
   const keys = all.map(w => w.bur.toLowerCase() + '|' + w.ru.toLowerCase());
   expect(new Set(keys).size).toBe(all.length);
   for (const word of courseWords()) expect(all.find(w => w.id === word.id)?.ru).toBe(word.ru);
-  for (const sense of [...expansion.senses, ...shoppingExpansion.senses]) expect(all.some(w => w.bur.toLowerCase() === sense.text && w.ru === sense.ru)).toBe(true);
+  for (const sense of [...expansion.senses, ...shoppingExpansion.senses, ...travelExpansion.senses]) expect(all.some(w => w.bur.toLowerCase() === sense.text && w.ru === sense.ru)).toBe(true);
   const phrase = offlineGetWordDetail('expression-break-ice').word;
   expect(phrase.exampleBur).toContain('break the ice');
   expect(phrase.exampleRu).toContain('неловкость');
@@ -68,8 +69,8 @@ it('does not leak English expressions or catalog words into Czech or Buryat', ()
 });
 
 it('links every expression to searchable theory and a separately saved practice result', () => {
-  expect(englishExpressions).toHaveLength(36);
-  expect(new Set(englishExpressions.map(x => x.id)).size).toBe(36);
+  expect(englishExpressions).toHaveLength(48);
+  expect(new Set(englishExpressions.map(x => x.id)).size).toBe(48);
   for (const topic of expressionTopics) {
     const chapter = englishBook.chapters.find(ch => ch.id === topic.chapter)!;
     const practice = chapter.practice!.find(set => set.id === chapter.id + '-expressions')!;
