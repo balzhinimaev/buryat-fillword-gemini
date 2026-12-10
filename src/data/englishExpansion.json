@@ -1,0 +1,543 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "exp26-username",
+      "text": "username",
+      "ru": "имя пользователя"
+    },
+    {
+      "id": "exp26-passcode",
+      "text": "passcode",
+      "ru": "код доступа"
+    },
+    {
+      "id": "exp26-login",
+      "text": "login",
+      "ru": "вход в аккаунт"
+    },
+    {
+      "id": "exp26-logout",
+      "text": "logout",
+      "ru": "выход из аккаунта"
+    },
+    {
+      "id": "exp26-privacy",
+      "text": "privacy",
+      "ru": "конфиденциальность"
+    },
+    {
+      "id": "exp26-settings",
+      "text": "settings",
+      "ru": "настройки"
+    },
+    {
+      "id": "exp26-attachment",
+      "text": "attachment",
+      "ru": "вложение"
+    },
+    {
+      "id": "exp26-upload",
+      "text": "upload",
+      "ru": "загружать на сервер"
+    },
+    {
+      "id": "exp26-download",
+      "text": "download",
+      "ru": "скачивать"
+    },
+    {
+      "id": "exp26-folder",
+      "text": "folder",
+      "ru": "папка с файлами"
+    },
+    {
+      "id": "exp26-filename",
+      "text": "filename",
+      "ru": "имя файла"
+    },
+    {
+      "id": "exp26-backup",
+      "text": "backup",
+      "ru": "резервная копия"
+    },
+    {
+      "id": "exp26-touchscreen",
+      "text": "touchscreen",
+      "ru": "сенсорный экран"
+    },
+    {
+      "id": "exp26-charger",
+      "text": "charger",
+      "ru": "зарядное устройство"
+    },
+    {
+      "id": "exp26-socket",
+      "text": "socket",
+      "ru": "электрическая розетка"
+    },
+    {
+      "id": "exp26-battery",
+      "text": "battery",
+      "ru": "аккумулятор"
+    },
+    {
+      "id": "exp26-wireless",
+      "text": "wireless",
+      "ru": "беспроводной"
+    },
+    {
+      "id": "exp26-restart",
+      "text": "restart",
+      "ru": "перезапускать"
+    },
+    {
+      "id": "exp26-notification",
+      "text": "notification",
+      "ru": "уведомление"
+    },
+    {
+      "id": "exp26-mute",
+      "text": "mute",
+      "ru": "отключать звук"
+    },
+    {
+      "id": "exp26-scroll",
+      "text": "scroll",
+      "ru": "прокручивать"
+    },
+    {
+      "id": "exp26-swipe",
+      "text": "swipe",
+      "ru": "проводить пальцем по экрану"
+    },
+    {
+      "id": "exp26-update",
+      "text": "update",
+      "ru": "обновление программы"
+    },
+    {
+      "id": "exp26-storage",
+      "text": "storage",
+      "ru": "память для хранения данных"
+    },
+    {
+      "id": "exp26-clarify",
+      "text": "clarify",
+      "ru": "прояснять смысл"
+    },
+    {
+      "id": "exp26-paraphrase",
+      "text": "paraphrase",
+      "ru": "перефразировать"
+    },
+    {
+      "id": "exp26-summarize",
+      "text": "summarize",
+      "ru": "кратко излагать"
+    },
+    {
+      "id": "exp26-emphasis",
+      "text": "emphasis",
+      "ru": "смысловое выделение"
+    },
+    {
+      "id": "exp26-nuance",
+      "text": "nuance",
+      "ru": "смысловой оттенок"
+    },
+    {
+      "id": "exp26-misunderstanding",
+      "text": "misunderstanding",
+      "ru": "недопонимание"
+    },
+    {
+      "id": "objection",
+      "text": "objection",
+      "ru": "возражение",
+      "pos": "noun"
+    },
+    {
+      "id": "exp26-compromise",
+      "text": "compromise",
+      "ru": "компромисс"
+    },
+    {
+      "id": "exp26-standpoint",
+      "text": "standpoint",
+      "ru": "точка зрения"
+    },
+    {
+      "id": "exp26-consensus",
+      "text": "consensus",
+      "ru": "общее согласие"
+    },
+    {
+      "id": "exp26-respectful",
+      "text": "respectful",
+      "ru": "уважительный"
+    },
+    {
+      "id": "exp26-persuasive",
+      "text": "persuasive",
+      "ru": "убедительный"
+    },
+    {
+      "id": "exp26-relieved",
+      "text": "relieved",
+      "ru": "испытывающий облегчение"
+    },
+    {
+      "id": "exp26-anxious",
+      "text": "anxious",
+      "ru": "тревожный; обеспокоенный"
+    },
+    {
+      "id": "exp26-overwhelmed",
+      "text": "overwhelmed",
+      "ru": "перегруженный; не справляющийся с эмоциями"
+    },
+    {
+      "id": "exp26-frustrated",
+      "text": "frustrated",
+      "ru": "расстроенный из-за препятствий"
+    },
+    {
+      "id": "exp26-grateful",
+      "text": "grateful",
+      "ru": "благодарный"
+    },
+    {
+      "id": "exp26-confident",
+      "text": "confident",
+      "ru": "уверенный в себе"
+    },
+    {
+      "id": "exp26-reassure",
+      "text": "reassure",
+      "ru": "успокаивать; рассеивать тревогу"
+    },
+    {
+      "id": "exp26-encourage",
+      "text": "encourage",
+      "ru": "ободрять"
+    },
+    {
+      "id": "exp26-empathy",
+      "text": "empathy",
+      "ru": "сопереживание"
+    },
+    {
+      "id": "exp26-patience",
+      "text": "patience",
+      "ru": "терпение"
+    },
+    {
+      "id": "exp26-support",
+      "text": "support",
+      "ru": "эмоциональная поддержка"
+    },
+    {
+      "id": "exp26-kindness",
+      "text": "kindness",
+      "ru": "доброта"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "digital-everyday",
+      "title": "Цифровые дела",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "online-accounts",
+          "title": "Аккаунты и файлы",
+          "bookChapters": [
+            18,
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "account-access",
+              "title": "Войти в свой аккаунт",
+              "words": [
+                {
+                  "id": "account-access-username",
+                  "sense": "exp26-username"
+                },
+                {
+                  "id": "account-access-passcode",
+                  "sense": "exp26-passcode"
+                },
+                {
+                  "id": "account-access-login",
+                  "sense": "exp26-login"
+                },
+                {
+                  "id": "account-access-logout",
+                  "sense": "exp26-logout"
+                },
+                {
+                  "id": "account-access-privacy",
+                  "sense": "exp26-privacy"
+                },
+                {
+                  "id": "account-access-settings",
+                  "sense": "exp26-settings"
+                }
+              ]
+            },
+            {
+              "id": "share-files",
+              "title": "Отправить файл",
+              "words": [
+                {
+                  "id": "share-files-attachment",
+                  "sense": "exp26-attachment"
+                },
+                {
+                  "id": "share-files-upload",
+                  "sense": "exp26-upload"
+                },
+                {
+                  "id": "share-files-download",
+                  "sense": "exp26-download"
+                },
+                {
+                  "id": "share-files-folder",
+                  "sense": "exp26-folder"
+                },
+                {
+                  "id": "share-files-filename",
+                  "sense": "exp26-filename"
+                },
+                {
+                  "id": "share-files-backup",
+                  "sense": "exp26-backup"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "device-settings",
+          "title": "Устройства и привычки",
+          "bookChapters": [
+            14,
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "device-troubles",
+              "title": "Разобраться с устройством",
+              "words": [
+                {
+                  "id": "device-troubles-touchscreen",
+                  "sense": "exp26-touchscreen"
+                },
+                {
+                  "id": "device-troubles-charger",
+                  "sense": "exp26-charger"
+                },
+                {
+                  "id": "device-troubles-socket",
+                  "sense": "exp26-socket"
+                },
+                {
+                  "id": "device-troubles-battery",
+                  "sense": "exp26-battery"
+                },
+                {
+                  "id": "device-troubles-wireless",
+                  "sense": "exp26-wireless"
+                },
+                {
+                  "id": "device-troubles-restart",
+                  "sense": "exp26-restart"
+                }
+              ]
+            },
+            {
+              "id": "digital-habits",
+              "title": "Настроить уведомления",
+              "words": [
+                {
+                  "id": "digital-habits-notification",
+                  "sense": "exp26-notification"
+                },
+                {
+                  "id": "digital-habits-mute",
+                  "sense": "exp26-mute"
+                },
+                {
+                  "id": "digital-habits-scroll",
+                  "sense": "exp26-scroll"
+                },
+                {
+                  "id": "digital-habits-swipe",
+                  "sense": "exp26-swipe"
+                },
+                {
+                  "id": "digital-habits-update",
+                  "sense": "exp26-update"
+                },
+                {
+                  "id": "digital-habits-storage",
+                  "sense": "exp26-storage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication-emotions",
+      "title": "Понимание и поддержка",
+      "level": "B2",
+      "modules": [
+        {
+          "id": "clear-discussion",
+          "title": "Ясное обсуждение",
+          "bookChapters": [
+            22,
+            26
+          ],
+          "puzzles": [
+            {
+              "id": "clarify-message",
+              "title": "Уточнить смысл сообщения",
+              "words": [
+                {
+                  "id": "clarify-message-clarify",
+                  "sense": "exp26-clarify"
+                },
+                {
+                  "id": "clarify-message-paraphrase",
+                  "sense": "exp26-paraphrase"
+                },
+                {
+                  "id": "clarify-message-summarize",
+                  "sense": "exp26-summarize"
+                },
+                {
+                  "id": "clarify-message-emphasis",
+                  "sense": "exp26-emphasis"
+                },
+                {
+                  "id": "clarify-message-nuance",
+                  "sense": "exp26-nuance"
+                },
+                {
+                  "id": "clarify-message-misunderstanding",
+                  "sense": "exp26-misunderstanding"
+                }
+              ]
+            },
+            {
+              "id": "disagree-politely",
+              "title": "Возразить уважительно",
+              "words": [
+                {
+                  "id": "disagree-politely-objection",
+                  "sense": "objection"
+                },
+                {
+                  "id": "disagree-politely-compromise",
+                  "sense": "exp26-compromise"
+                },
+                {
+                  "id": "disagree-politely-standpoint",
+                  "sense": "exp26-standpoint"
+                },
+                {
+                  "id": "disagree-politely-consensus",
+                  "sense": "exp26-consensus"
+                },
+                {
+                  "id": "disagree-politely-respectful",
+                  "sense": "exp26-respectful"
+                },
+                {
+                  "id": "disagree-politely-persuasive",
+                  "sense": "exp26-persuasive"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "emotional-support",
+          "title": "Чувства и поддержка",
+          "bookChapters": [
+            25,
+            26
+          ],
+          "puzzles": [
+            {
+              "id": "name-feelings",
+              "title": "Описать своё состояние",
+              "words": [
+                {
+                  "id": "name-feelings-relieved",
+                  "sense": "exp26-relieved"
+                },
+                {
+                  "id": "name-feelings-anxious",
+                  "sense": "exp26-anxious"
+                },
+                {
+                  "id": "name-feelings-overwhelmed",
+                  "sense": "exp26-overwhelmed"
+                },
+                {
+                  "id": "name-feelings-frustrated",
+                  "sense": "exp26-frustrated"
+                },
+                {
+                  "id": "name-feelings-grateful",
+                  "sense": "exp26-grateful"
+                },
+                {
+                  "id": "name-feelings-confident",
+                  "sense": "exp26-confident"
+                }
+              ]
+            },
+            {
+              "id": "support-friend",
+              "title": "Поддержать собеседника",
+              "words": [
+                {
+                  "id": "support-friend-reassure",
+                  "sense": "exp26-reassure"
+                },
+                {
+                  "id": "support-friend-encourage",
+                  "sense": "exp26-encourage"
+                },
+                {
+                  "id": "support-friend-empathy",
+                  "sense": "exp26-empathy"
+                },
+                {
+                  "id": "support-friend-patience",
+                  "sense": "exp26-patience"
+                },
+                {
+                  "id": "support-friend-support",
+                  "sense": "exp26-support"
+                },
+                {
+                  "id": "support-friend-kindness",
+                  "sense": "exp26-kindness"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

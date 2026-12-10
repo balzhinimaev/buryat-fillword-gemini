@@ -1,0 +1,133 @@
+import type { BookChapter, BookQuestion, BookReference } from '../../../learning/book/model';
+
+export interface Expression {
+  id: string;
+  text: string;
+  ru: string;
+  example: [string, string];
+  note: string;
+  prompt: string;
+  answers: string[];
+}
+interface ExpressionTopic {
+  id: string;
+  chapter: string;
+  title: string;
+  body: string;
+  items: Expression[];
+  situations?: BookQuestion[];
+}
+const entry = (id: string, text: string, ru: string, en: string, translation: string, note: string, prompt: string, ...answers: string[]): Expression =>
+  ({ id: 'expression-' + id, text, ru, example: [en, translation], note, prompt, answers });
+
+// Russian explanations and examples are authored for this course. Sources are listed in docs/content-expansion-20261210.md.
+export const expressionTopics: ExpressionTopic[] = [
+  { id: 'polite-phrases', chapter: 'en-07', title: 'Вежливые фразы на каждый день',
+    body: 'Готовая фраза помогает начать разговор, но её нужно выбирать по ситуации. Просьба, благодарность и ответ на благодарность выполняют разные задачи. Сначала прочитайте пример, затем закройте перевод и произнесите свою реплику. В заданиях вписывайте только пропущенное слово, сохраняя смысл подсказки.',
+    items: [
+      entry('excuse-me', 'excuse me', 'извините (чтобы обратиться)', 'Excuse me, is this seat free?', 'Извините, это место свободно?', 'Excuse me привлекает внимание или сопровождает небольшое вмешательство; это не ответ на благодарность.', '___ me, is this seat free? — Извините, это место свободно?', 'excuse'),
+      entry('say-again', 'say that again', 'повторить сказанное', 'Can you say that again, please?', 'Можете повторить, пожалуйста?', 'Can you… please? — вежливая просьба. Please не меняет порядок слов в вопросе.', 'Can you say that ___, please? — Повторите, пожалуйста.', 'again'),
+      entry('speak-slowly', 'speak more slowly', 'говорить медленнее', 'Please speak more slowly. I am learning English.', 'Пожалуйста, говорите медленнее. Я учу английский.', 'Slowly описывает действие speak; more slowly означает «медленнее», а не «громче».', 'Please speak more ___. — Пожалуйста, говорите медленнее.', 'slowly'),
+      entry('welcome', "you're welcome", 'пожалуйста (ответ на благодарность)', "Thanks for the map! — You're welcome.", 'Спасибо за карту! — Пожалуйста.', 'Please сопровождает просьбу, а you’re welcome отвечает на thanks. Не путайте эти два значения русского «пожалуйста».', "Thanks for your help! — You're ___.", 'welcome'),
+      entry('here-you-are', 'here you are', 'вот, держите', 'Here you are: two tickets for tonight.', 'Вот, держите: два билета на сегодня вечером.', 'Here you are естественно, когда вы передаёте вещь. В этой ситуации буквальное «вы здесь» не передаёт смысл.', 'Here you ___: your ticket. — Вот ваш билет.', 'are'),
+      entry('go-ahead', 'go ahead', 'давайте; можно (разрешение)', 'Can I open the window? — Yes, go ahead.', 'Можно открыть окно? — Да, конечно.', 'Go ahead в ответ на просьбу означает разрешение действовать, а не указание идти вперёд.', 'Can I use this chair? — Sure, go ___.', 'ahead'),
+    ] },
+  { id: 'digital-phrasal-verbs', chapter: 'en-23', title: 'Фразовые глаголы: цифровые дела',
+    body: 'Учите глагол вместе с частицей и конкретным значением. У разделяемых конструкций местоимение ставится внутри: back it up. У look into части не разделяются: look into it. Log in и log out описывают вход и выход; существительные login и logout пишутся слитно. В упражнениях нужен пропуск, а не перевод всего предложения.',
+    items: [
+      entry('log-in', 'log in', 'войти в аккаунт', 'Log in to your account to read the message.', 'Войдите в аккаунт, чтобы прочитать сообщение.', 'Log in — глагол из двух слов; login — существительное. Аккаунт можно указать через to: log in to your account.', 'Please log ___ to your account. — Войдите в аккаунт.', 'in'),
+      entry('log-out', 'log out', 'выйти из аккаунта', 'Log out before you leave the shared computer.', 'Выйдите из аккаунта, прежде чем отойти от общего компьютера.', 'Log out означает завершить сеанс аккаунта. Выключение экрана само по себе этого не означает.', 'Remember to log ___. — Не забудьте выйти из аккаунта.', 'out'),
+      entry('back-up', 'back up', 'создать резервную копию', 'This file matters. Back it up today.', 'Этот файл важен. Сделайте его резервную копию сегодня.', 'В значении копирования back up разделяется: back the file up / back up the file, но back it up.', 'Back ___ up today. — Сделайте его резервную копию сегодня; вместо file используйте местоимение.', 'it'),
+      entry('set-up', 'set up', 'настроить; подготовить к работе', 'We set up the printer before the lesson.', 'Мы настроили принтер до урока.', 'Set up разделяется: set the printer up / set up the printer, но set it up. Здесь речь о настройке устройства.', 'Please set it ___. — Пожалуйста, настройте это.', 'up'),
+      entry('plug-in', 'plug in', 'подключить к розетке или разъёму', 'The charger is on the desk. Plug it in.', 'Зарядное устройство на столе. Подключите его.', 'В конструкции plug something in местоимение стоит перед in: plug it in, не plug in it.', 'Plug ___ in. — Подключите его; замените charger местоимением.', 'it'),
+      entry('look-into', 'look into', 'разобраться; изучить проблему', 'Our team will look into the connection problem.', 'Наша команда разберётся с проблемой подключения.', 'Look into не разделяется: look into the problem / look into it. Здесь look — не просьба посмотреть внутрь предмета.', 'We will look ___ it. — Мы разберёмся с этим.', 'into'),
+    ] },
+  { id: 'study-collocations', chapter: 'en-24', title: 'Устойчивые сочетания для учёбы и работы',
+    body: 'Сочетаемость — это привычный выбор слов рядом друг с другом. Русское «делать» не всегда переводится make или do: сроки соблюдают с meet, а на детали обращают внимание с pay. Запоминайте сочетание целиком, затем меняйте время и подлежащее в собственном примере. В каждом задании русская подсказка уточняет требуемый смысл.',
+    items: [
+      entry('make-progress', 'make progress', 'делать успехи', 'You are making progress with your pronunciation.', 'Вы делаете успехи в произношении.', 'Progress в этом значении неисчисляемое: make progress, без a и без окончания -s.', 'You are making ___. — Вы делаете успехи. Впишите существительное.', 'progress'),
+      entry('meet-deadline', 'meet a deadline', 'уложиться в срок', 'We need to meet the deadline on Friday.', 'Нам нужно уложиться в срок к пятнице.', 'Meet a deadline — выполнить работу вовремя. Miss a deadline, наоборот, означает пропустить срок.', 'We must ___ the deadline, not miss it. — Нужно уложиться в срок.', 'meet'),
+      entry('pay-attention', 'pay attention', 'обращать внимание', 'Please pay attention to the final example.', 'Пожалуйста, обратите внимание на последний пример.', 'Для предмета внимания нужен to: pay attention to something. Attention здесь употребляется без артикля.', 'Pay attention ___ the example. — Обратите внимание на пример.', 'to'),
+      entry('take-notes', 'take notes', 'делать записи', 'I take notes during each lesson.', 'Я делаю записи на каждом уроке.', 'Take notes означает записывать главное. Notes — записи, а не музыкальные ноты в данной ситуации.', 'I take ___ during the lesson. — Я делаю записи на уроке.', 'notes'),
+      entry('keep-promise', 'keep a promise', 'сдержать обещание', 'He kept his promise and sent the notes.', 'Он сдержал обещание и прислал записи.', 'Keep a promise — выполнить обещанное; break a promise — нарушить обещание. После his артикль не нужен.', 'He kept his ___. — Он сдержал своё обещание.', 'promise'),
+      entry('raise-question', 'raise a question', 'поднять вопрос для обсуждения', 'She raised a question about the schedule.', 'Она подняла вопрос о расписании.', 'Raise a question вводит тему для обсуждения. Глагол raise требует дополнения; rise значит «подниматься» самостоятельно.', 'She ___ a question about the schedule. — Она подняла вопрос о расписании; используйте Past Simple от raise.', 'raised'),
+    ] },
+  { id: 'conversation-idioms', chapter: 'en-26', title: 'Разговорные идиомы: смысл важнее букв',
+    body: 'Идиома выражает переносный смысл, который нельзя получить простым переводом всех слов. Эти выражения — дополнительная разговорная лексика, а не обязательный список уровня B2. В официальном письме часто понятнее нейтральное выражение. Сопоставьте идиому с ситуацией и объясните смысл своими словами, прежде чем использовать её в разговоре.',
+    items: [
+      entry('break-ice', 'break the ice', 'помочь начать непринуждённое общение', 'A short introduction helped us break the ice.', 'Короткое знакомство помогло нам преодолеть неловкость.', 'Разговорная идиома о снятии первоначальной неловкости между незнакомыми людьми; лёд здесь не буквальный.', 'A friendly question helped us break the ___. — Вопрос помог преодолеть неловкость знакомства.', 'ice'),
+      entry('piece-cake', 'a piece of cake', 'очень лёгкое дело', 'After that practice, the puzzle was a piece of cake.', 'После той тренировки головоломка оказалась очень лёгкой.', 'Разговорная оценка лёгкой задачи. Не используйте её, чтобы обесценить трудность, с которой столкнулся другой человек.', 'The puzzle was a piece of ___. — Головоломка оказалась очень лёгкой.', 'cake'),
+      entry('same-page', 'be on the same page', 'одинаково понимать ситуацию; быть согласными', 'Let us check that we are on the same page about the plan.', 'Давайте проверим, одинаково ли мы понимаем план.', 'Идиома про согласованное понимание, а не номер страницы. Уточните, в чём согласны: about the plan.', 'We are on the same ___. — Мы одинаково понимаем ситуацию.', 'page'),
+      entry('under-weather', 'under the weather', 'неважно себя чувствовать', 'Sam stayed at home because he felt under the weather.', 'Сэм остался дома, потому что неважно себя чувствовал.', 'Неформальное выражение о недомогании. Это не описание погоды и не название конкретной болезни.', 'He feels under the ___. — Он неважно себя чувствует.', 'weather'),
+      entry('blue-moon', 'once in a blue moon', 'крайне редко', 'We use that old printer once in a blue moon.', 'Мы пользуемся тем старым принтером крайне редко.', 'Разговорная идиома означает очень редкую повторяемость. Она не задаёт точный промежуток времени.', 'We use it once in a blue ___. — Мы пользуемся этим крайне редко.', 'moon'),
+      entry('call-day', 'call it a day', 'закончить работу на сегодня', 'We have finished the main task. Let us call it a day.', 'Мы закончили основное задание. Давайте на сегодня завершим работу.', 'Выражение предлагает прекратить работу сейчас. В данном примере речь о конце рабочего дня, а не о дате; в другом контексте выражение может обозначать окончательное прекращение деятельности.', 'Let us call it a ___. — Давайте на сегодня завершим работу.', 'day'),
+    ] },
+  { id: 'shopping-phrases', chapter: 'en-10', title: 'В магазине: примерка, наличие и возврат',
+    body: 'Сравнивая покупки, уточняйте не только цену, но и размер, наличие и условия возврата. Refund — возврат денег, exchange — обмен товара: это разные просьбы. On sale без контекста не всегда означает скидку. Прочитайте примеры, затем разыграйте покупку и возврат: назовите вещь, объясните проблему и вежливо попросите нужное действие. После пропусков выберите реплику по ситуации и соберите вопрос из слов.',
+    items: [
+      entry('try-on', 'try on', 'примерять одежду', 'I like this jacket. Can I try it on?', 'Мне нравится эта куртка. Можно её примерить?', 'Try on разделяется: try on the jacket / try the jacket on, но try it on. Местоимение it нельзя ставить после on.', 'Can I try ___ on? — Можно её примерить? Замените jacket местоимением.', 'it'),
+      entry('take-back', 'take back', 'возвращать товар в магазин', 'The shoes are too small. I will take them back.', 'Туфли слишком малы. Я верну их в магазин.', 'Здесь take back — вернуть покупку. Местоимение стоит перед back: take them back. В другом контексте take back может значить взять свои слова обратно.', 'I will take them ___. — Я верну их в магазин.', 'back'),
+      entry('out-of-stock', 'out of stock', 'нет в наличии', 'The blue jacket is out of stock, but the green one is available.', 'Синей куртки нет в наличии, но зелёная есть.', 'Out of stock описывает отсутствие товара у продавца; in stock означает наличие. Это не синоним closed: сам магазин может работать.', 'The blue jacket is out of ___. — Синей куртки нет в наличии.', 'stock'),
+      entry('on-sale', 'on sale', 'в продаже; со скидкой (по контексту)', 'These shoes are on sale: they were eighty pounds and now cost sixty.', 'Эти туфли продаются со скидкой: раньше они стоили восемьдесят фунтов, а теперь — шестьдесят.', 'On sale может означать «доступен для покупки» или «со скидкой», особенно в американском английском. Tickets go on sale on Monday — билеты поступят в продажу в понедельник; скидка не обещана.', 'Tickets go on ___ on Monday. — Билеты поступят в продажу в понедельник; о скидке речи нет.', 'sale'),
+      entry('keep-receipt', 'keep the receipt', 'сохранить чек', 'Keep the receipt in case you need to return the bag.', 'Сохраните чек на случай, если понадобится вернуть сумку.', 'Receipt — чек, подтверждающий покупку. Не путайте с recipe — рецептом блюда. В receipt буква p не произносится.', 'Keep the ___. — Сохраните чек; не рецепт блюда.', 'receipt'),
+      entry('get-refund', 'get a refund', 'получить возврат денег', 'The charger does not work. Could I get a refund, please?', 'Зарядное устройство не работает. Можно вернуть деньги, пожалуйста?', 'A refund — возврат денег, а не замена товара. Could I get a refund? — вежливая просьба, которая сама по себе не утверждает право на возврат.', 'Could I get a ___, please? — Можно вернуть деньги? Впишите существительное после a.', 'refund'),
+    ],
+    situations: [
+      { id: 'shopping-money-not-exchange', type: 'choice', prompt: 'Товар неисправен. Вы хотите деньги обратно, а не замену. Выберите просьбу.',
+        options: ['Could I exchange it for another one?', 'Could I get a refund, please?', 'Could I try it on?'], answer: 'Could I get a refund, please?',
+        explanation: 'Refund означает возврат денег. Exchange просит обменять товар, а try on — примерить одежду.' },
+      { id: 'shopping-sale-context', type: 'choice', prompt: 'Объявление: “Tickets go on sale on Monday.” Что оно сообщает?',
+        options: ['В понедельник билеты поступят в продажу.', 'В понедельник билеты обязательно подешевеют.', 'В понедельник билетов уже не будет.'], answer: 'В понедельник билеты поступят в продажу.',
+        explanation: 'Go on sale здесь — поступить в продажу. Чтобы сделать вывод о скидке, нужна дополнительная информация о снижении цены.' },
+      { id: 'shopping-try-pronoun', type: 'order', prompt: 'Соберите просьбу «Можно это примерить?». Местоимение должно стоять между try и on.',
+        tokens: ['on?', 'it', 'Can', 'try', 'I'], answer: 'Can I try it on?',
+        explanation: 'Try on — разделяемый фразовый глагол. С местоимением используйте try it on, не try on it.' },
+    ] },
+  { id: 'shopping-value', chapter: 'en-19', title: 'Цена, качество и вежливое уточнение',
+    body: 'Разговор о цене требует выбора тона. Shop around предлагает сравнить продавцов; value for money оценивает пользу за потраченные деньги, а не только низкую цену. Идиомы ниже — необязательное разговорное дополнение, а не официальный список уровня B1. В обращении в поддержку лучше назвать проблему и задать нейтральный вопрос. В косвенном вопросе после whether сохраняйте порядок подлежащее — сказуемое: whether it is, не whether is it.',
+    items: [
+      entry('shop-around', 'shop around', 'сравнивать предложения перед покупкой', 'Shop around before you choose a repair service.', 'Сравните предложения, прежде чем выбрать ремонтную мастерскую.', 'Shop around — сравнивать цены и качество у разных продавцов или исполнителей. Это не просто ходить за покупками и не shop the price around.', 'Shop ___ before you buy. — Сравните предложения перед покупкой.', 'around'),
+      entry('value-money', 'good value for money', 'хорошее соотношение цены и качества', 'This coat is good value for money: it is warm and lasts for years.', 'У этого пальто хорошее соотношение цены и качества: оно тёплое и служит годами.', 'Good value for money не обязательно означает самый дешёвый вариант. Value здесь — польза относительно цены. В американском английском также говорят good value for the money.', 'This coat is good value ___ money. — У пальто хорошее соотношение цены и качества.', 'for'),
+      entry('arm-leg', 'cost an arm and a leg', 'стоить целое состояние', 'The express delivery cost an arm and a leg, so next time I will choose standard delivery.', 'Экспресс-доставка стоила целое состояние, поэтому в следующий раз я выберу обычную доставку.', 'Неформальная идиома о высокой цене, не буквальная цена частей тела. Нейтрально: be very expensive. У cost в этом значении Past Simple тоже cost.', 'It cost an arm and a ___. — Это стоило целое состояние.', 'leg'),
+      entry('rip-off', 'a rip-off', 'неоправданно дорогая покупка; обдираловка', 'Ten pounds for a small bottle of water? That is a rip-off.', 'Десять фунтов за маленькую бутылку воды? Это обдираловка.', 'A rip-off — резко отрицательная разговорная оценка. Вежливее уточнить: Could you explain this extra charge, please? Существительное пишется с дефисом; глагол rip someone off — отдельно.', 'That is a ___. — Это обдираловка. Впишите разговорное существительное с дефисом.', 'rip-off'),
+      entry('moneys-worth', "get your money's worth", 'получить пользу, оправдывающую затраты', "I use these boots every day, so I am getting my money's worth.", 'Я ношу эти ботинки каждый день, так что покупка себя оправдывает.', "Меняйте your по владельцу: I got my money's worth. Это про пользу за уплаченную цену, а не обещание вернуть деньги; для возврата денег используйте get a refund.", "I got my money's ___. — Покупка себя оправдала.", 'worth'),
+      entry('under-warranty', 'under warranty', 'на гарантии', 'Could you tell me whether the printer is still under warranty?', 'Не могли бы вы сказать, действует ли ещё гарантия на принтер?', 'Under warranty — с действующей гарантией. После whether в косвенном вопросе нужен прямой порядок слов: whether the printer is, не whether is the printer. Условия ремонта определяются гарантией.', 'Could you tell me whether it is still under ___? — Не могли бы вы сказать, действует ли ещё гарантия?', 'warranty'),
+    ],
+    situations: [
+      { id: 'shopping-neutral-complaint', type: 'choice', prompt: 'В счёте появилась неожиданная доплата. Выберите нейтральное начало обращения в поддержку.',
+        options: ['You are ripping me off!', 'It costs an arm and a leg!', 'Could you explain this extra charge, please?'], answer: 'Could you explain this extra charge, please?',
+        explanation: 'Нейтральный вопрос просит объяснить доплату. Rip-off выражает резкое обвинение, а cost an arm and a leg лишь оценивает цену как очень высокую.' },
+      { id: 'shopping-worth-meaning', type: 'choice', prompt: 'О много раз использованном абонементе говорят: “I got my money’s worth.” Какой смысл передан?',
+        options: ['Мне вернули всю стоимость абонемента.', 'Полученная польза оправдала потраченные деньги.', 'Я обязательно купил самый дешёвый абонемент.'], answer: 'Полученная польза оправдала потраченные деньги.',
+        explanation: 'Get your money’s worth описывает пользу от покупки. Это не возврат денег и не утверждение, что цена была самой низкой.' },
+      { id: 'shopping-indirect-warranty', type: 'order', prompt: 'Соберите вежливое уточнение «Не могли бы вы сказать, действует ли ещё гарантия?» для предмета, названного it.',
+        tokens: ['warranty?', 'is', 'you', 'whether', 'tell', 'under', 'it', 'Could', 'me', 'still'], answer: 'Could you tell me whether it is still under warranty?',
+        explanation: 'После Could you tell me whether используйте прямой порядок it is. Under warranty означает, что гарантия действует.' },
+    ] },
+];
+export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
+export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({
+  id: topic.id, title: topic.title, note: topic.body,
+  headers: ['Выражение', 'Значение', 'Пример', 'Употребление'],
+  rows: topic.items.map(item => [item.text, item.ru, item.example.join(' — '), item.note]),
+}));
+export function withExpressions(chapters: BookChapter[]): BookChapter[] {
+  return chapters.map(chapter => {
+    const topic = expressionTopics.find(item => item.chapter === chapter.id);
+    if (!topic) return chapter;
+    const sectionId = `${chapter.id}-${topic.id}`;
+    return { ...chapter,
+      sections: [...chapter.sections, { id: sectionId, title: topic.title, body: topic.body,
+        table: { headers: ['Выражение', 'Значение', 'Употребление'], rows: topic.items.map(item => [item.text, item.ru, item.note]) },
+        examples: topic.items.map(item => item.example),
+      }],
+      practice: [...(chapter.practice ?? []), { id: `${chapter.id}-expressions`, title: 'Фразы в контексте', kind: 'training',
+        description: 'В пропусках вписывайте только нужное слово. В ситуативных заданиях выберите подходящую реплику или соберите предложение. После ответа прочитайте пояснение.',
+        chapterIds: [chapter.id], questions: [...topic.items.map(item => ({
+          id: `${item.id}-practice`, type: 'input' as const, prompt: item.prompt, answers: item.answers,
+          explanation: item.note, sectionIds: [sectionId], hint: 'Напишите только слово, заменяющее пропуск ___.',
+        })), ...(topic.situations ?? []).map(question => ({ ...question, sectionIds: [sectionId] }))],
+      }],
+    };
+  });
+}

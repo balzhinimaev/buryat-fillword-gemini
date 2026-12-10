@@ -48,18 +48,20 @@ export function readBookProgress(owner = progressOwner()): BookProgress {
       for (const [id, entry] of Object.entries(data.chapters)) {
         if (!/^en-\d{2}$/.test(id) || !entry || typeof entry !== 'object') continue;
         const ratio = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1 ? n : undefined;
+        const authored = englishBook.chapters.find(ch => ch.id === id);
         const practice: Record<string, PracticeResult> = {};
         if (entry.practice && typeof entry.practice === 'object') {
           for (const [setId, result] of Object.entries(entry.practice)) {
-            if (![`${id}-practice`, `${id}-mixed`].includes(setId) || !result || typeof result !== 'object') continue;
+            const set = authored?.practice?.find(item => item.id === setId);
+            if (!set || !result || typeof result !== 'object') continue;
             practice[setId] = { best: ratio(result.best), latest: ratio(result.latest),
-              wrong: Array.isArray(result.wrong) ? result.wrong.filter((q): q is string => typeof q === 'string' && q.startsWith(`${setId}-q`)).slice(0, 100) : [] };
+              wrong: Array.isArray(result.wrong) ? result.wrong.filter((q): q is string => typeof q === 'string' && set.questions.some(item => item.id === q)).slice(0, 100) : [] };
           }
         }
         chapters[id] = {
           ...(Object.keys(practice).length ? { practice } : {}),
           read: entry.read === true, bookmark: entry.bookmark === true,
-          section: typeof entry.section === 'string' && /^en-\d{2}-(?:s\d+|usage)$/.test(entry.section) ? entry.section : undefined,
+          section: typeof entry.section === 'string' && (entry.section === `${id}-usage` || authored?.sections.some(section => section.id === entry.section)) ? entry.section : undefined,
           best: ratio(entry.best), latest: ratio(entry.latest),
           wrong: Array.isArray(entry.wrong) ? entry.wrong.filter((x): x is string => typeof x === 'string').slice(0, 100) : [],
         };
@@ -92,14 +94,15 @@ export function recordBookResult(id: string, correct: number, total: number, wro
       latest: correct / total, wrong } } }), owner);
 }
 export function recordPracticeResult(id: string, setId: string, correct: number, total: number, wrong: string[], owner = progressOwner()): boolean {
-  if (!englishBook.chapters.find(ch => ch.id === id)?.practice?.some(set => set.id === setId)
+  const set = englishBook.chapters.find(ch => ch.id === id)?.practice?.find(item => item.id === setId);
+  if (!set
     || !Number.isInteger(total) || !Number.isInteger(correct) || total <= 0 || correct < 0 || correct > total) return false;
   return saveBookProgress(current => {
     const chapter = current.chapters[id] || {};
     const previous = chapter.practice?.[setId];
     return { ...current, chapters: { ...current.chapters, [id]: { ...chapter, practice: { ...chapter.practice,
       [setId]: { best: Math.max(previous?.best || 0, correct / total), latest: correct / total,
-        wrong: wrong.filter(q => q.startsWith(`${setId}-q`)).slice(0, 100) } } } } };
+        wrong: wrong.filter(q => set.questions.some(item => item.id === q)).slice(0, 100) } } } } };
   }, owner);
 }
 export const chapterMistakes = (chapter?: ChapterProgress) => (chapter?.wrong?.length || 0)

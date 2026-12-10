@@ -13,7 +13,7 @@ import { useGameStore } from '../../store/gameStore';
 import { ThemeProvider } from '../../theme/ThemeContext';
 import EnglishBookScreen from './EnglishBookScreen';
 
-const sets = book.chapters.flatMap(ch => ch.practice || []);
+const sets = book.chapters.flatMap(ch => (ch.practice || []).filter(set => !set.id.endsWith('-expressions')));
 const added = sets.flatMap(set => set.questions);
 const question = (id: string) => added.find(q => q.id === id)!;
 beforeEach(() => { localStorage.clear(); setRuntimeCourse('en-ru'); vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline'))); });
@@ -26,8 +26,8 @@ describe('expanded authored content', () => {
     const original = [...foundations, ...development, ...advanced, ...conversation];
     book.chapters.forEach((ch, n) => {
       expect(ch.questions).toEqual(original[n].questions);
-      expect(ch.sections).toEqual(original[n].sections);
-      ch.sections.forEach(section => expect(ch.practice![0].questions.filter(q => q.sectionIds?.includes(section.id))).toHaveLength(2));
+      expect(ch.sections.slice(0, 5)).toEqual(original[n].sections);
+      original[n].sections.forEach(section => expect(ch.practice![0].questions.filter(q => q.sectionIds?.includes(section.id))).toHaveLength(2));
     });
     for (const set of sets) expect(set.questions).toHaveLength(10);
     for (const set of sets.filter(s => s.kind === 'mixed')) {

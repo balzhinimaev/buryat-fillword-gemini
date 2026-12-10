@@ -23,7 +23,7 @@ it('preserves the original Buryat curriculum, downloaded campaigns and exact sto
   markTheoryRead(before.units[0].slug);
   const saved = readProgress('offline_campaign_levels');
   chooseCourse('en-ru'); markTheoryRead('home');
-  expect(getAllWords()).toHaveLength(120);
+  expect(getAllWords().map(word => word.id)).toEqual(expect.arrayContaining(englishCourse.lessons.flatMap(lesson => lesson.words.map(word => word.id))));
   expect(offlineGetCampaignOverview().earnedStars).toBe(0);
   chooseCourse('bua-ru');
   expect(getTextbook()).toEqual(before);

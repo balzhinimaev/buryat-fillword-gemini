@@ -9,13 +9,13 @@ export const chapterLevel = (chapter: BookChapter): StudyLevel =>
 
 const guides: { level: StudyLevel; title: string; outcome: string; references: string[] }[] = [
   { level: 'A1', title: 'Первые шаги', outcome: 'Научитесь читать, представляться, задавать простые вопросы и говорить о своём дне.',
-    references: ['sounds', 'pronouns', 'articles', 'tenses', 'irregular', 'modals', 'prepositions'] },
+    references: ['sounds', 'pronouns', 'articles', 'tenses', 'irregular', 'modals', 'prepositions', 'polite-phrases'] },
   { level: 'A2', title: 'Повседневное общение', outcome: 'Расскажите о прошлом, договоритесь о планах, сравните варианты и дайте совет.',
-    references: ['articles', 'quantity', 'comparison', 'tenses', 'irregular', 'modals'] },
+    references: ['articles', 'quantity', 'comparison', 'tenses', 'irregular', 'modals', 'shopping-phrases'] },
   { level: 'B1', title: 'Самостоятельная речь', outcome: 'Связывайте мысли, пересказывайте чужие слова и объясняйте свою точку зрения.',
-    references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check'] },
+    references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check', 'digital-phrasal-verbs', 'study-collocations', 'shopping-value'] },
   { level: 'B2', title: 'Точность в разговоре', outcome: 'Выражайте степень уверенности, обсуждайте условия и расставляйте смысловые акценты.',
-    references: ['conditionals', 'modals', 'verb-patterns', 'self-check'] },
+    references: ['conditionals', 'modals', 'verb-patterns', 'self-check', 'conversation-idioms'] },
 ];
 
 export const levelGuides = guides.map(guide => {

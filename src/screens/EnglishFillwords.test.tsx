@@ -25,7 +25,8 @@ beforeEach(() => {
   chooseCourse('en-ru');
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+const originalHitTest = document.elementFromPoint;
+afterEach(() => { cleanup(); vi.restoreAllMocks(); Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: originalHitTest }); });
 
 function Flow() {
   const store = useGameStore();
@@ -154,11 +155,16 @@ it.each([
   const target = board.placedWords.find(item => item.path.some(cell => cell.r === 5))!;
   const [first, ...rest] = target.path;
   const start = document.querySelector<HTMLElement>('[data-r="' + first.r + '"][data-c="' + first.c + '"]')!;
-  fireEvent(start, new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+  const grid = screen.getByRole('group', { name: 'Игровое поле' });
+  // Pointer capture delivers movement to the board; jsdom needs an explicit hit-test stub.
+  const hit = vi.fn((x: number, y: number) => document.querySelector<HTMLElement>(`[data-r="${Math.floor(y / 40)}"][data-c="${Math.floor(x / 40)}"]`));
+  Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: hit });
+  fireEvent(start, new MouseEvent('pointerdown', { bubbles: true, button: 0, clientX: first.c * 40 + 20, clientY: first.r * 40 + 20 }));
   for (const { r, c } of rest) {
-    fireEvent(window, new MouseEvent('pointermove', { clientX: c * 40 + 20, clientY: r * 40 + 20 }));
+    fireEvent(grid, new MouseEvent('pointermove', { bubbles: true, clientX: c * 40 + 20, clientY: r * 40 + 20 }));
   }
-  fireEvent(window, new MouseEvent('pointerup'));
+  const last = target.path.at(-1)!;
+  fireEvent(grid, new MouseEvent('pointerup', { bubbles: true, clientX: last.c * 40 + 20, clientY: last.r * 40 + 20 }));
   await waitFor(() => expect(readClassicDraft(puzzle.slug)?.found).toContain(target.word.bur));
 });
 

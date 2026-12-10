@@ -1,3 +1,5 @@
+import { englishExpressions } from '../data/books/en-ru/expressions';
+import { fillwordPuzzles } from '../courses/englishFillwords';
 import { additionalCourse, courseWords } from '../courses/activeCourse';
 // Офлайн-словарь для раздела «Словарь»: вшитые 516 слов + локальный кэш докачанных.
 // Инкрементальное обновление: при сети подтягиваем только НЕДОСТАЮЩИЕ verified-слова
@@ -24,6 +26,7 @@ interface DictWord {
   difficulty: number;
   exampleBur?: string;
   exampleRu?: string;
+  isActiveInGame?: boolean;
 }
 
 interface RawWord {
@@ -64,7 +67,24 @@ const norm = (b: string, r: string) => `${b.trim().toUpperCase()}|${r.trim().toL
 
 // Полный словарь: вшитые + докачанные, без дублей.
 export function getAllWords(): DictWord[] {
-  if (additionalCourse()) return courseWords();
+  if (additionalCourse()) {
+    const core: DictWord[] = courseWords();
+    if (additionalCourse()?.id !== 'en-ru') return core;
+    const seen = new Set<string>();
+    const catalog: DictWord[] = fillwordPuzzles.flatMap(game => game.words.map(word => ({
+      id: word.id, bur: word.text, ru: word.ru, difficulty: 2,
+    })));
+    const expressions: DictWord[] = englishExpressions.map(item => ({
+      id: item.id, bur: item.text, ru: item.ru, difficulty: 2,
+      exampleBur: item.example[0], exampleRu: item.example[1], isActiveInGame: false,
+    }));
+    return [...core, ...catalog, ...expressions].filter(word => {
+      const key = norm(word.bur, word.ru);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
   const seen = new Set(BUILTIN.map((w) => norm(w.bur, w.ru)));
   const extra = loadExtra().filter((w) => !seen.has(norm(w.bur, w.ru)));
   return [...BUILTIN, ...extra];
@@ -96,7 +116,7 @@ function toApiWord(w: DictWord): ApiWord {
     verificationScore: 0,
     upvotes: [],
     downvotes: [],
-    isActiveInGame: true,
+    isActiveInGame: w.isActiveInGame ?? true,
     difficulty: w.difficulty,
     createdAt: now,
     updatedAt: now,
@@ -104,7 +124,7 @@ function toApiWord(w: DictWord): ApiWord {
 }
 
 export function offlineGetWords(params: GetWordsParams = {}): ApiWordsResponse {
-  const all = getAllWords();
+  const all = getAllWords().filter(word => params.isActiveInGame === undefined || (word.isActiveInGame ?? true) === params.isActiveInGame);
   const offset = params.offset ?? 0;
   // Офлайн отдаём ВЕСЬ словарь на первой странице — тогда клиентский поиск работает по всем словам,
   // а не по подгруженной странице. На запросы «load more» (offset>0) возвращаем пусто.
@@ -139,8 +159,9 @@ export function offlineGetCategories(): ApiCategory[] {
 }
 
 export function offlineWordsStats(): WordsStats {
-  const total = getAllWords().length;
-  return { total, pending: 0, verified: total, rejected: 0, activeInGame: total };
+  const words = getAllWords();
+  const total = words.length;
+  return { total, pending: 0, verified: total, rejected: 0, activeInGame: words.filter(word => word.isActiveInGame !== false).length };
 }
 
 // Инкрементальная подкачка: тянем verified-слова с сервера и добавляем только новые.

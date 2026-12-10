@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "shop26-checkout",
+      "text": "checkout",
+      "ru": "касса; оформление заказа",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-basket",
+      "text": "basket",
+      "ru": "корзина",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-cashier",
+      "text": "cashier",
+      "ru": "кассир",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-discount",
+      "text": "discount",
+      "ru": "скидка",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-bargain",
+      "text": "bargain",
+      "ru": "выгодная покупка",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-stock",
+      "text": "stock",
+      "ru": "товарный запас",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-warranty",
+      "text": "warranty",
+      "ru": "гарантия на товар",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-replacement",
+      "text": "replacement",
+      "ru": "замена товара",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-faulty",
+      "text": "faulty",
+      "ru": "неисправный",
+      "pos": "adjective"
+    },
+    {
+      "id": "shop26-damaged",
+      "text": "damaged",
+      "ru": "повреждённый",
+      "pos": "adjective"
+    },
+    {
+      "id": "shop26-exchange",
+      "text": "exchange",
+      "ru": "обменивать",
+      "pos": "verb"
+    },
+    {
+      "id": "shop26-purchase",
+      "text": "purchase",
+      "ru": "покупка",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-delivery",
+      "text": "delivery",
+      "ru": "доставка",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-tracking",
+      "text": "tracking",
+      "ru": "отслеживание отправления",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-dispatch",
+      "text": "dispatch",
+      "ru": "отправлять товар",
+      "pos": "verb"
+    },
+    {
+      "id": "shop26-courier",
+      "text": "courier",
+      "ru": "курьер",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-doorstep",
+      "text": "doorstep",
+      "ru": "порог дома",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-packaging",
+      "text": "packaging",
+      "ru": "упаковка товара",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-appointment",
+      "text": "appointment",
+      "ru": "запись на приём; назначенная встреча",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-reschedule",
+      "text": "reschedule",
+      "ru": "переносить на другое время",
+      "pos": "verb"
+    },
+    {
+      "id": "shop26-cancellation",
+      "text": "cancellation",
+      "ru": "отмена",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-invoice",
+      "text": "invoice",
+      "ru": "счёт на оплату",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-estimate",
+      "text": "estimate",
+      "ru": "предварительная оценка стоимости",
+      "pos": "noun"
+    },
+    {
+      "id": "shop26-surcharge",
+      "text": "surcharge",
+      "ru": "доплата",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "shopping-aftercare",
+      "title": "Покупка и после неё",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "shopping-returns",
+          "title": "Выбор и возврат товара",
+          "bookChapters": [
+            10,
+            14,
+            19
+          ],
+          "puzzles": [
+            {
+              "id": "compare-prices",
+              "title": "Выбрать покупку",
+              "words": [
+                {
+                  "id": "compare-prices-checkout",
+                  "sense": "shop26-checkout"
+                },
+                {
+                  "id": "compare-prices-basket",
+                  "sense": "shop26-basket"
+                },
+                {
+                  "id": "compare-prices-cashier",
+                  "sense": "shop26-cashier"
+                },
+                {
+                  "id": "compare-prices-discount",
+                  "sense": "shop26-discount"
+                },
+                {
+                  "id": "compare-prices-bargain",
+                  "sense": "shop26-bargain"
+                },
+                {
+                  "id": "compare-prices-stock",
+                  "sense": "shop26-stock"
+                }
+              ]
+            },
+            {
+              "id": "return-purchase",
+              "title": "Объяснить причину возврата",
+              "words": [
+                {
+                  "id": "return-purchase-warranty",
+                  "sense": "shop26-warranty"
+                },
+                {
+                  "id": "return-purchase-replacement",
+                  "sense": "shop26-replacement"
+                },
+                {
+                  "id": "return-purchase-faulty",
+                  "sense": "shop26-faulty"
+                },
+                {
+                  "id": "return-purchase-damaged",
+                  "sense": "shop26-damaged"
+                },
+                {
+                  "id": "return-purchase-exchange",
+                  "sense": "shop26-exchange"
+                },
+                {
+                  "id": "return-purchase-purchase",
+                  "sense": "shop26-purchase"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "delivery-service",
+          "title": "Доставка и обслуживание",
+          "bookChapters": [
+            11,
+            18,
+            19
+          ],
+          "puzzles": [
+            {
+              "id": "track-delivery",
+              "title": "Дождаться доставки",
+              "words": [
+                {
+                  "id": "track-delivery-delivery",
+                  "sense": "shop26-delivery"
+                },
+                {
+                  "id": "track-delivery-tracking",
+                  "sense": "shop26-tracking"
+                },
+                {
+                  "id": "track-delivery-dispatch",
+                  "sense": "shop26-dispatch"
+                },
+                {
+                  "id": "track-delivery-courier",
+                  "sense": "shop26-courier"
+                },
+                {
+                  "id": "track-delivery-doorstep",
+                  "sense": "shop26-doorstep"
+                },
+                {
+                  "id": "track-delivery-packaging",
+                  "sense": "shop26-packaging"
+                }
+              ]
+            },
+            {
+              "id": "arrange-service",
+              "title": "Договориться об услуге",
+              "words": [
+                {
+                  "id": "arrange-service-appointment",
+                  "sense": "shop26-appointment"
+                },
+                {
+                  "id": "arrange-service-reschedule",
+                  "sense": "shop26-reschedule"
+                },
+                {
+                  "id": "arrange-service-cancellation",
+                  "sense": "shop26-cancellation"
+                },
+                {
+                  "id": "arrange-service-invoice",
+                  "sense": "shop26-invoice"
+                },
+                {
+                  "id": "arrange-service-estimate",
+                  "sense": "shop26-estimate"
+                },
+                {
+                  "id": "arrange-service-surcharge",
+                  "sense": "shop26-surcharge"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
