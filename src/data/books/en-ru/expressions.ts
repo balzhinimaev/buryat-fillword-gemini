@@ -16,6 +16,7 @@ interface ExpressionTopic {
   body: string;
   items: Expression[];
   situations?: BookQuestion[];
+  rolePlay?: { title: string; task: string; dialogue: [string, string][] };
 }
 const entry = (id: string, text: string, ru: string, en: string, translation: string, note: string, prompt: string, ...answers: string[]): Expression =>
   ({ id: 'expression-' + id, text, ru, example: [en, translation], note, prompt, answers });
@@ -152,6 +153,76 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['We need an accommodation for two nights.', 'We need some accommodation for two nights.', 'We need two accommodation for two nights.'], answer: 'We need some accommodation for two nights.',
         explanation: 'Accommodation в этом значении обычно неисчисляемое. Можно сказать some accommodation, a room или a place to stay. Американское accommodations — отдельный вариант употребления.' },
     ] },
+  { id: 'restaurant-order', chapter: 'en-09', title: 'В кафе: заказ, количество и счёт',
+    body: 'Начните со столика, затем назовите блюдо и уточните детали заказа. Water обычно неисчисляемое: some water; ёмкости можно считать: a jug of water, two glasses of water. В ресторанной речи two coffees означает две порции кофе — это не отменяет различия между веществом и порцией. Savoury значит «несладкий», а не обязательно «острый»; для остроты используйте spicy или mild. Разыграйте диалог ниже, меняя блюдо и напиток, затем проверьте себя в заданиях.',
+    items: [
+      entry('table-for-two', 'a table for two', 'столик на двоих', 'Could we have a table for two, please?', 'Можно нам столик на двоих, пожалуйста?', 'For two указывает число гостей, а не число столов. Для времени добавьте at: a table for two at seven. Could we have…? смягчает просьбу.', 'A table ___ two, please. — Столик на двоих, пожалуйста.', 'for'),
+      entry('eat-out', 'eat out', 'есть вне дома, в кафе или ресторане', 'We eat out on Fridays instead of cooking at home.', 'По пятницам мы едим в кафе или ресторане вместо того, чтобы готовить дома.', 'Eat out означает поесть в заведении, а не обязательно на улице. Для еды на открытом воздухе используйте eat outside.', 'We eat ___ on Fridays. — По пятницам мы ужинаем в ресторане, а не дома.', 'out'),
+      entry('to-go', 'to go', 'навынос', 'Could I have a coffee to go, please?', 'Можно кофе навынос, пожалуйста?', 'To go часто используют в американском английском. В британском также говорят a takeaway coffee. Здесь to go описывает заказ навынос, а не намерение куда-то пойти.', 'A coffee to ___, please. — Кофе навынос, пожалуйста; используйте to go.', 'go'),
+      entry('on-side', 'on the side', 'отдельно от основного блюда (о соусе или гарнире)', 'Could I have the dressing on the side, please?', 'Можно заправку отдельно, пожалуйста?', 'В заказе on the side просит подать добавку отдельно, например в маленькой миске, а не смешивать её с блюдом. В других контекстах выражение может обозначать дополнительную или тайную деятельность.', 'Could I have the dressing on the ___? — Можно заправку отдельно?', 'side'),
+      entry('tap-water', 'tap water', 'водопроводная вода', 'Could we have a jug of tap water, please?', 'Можно нам кувшин водопроводной воды, пожалуйста?', 'Tap water указывает источник воды. Still water — негазированная, sparkling water — газированная. Still не означает обязательно tap; стоимость и возможность подачи нужно уточнять у заведения.', 'A jug of ___ water, please. — Кувшин водопроводной воды, пожалуйста.', 'tap'),
+      entry('split-bill', 'split the bill', 'разделить счёт между участниками', 'There are four of us. Shall we split the bill equally?', 'Нас четверо. Разделим счёт поровну?', 'Split the bill — поделить оплату. Equally явно означает поровну. Если каждый оплачивает свой заказ, уточните это отдельно: Could we each pay for what we ordered? Выражение само по себе не требует отдельных чеков.', 'Shall we ___ the bill equally? — Разделим счёт поровну? Используйте split the bill.', 'split'),
+    ],
+    rolePlay: {
+      title: 'Диалог: столик, блюдо и напиток',
+      task: 'Разыграйте разговор за гостя и сотрудника кафе. Затем замените число гостей, блюдо и напиток; сохраните просьбу подать заправку отдельно. Объясните, почему a jug можно посчитать, а water без обозначения порции обычно нельзя. Это устная самостоятельная тренировка без автоматической оценки; задания с проверкой находятся в «Фразах в контексте».',
+      dialogue: [
+        ['Guest: Could we have a table for two, please?', 'Гость: Можно нам столик на двоих, пожалуйста?'],
+        ['Server: Of course. Here are the menus.', 'Сотрудник кафе: Конечно. Вот меню.'],
+        ['Guest: I would like the grilled vegetables, with the dressing on the side, please.', 'Гость: Я бы хотел овощи на гриле, с заправкой отдельно, пожалуйста.'],
+        ['Server: Certainly. Would you like still or sparkling water?', 'Сотрудник кафе: Конечно. Вам негазированную или газированную воду?'],
+        ['Guest: A jug of tap water, please.', 'Гость: Кувшин водопроводной воды, пожалуйста.'],
+        ['Server: Of course. I will bring it with your meal.', 'Сотрудник кафе: Конечно. Я принесу его вместе с вашим блюдом.'],
+      ],
+    },
+    situations: [
+      { id: 'dining-separate-dressing', type: 'choice', prompt: 'Гость просит: “Could I have the dressing on the side?” Что нужно сделать?',
+        options: ['Смешать заправку с салатом заранее.', 'Подать заправку отдельно от салата.', 'Не подавать заказ вообще.'], answer: 'Подать заправку отдельно от салата.',
+        explanation: 'В контексте заказа on the side означает отдельно от основного блюда. Гость просит заправку, но не хочет заранее смешивать её с салатом.' },
+      { id: 'dining-water-quantity', type: 'choice', prompt: 'Вы заказываете один кувшин воды. Выберите нейтральную полную просьбу.',
+        options: ['Could we have a jug of water, please?', 'Could we have a jug water, please?', 'Could we have a water of jug, please?'], answer: 'Could we have a jug of water, please?',
+        explanation: 'Ёмкость + of + вещество: a jug of water. Считаем кувшины, а не water как вещество. В разговорном заказе a water иногда означает порцию воды, но это другая конструкция.' },
+      { id: 'dining-split-equally', type: 'choice', prompt: 'Друг предлагает: “Shall we split the bill equally?” Какое решение он предлагает?',
+        options: ['Один человек оплачивает всё за всех.', 'Каждый платит только за свои блюда независимо от суммы.', 'Все платят равные доли общей суммы.'], answer: 'Все платят равные доли общей суммы.',
+        explanation: 'Слово equally уточняет, что доли равные. Оплата каждым только своего заказа — другой способ разделить расходы.' },
+      { id: 'dining-table-request', type: 'order', prompt: 'Соберите вежливую просьбу «Можно нам столик на двоих?».',
+        tokens: ['two?', 'table', 'we', 'for', 'Could', 'a', 'have'], answer: 'Could we have a table for two?',
+        explanation: 'Could + подлежащее + have без to. A table for two — один столик для двух человек.' },
+    ] },
+  { id: 'restaurant-requests', chapter: 'en-14', title: 'Просьбы, состав блюд и разговорные идиомы',
+    body: 'Для вежливой просьбы подойдёт Could you + глагол без to. О предпочтении и аллергии говорят по-разному: not my cup of tea значит «не по вкусу», а I am allergic to… прямо сообщает об аллергии. Vegetarian не равно vegan: вегетарианское блюдо может содержать молоко или яйца. Название блюда или пометка vegan не заменяют уточнения конкретного ингредиента. Dig in и идиомы ниже — необязательное разговорное дополнение; их наличие здесь не означает, что вся эта лексика входит в официальный список A2. Сначала отработайте нейтральные просьбы.',
+    items: [
+      entry('help-yourself', 'help yourself', 'угощайтесь; берите сами', 'There is bread on the table. Help yourself to some.', 'На столе есть хлеб. Угощайтесь.', 'Приглашение самостоятельно взять еду: help yourself to something. Обращаясь к нескольким людям, скажите help yourselves. Здесь help не означает помощь в выполнении работы.', 'Help yourself ___ some bread. — Угощайтесь хлебом; добавьте предлог.', 'to'),
+      entry('allergic-to', 'be allergic to', 'иметь аллергию на', 'I am allergic to peanuts. Does this sauce contain peanuts?', 'У меня аллергия на арахис. В этом соусе есть арахис?', 'После allergic нужен to: allergic to peanuts. Это сообщение об аллергии, а не о нелюбимом вкусе. Уточняйте конкретный ингредиент; идиома not my cup of tea такого смысла не передаёт.', 'I am allergic ___ peanuts. — У меня аллергия на арахис.', 'to'),
+      entry('send-back', 'send back', 'отправить обратно; вернуть блюдо', 'The soup is cold. I would like to send it back, please.', 'Суп холодный. Я бы хотел вернуть его на кухню, пожалуйста.', 'Send back разделяется: send the soup back / send back the soup, но send it back. Назовите проблему спокойно. Само выражение не означает автоматически требование вернуть деньги.', 'I would like to send ___ back. — Я бы хотел вернуть его на кухню; замените soup местоимением.', 'it'),
+      entry('dig-in', 'dig in', 'приступайте к еде; налетайте (разговорное)', 'Dinner is ready. Everyone, dig in!', 'Ужин готов. Все, налетайте!', 'Неформальное приглашение начать есть, уместное среди знакомых. Это не нейтральная просьба к официанту. В других ситуациях dig in может иметь буквальное значение, связанное с окапыванием.', 'Dinner is ready. Dig ___! — Ужин готов. Налетайте!', 'in'),
+      entry('not-cup-tea', 'not my cup of tea', 'не по мне; не в моём вкусе', 'Cooking competitions are not my cup of tea; I prefer travel shows.', 'Кулинарные соревнования не по мне; я предпочитаю передачи о путешествиях.', 'Разговорная идиома о предпочтении, не обязательно о еде или чае. Нужна форма be: it is not my cup of tea. Меняйте my по говорящему; не используйте идиому для сообщения об аллергии.', 'It is not my cup of ___. — Это не в моём вкусе; используйте идиому.', 'tea'),
+      entry('bite-off-more', 'bite off more than you can chew', 'браться за то, с чем не справишься', 'I offered to cook for thirty guests, but I bit off more than I could chew.', 'Я вызвался готовить на тридцать гостей, но взял на себя больше, чем мог осилить.', 'Идиома о слишком сложном или объёмном обязательстве. Нейтрально: take on too much. В рассказе о прошлом bite → bit и can → could; это не замечание о манере жевать.', 'Do not bite off more than you can ___. — Не беритесь за то, с чем не справитесь; закончите идиому.', 'chew'),
+    ],
+    rolePlay: {
+      title: 'Диалог: уточнить состав, не заменяя его догадкой',
+      task: 'Прочитайте разговор по ролям. В своей версии назовите конкретный ингредиент и попросите уточнить состав двух блюд. Если сотрудник пока не знает ответ, используйте I will check with the chef, а не обещание без проверки. Для предпочтения отдельно составьте фразу с not my cup of tea. Это самостоятельная речевая тренировка; она не выставляет балл за главу.',
+      dialogue: [
+        ['Guest: I am allergic to peanuts. Does this dressing contain them?', 'Гость: У меня аллергия на арахис. Он есть в этой заправке?'],
+        ['Server: I will check with the chef before you order.', 'Сотрудник кафе: Я уточню у повара, прежде чем вы сделаете заказ.'],
+        ['Guest: Thank you. Could you also check the sauce, please?', 'Гость: Спасибо. Не могли бы вы также уточнить состав соуса?'],
+        ['Server: Of course. I will ask about both.', 'Сотрудник кафе: Конечно. Я спрошу об обоих.'],
+      ],
+    },
+    situations: [
+      { id: 'dining-allergy-not-preference', type: 'choice', prompt: 'Нужно прямо сообщить об аллергии на арахис и спросить о составе соуса. Выберите подходящую реплику.',
+        options: ['Peanuts are not my cup of tea. I prefer sesame.', 'I am allergic to peanuts. Does this sauce contain peanuts?', 'I would like some peanuts on the side.'], answer: 'I am allergic to peanuts. Does this sauce contain peanuts?',
+        explanation: 'Allergic to прямо обозначает аллергию. Not my cup of tea сообщает лишь о предпочтении, а on the side просит подать продукт отдельно.' },
+      { id: 'dining-polite-check', type: 'order', prompt: 'Соберите просьбу «Не могли бы вы уточнить состав соуса, пожалуйста?» по образцу диалога.',
+        tokens: ['please?', 'check', 'you', 'sauce,', 'Could', 'the'], answer: 'Could you check the sauce, please?',
+        explanation: 'После could идёт подлежащее you и глагол check без to. В контексте разговора о составе check the sauce означает уточнить его ингредиенты.' },
+      { id: 'dining-cup-tea-context', type: 'choice', prompt: 'О кулинарной передаче сказано: “It is not my cup of tea.” Как понять ответ?',
+        options: ['Говорящему не нравится такой тип передач.', 'В передаче не показали его личную чашку.', 'Говорящий сообщает об аллергии на чай.'], answer: 'Говорящему не нравится такой тип передач.',
+        explanation: 'Контекст передачи задаёт переносный смысл — не в моём вкусе. Идиома не сообщает ни о чашке, ни об аллергии.' },
+      { id: 'dining-overcommitment', type: 'choice', prompt: 'Друг вызвался один приготовить ужин на тридцать гостей и понял, что не справится. Он говорит: “I bit off more than I could chew.” Что произошло?',
+        options: ['Он заказал только газированную воду.', 'Он взял на себя слишком сложную задачу.', 'Он попросил раздельный счёт.'], answer: 'Он взял на себя слишком сложную задачу.',
+        explanation: 'Идиома означает взять больше работы, чем можешь осилить. Bit и could — формы прошлого времени, соответствующие рассказу о принятом обязательстве.' },
+    ] },
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
 export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({
@@ -164,17 +235,21 @@ export function withExpressions(chapters: BookChapter[]): BookChapter[] {
     const topic = expressionTopics.find(item => item.chapter === chapter.id);
     if (!topic) return chapter;
     const sectionId = `${chapter.id}-${topic.id}`;
+    const rolePlay = topic.rolePlay ? {
+      id: `${sectionId}-roleplay`, title: topic.rolePlay.title,
+      body: topic.rolePlay.task, examples: topic.rolePlay.dialogue,
+    } : undefined;
     return { ...chapter,
       sections: [...chapter.sections, { id: sectionId, title: topic.title, body: topic.body,
         table: { headers: ['Выражение', 'Значение', 'Употребление'], rows: topic.items.map(item => [item.text, item.ru, item.note]) },
         examples: topic.items.map(item => item.example),
-      }],
+      }, ...(rolePlay ? [rolePlay] : [])],
       practice: [...(chapter.practice ?? []), { id: `${chapter.id}-expressions`, title: 'Фразы в контексте', kind: 'training',
         description: 'В пропусках вписывайте только нужное слово. В ситуативных заданиях выберите подходящую реплику или соберите предложение. После ответа прочитайте пояснение.',
         chapterIds: [chapter.id], questions: [...topic.items.map(item => ({
           id: `${item.id}-practice`, type: 'input' as const, prompt: item.prompt, answers: item.answers,
           explanation: item.note, sectionIds: [sectionId], hint: 'Напишите только слово, заменяющее пропуск ___.',
-        })), ...(topic.situations ?? []).map(question => ({ ...question, sectionIds: [sectionId] }))],
+        })), ...(topic.situations ?? []).map(question => ({ ...question, sectionIds: rolePlay ? [sectionId, rolePlay.id] : [sectionId] }))],
       }],
     };
   });

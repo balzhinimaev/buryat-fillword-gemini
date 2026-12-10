@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "dining26-menu",
+      "text": "menu",
+      "ru": "меню",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-order",
+      "text": "order",
+      "ru": "заказ еды или напитков",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-dish",
+      "text": "dish",
+      "ru": "блюдо (приготовленная еда)",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-sauce",
+      "text": "sauce",
+      "ru": "соус",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-dressing",
+      "text": "dressing",
+      "ru": "заправка для салата",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-topping",
+      "text": "topping",
+      "ru": "добавка поверх блюда",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-grilled",
+      "text": "grilled",
+      "ru": "приготовленный на гриле",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-steamed",
+      "text": "steamed",
+      "ru": "приготовленный на пару",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-roasted",
+      "text": "roasted",
+      "ru": "запечённый; жаренный в духовке",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-spicy",
+      "text": "spicy",
+      "ru": "острый; с пряностями",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-mild",
+      "text": "mild",
+      "ru": "неострый; с мягким вкусом",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-savoury",
+      "text": "savoury",
+      "ru": "несладкий (о еде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-vegan",
+      "text": "vegan",
+      "ru": "веганский; без продуктов животного происхождения",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-vegetarian",
+      "text": "vegetarian",
+      "ru": "вегетарианский",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-gluten",
+      "text": "gluten",
+      "ru": "глютен",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-sesame",
+      "text": "sesame",
+      "ru": "кунжут",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-shellfish",
+      "text": "shellfish",
+      "ru": "моллюски и ракообразные (как пища)",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-peanut",
+      "text": "peanut",
+      "ru": "арахис; арахисовый орех",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-sparkling",
+      "text": "sparkling",
+      "ru": "газированный (о воде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-still",
+      "text": "still",
+      "ru": "негазированный (о воде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "dining26-jug",
+      "text": "jug",
+      "ru": "кувшин",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-refill",
+      "text": "refill",
+      "ru": "повторная порция напитка",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-takeaway",
+      "text": "takeaway",
+      "ru": "еда навынос",
+      "pos": "noun"
+    },
+    {
+      "id": "dining26-decaf",
+      "text": "decaf",
+      "ru": "без кофеина (о кофе или чае)",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "cafe-restaurant",
+      "title": "Кафе и ресторан",
+      "level": "A2",
+      "modules": [
+        {
+          "id": "restaurant-menu",
+          "title": "Меню и приготовление",
+          "bookChapters": [
+            9,
+            14
+          ],
+          "puzzles": [
+            {
+              "id": "read-restaurant-menu",
+              "title": "Разобраться в меню",
+              "words": [
+                {
+                  "id": "read-restaurant-menu-menu",
+                  "sense": "dining26-menu"
+                },
+                {
+                  "id": "read-restaurant-menu-order",
+                  "sense": "dining26-order"
+                },
+                {
+                  "id": "read-restaurant-menu-dish",
+                  "sense": "dining26-dish"
+                },
+                {
+                  "id": "read-restaurant-menu-sauce",
+                  "sense": "dining26-sauce"
+                },
+                {
+                  "id": "read-restaurant-menu-dressing",
+                  "sense": "dining26-dressing"
+                },
+                {
+                  "id": "read-restaurant-menu-topping",
+                  "sense": "dining26-topping"
+                }
+              ]
+            },
+            {
+              "id": "choose-cooking-style",
+              "title": "Выбрать способ приготовления и вкус",
+              "words": [
+                {
+                  "id": "choose-cooking-style-grilled",
+                  "sense": "dining26-grilled"
+                },
+                {
+                  "id": "choose-cooking-style-steamed",
+                  "sense": "dining26-steamed"
+                },
+                {
+                  "id": "choose-cooking-style-roasted",
+                  "sense": "dining26-roasted"
+                },
+                {
+                  "id": "choose-cooking-style-spicy",
+                  "sense": "dining26-spicy"
+                },
+                {
+                  "id": "choose-cooking-style-mild",
+                  "sense": "dining26-mild"
+                },
+                {
+                  "id": "choose-cooking-style-savoury",
+                  "sense": "dining26-savoury"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "restaurant-ingredients-service",
+          "title": "Состав и обслуживание",
+          "bookChapters": [
+            9,
+            14
+          ],
+          "puzzles": [
+            {
+              "id": "check-dish-ingredients",
+              "title": "Уточнить состав блюда",
+              "words": [
+                {
+                  "id": "check-dish-ingredients-vegan",
+                  "sense": "dining26-vegan"
+                },
+                {
+                  "id": "check-dish-ingredients-vegetarian",
+                  "sense": "dining26-vegetarian"
+                },
+                {
+                  "id": "check-dish-ingredients-gluten",
+                  "sense": "dining26-gluten"
+                },
+                {
+                  "id": "check-dish-ingredients-sesame",
+                  "sense": "dining26-sesame"
+                },
+                {
+                  "id": "check-dish-ingredients-shellfish",
+                  "sense": "dining26-shellfish"
+                },
+                {
+                  "id": "check-dish-ingredients-peanut",
+                  "sense": "dining26-peanut"
+                }
+              ]
+            },
+            {
+              "id": "cafe-drinks-takeaway",
+              "title": "Заказать напитки и еду навынос",
+              "words": [
+                {
+                  "id": "cafe-drinks-takeaway-sparkling",
+                  "sense": "dining26-sparkling"
+                },
+                {
+                  "id": "cafe-drinks-takeaway-still",
+                  "sense": "dining26-still"
+                },
+                {
+                  "id": "cafe-drinks-takeaway-jug",
+                  "sense": "dining26-jug"
+                },
+                {
+                  "id": "cafe-drinks-takeaway-refill",
+                  "sense": "dining26-refill"
+                },
+                {
+                  "id": "cafe-drinks-takeaway-takeaway",
+                  "sense": "dining26-takeaway"
+                },
+                {
+                  "id": "cafe-drinks-takeaway-decaf",
+                  "sense": "dining26-decaf"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
