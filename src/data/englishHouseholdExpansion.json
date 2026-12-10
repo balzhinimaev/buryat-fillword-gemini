@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "home26-duster",
+      "text": "duster",
+      "ru": "тряпка или щётка для удаления пыли",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-dustpan",
+      "text": "dustpan",
+      "ru": "совок для мусора",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-mop",
+      "text": "mop",
+      "ru": "швабра",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-sponge",
+      "text": "sponge",
+      "ru": "губка",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-cloth",
+      "text": "cloth",
+      "ru": "тряпка; салфетка для уборки",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-detergent",
+      "text": "detergent",
+      "ru": "моющее средство",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-hamper",
+      "text": "hamper",
+      "ru": "корзина для грязного белья",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-hanger",
+      "text": "hanger",
+      "ru": "плечики для одежды",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-peg",
+      "text": "peg",
+      "ru": "прищепка (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-crease",
+      "text": "crease",
+      "ru": "складка; залом на ткани",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-stain",
+      "text": "stain",
+      "ru": "пятно (от грязи или жидкости)",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-linen",
+      "text": "linen",
+      "ru": "постельное и столовое бельё",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-sweep",
+      "text": "sweep",
+      "ru": "подметать",
+      "pos": "verb"
+    },
+    {
+      "id": "home26-scrub",
+      "text": "scrub",
+      "ru": "оттирать; мыть, сильно растирая",
+      "pos": "verb"
+    },
+    {
+      "id": "home26-rinse",
+      "text": "rinse",
+      "ru": "полоскать; ополаскивать",
+      "pos": "verb"
+    },
+    {
+      "id": "home26-wring",
+      "text": "wring",
+      "ru": "выжимать, скручивая",
+      "pos": "verb"
+    },
+    {
+      "id": "home26-soak",
+      "text": "soak",
+      "ru": "замачивать",
+      "pos": "verb"
+    },
+    {
+      "id": "home26-iron",
+      "text": "iron",
+      "ru": "гладить (утюгом)",
+      "pos": "verb"
+    },
+    {
+      "id": "home26-chore",
+      "text": "chore",
+      "ru": "рутинная домашняя обязанность",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-clutter",
+      "text": "clutter",
+      "ru": "беспорядочно нагромождённые вещи",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-spill",
+      "text": "spill",
+      "ru": "разлитая жидкость",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-grime",
+      "text": "grime",
+      "ru": "въевшаяся грязь",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-plumber",
+      "text": "plumber",
+      "ru": "сантехник",
+      "pos": "noun"
+    },
+    {
+      "id": "home26-housework",
+      "text": "housework",
+      "ru": "работа по дому",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "home-and-chores",
+      "title": "Дом и бытовые дела",
+      "level": "A2",
+      "modules": [
+        {
+          "id": "household-supplies",
+          "title": "Уборка и бельё",
+          "bookChapters": [
+            4,
+            6
+          ],
+          "puzzles": [
+            {
+              "id": "household-tools",
+              "title": "Средства и инвентарь для уборки",
+              "words": [
+                {
+                  "id": "household-tools-duster",
+                  "sense": "home26-duster"
+                },
+                {
+                  "id": "household-tools-dustpan",
+                  "sense": "home26-dustpan"
+                },
+                {
+                  "id": "household-tools-mop",
+                  "sense": "home26-mop"
+                },
+                {
+                  "id": "household-tools-sponge",
+                  "sense": "home26-sponge"
+                },
+                {
+                  "id": "household-tools-cloth",
+                  "sense": "home26-cloth"
+                },
+                {
+                  "id": "household-tools-detergent",
+                  "sense": "home26-detergent"
+                }
+              ]
+            },
+            {
+              "id": "care-for-linen",
+              "title": "Уход за бельём",
+              "words": [
+                {
+                  "id": "care-for-linen-hamper",
+                  "sense": "home26-hamper"
+                },
+                {
+                  "id": "care-for-linen-hanger",
+                  "sense": "home26-hanger"
+                },
+                {
+                  "id": "care-for-linen-peg",
+                  "sense": "home26-peg"
+                },
+                {
+                  "id": "care-for-linen-crease",
+                  "sense": "home26-crease"
+                },
+                {
+                  "id": "care-for-linen-stain",
+                  "sense": "home26-stain"
+                },
+                {
+                  "id": "care-for-linen-linen",
+                  "sense": "home26-linen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "household-cooperation",
+          "title": "Дела и помощь по дому",
+          "bookChapters": [
+            4,
+            6
+          ],
+          "puzzles": [
+            {
+              "id": "household-cleaning-actions",
+              "title": "Действия во время уборки и стирки",
+              "words": [
+                {
+                  "id": "household-cleaning-actions-sweep",
+                  "sense": "home26-sweep"
+                },
+                {
+                  "id": "household-cleaning-actions-scrub",
+                  "sense": "home26-scrub"
+                },
+                {
+                  "id": "household-cleaning-actions-rinse",
+                  "sense": "home26-rinse"
+                },
+                {
+                  "id": "household-cleaning-actions-wring",
+                  "sense": "home26-wring"
+                },
+                {
+                  "id": "household-cleaning-actions-soak",
+                  "sense": "home26-soak"
+                },
+                {
+                  "id": "household-cleaning-actions-iron",
+                  "sense": "home26-iron"
+                }
+              ]
+            },
+            {
+              "id": "share-household-chores",
+              "title": "Обязанности и бытовые неполадки",
+              "words": [
+                {
+                  "id": "share-household-chores-chore",
+                  "sense": "home26-chore"
+                },
+                {
+                  "id": "share-household-chores-clutter",
+                  "sense": "home26-clutter"
+                },
+                {
+                  "id": "share-household-chores-spill",
+                  "sense": "home26-spill"
+                },
+                {
+                  "id": "share-household-chores-grime",
+                  "sense": "home26-grime"
+                },
+                {
+                  "id": "share-household-chores-plumber",
+                  "sense": "home26-plumber"
+                },
+                {
+                  "id": "share-household-chores-housework",
+                  "sense": "home26-housework"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
