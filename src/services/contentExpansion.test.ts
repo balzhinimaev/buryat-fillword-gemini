@@ -18,6 +18,7 @@ import newsExpansion from '../data/englishNewsExpansion.json';
 import introductionsExpansion from '../data/englishIntroductionsExpansion.json';
 import housingExpansion from '../data/englishHousingExpansion.json';
 import storyExpansion from '../data/englishStoryExpansion.json';
+import weatherExpansion from '../data/englishWeatherExpansion.json';
 import { generateFillwordBoard } from '../courses/fillwordBoard';
 import { fillwordPuzzles } from '../courses/englishFillwordFallback';
 import { answerText, isCorrect, searchText } from '../learning/book/model';
@@ -25,7 +26,7 @@ import { readBookProgress, recordPracticeResult, saveBookProgress } from '../lea
 
 afterEach(() => { localStorage.clear(); setRuntimeCourse('bua-ru'); });
 
-it.each([{ pack: expansion, games: 8, senses: 48 }, { pack: shoppingExpansion, games: 4, senses: 24 }, { pack: travelExpansion, games: 4, senses: 24 }, { pack: diningExpansion, games: 4, senses: 24 }, { pack: householdExpansion, games: 4, senses: 24 }, { pack: workStudyExpansion, games: 4, senses: 24 }, { pack: leisureExpansion, games: 4, senses: 24 }, { pack: healthExpansion, games: 4, senses: 24 }, { pack: moneyExpansion, games: 4, senses: 24 }, { pack: newsExpansion, games: 4, senses: 24 }, { pack: introductionsExpansion, games: 4, senses: 24 }, { pack: housingExpansion, games: 4, senses: 24 }, { pack: storyExpansion, games: 4, senses: 24 }])('makes the $games-game expansion playable without changing the twenty core lessons', ({ pack, games, senses }) => {
+it.each([{ pack: expansion, games: 8, senses: 48 }, { pack: shoppingExpansion, games: 4, senses: 24 }, { pack: travelExpansion, games: 4, senses: 24 }, { pack: diningExpansion, games: 4, senses: 24 }, { pack: householdExpansion, games: 4, senses: 24 }, { pack: workStudyExpansion, games: 4, senses: 24 }, { pack: leisureExpansion, games: 4, senses: 24 }, { pack: healthExpansion, games: 4, senses: 24 }, { pack: moneyExpansion, games: 4, senses: 24 }, { pack: newsExpansion, games: 4, senses: 24 }, { pack: introductionsExpansion, games: 4, senses: 24 }, { pack: housingExpansion, games: 4, senses: 24 }, { pack: storyExpansion, games: 4, senses: 24 }, { pack: weatherExpansion, games: 4, senses: 24 }])('makes the $games-game expansion playable without changing the twenty core lessons', ({ pack, games, senses }) => {
   checkCatalog(pack, false);
   const added = pack.chapters.flatMap(ch => ch.modules.flatMap(m => m.puzzles));
   expect(added).toHaveLength(games);
@@ -59,7 +60,7 @@ it('includes the thematic dictionary and contextual phrases, deduplicates meanin
   const keys = all.map(w => w.bur.toLowerCase() + '|' + w.ru.toLowerCase());
   expect(new Set(keys).size).toBe(all.length);
   for (const word of courseWords()) expect(all.find(w => w.id === word.id)?.ru).toBe(word.ru);
-  for (const sense of [...expansion.senses, ...shoppingExpansion.senses, ...travelExpansion.senses, ...diningExpansion.senses, ...householdExpansion.senses, ...workStudyExpansion.senses, ...leisureExpansion.senses, ...healthExpansion.senses, ...moneyExpansion.senses, ...newsExpansion.senses, ...introductionsExpansion.senses, ...housingExpansion.senses, ...storyExpansion.senses]) expect(all.some(w => w.bur.toLowerCase() === sense.text && w.ru === sense.ru)).toBe(true);
+  for (const sense of [...expansion.senses, ...shoppingExpansion.senses, ...travelExpansion.senses, ...diningExpansion.senses, ...householdExpansion.senses, ...workStudyExpansion.senses, ...leisureExpansion.senses, ...healthExpansion.senses, ...moneyExpansion.senses, ...newsExpansion.senses, ...introductionsExpansion.senses, ...housingExpansion.senses, ...storyExpansion.senses, ...weatherExpansion.senses]) expect(all.some(w => w.bur.toLowerCase() === sense.text && w.ru === sense.ru)).toBe(true);
   const phrase = offlineGetWordDetail('expression-break-ice').word;
   expect(phrase.exampleBur).toContain('break the ice');
   expect(phrase.exampleRu).toContain('неловкость');
@@ -79,12 +80,15 @@ it('does not leak English expressions or catalog words into Czech or Buryat', ()
 });
 
 it('links every expression to searchable theory and a separately saved practice result', () => {
-  expect(englishExpressions).toHaveLength(168);
-  expect(new Set(englishExpressions.map(x => x.id)).size).toBe(168);
-  expect(new Set(expressionTopics.map(topic => topic.chapter)).size).toBe(expressionTopics.length);
+  expect(englishExpressions).toHaveLength(180);
+  expect(new Set(englishExpressions.map(x => x.id)).size).toBe(180);
+  expect(new Set(expressionTopics.map(topic => topic.id)).size).toBe(expressionTopics.length);
+  expect(new Set(englishExpressions.map(item => item.text.toLowerCase())).size).toBe(englishExpressions.length);
+  const practices = englishBook.chapters.flatMap(chapter => chapter.practice ?? []);
+  expect(new Set(practices.map(set => set.id)).size).toBe(practices.length);
   for (const topic of expressionTopics) {
     const chapter = englishBook.chapters.find(ch => ch.id === topic.chapter)!;
-    const practice = chapter.practice!.find(set => set.id === chapter.id + '-expressions')!;
+    const practice = chapter.practice!.find(set => set.questions.some(q => q.id === topic.items[0].id + '-practice'))!;
     const total = topic.items.length + (topic.situations?.length ?? 0);
     expect(practice.questions).toHaveLength(total);
     for (const item of topic.items) {
@@ -144,4 +148,33 @@ it('deduplicates meanings shared by several core lessons, keeping the first core
     expect(matches).toHaveLength(1);
     expect(matches[0].id).toBe(first.id);
   } finally { englishCourse.lessons = original; }
+});
+
+it('keeps old and new topic results independent in the same chapter, with separate reading anchors', () => {
+  const owner = 'weather-reader';
+  const chapter = englishBook.chapters.find(ch => ch.id === 'en-11')!;
+  const legacy = chapter.practice!.find(set => set.id === 'en-11-expressions')!;
+  const weather = chapter.practice!.find(set => set.id === 'en-11-weather-forecast-expressions')!;
+  expect(legacy.questions).toHaveLength(10);
+  expect(weather.questions).toHaveLength(10);
+  expect(legacy.title).not.toBe(weather.title);
+  expect(legacy.questions.some(q => weather.questions.some(other => other.id === q.id))).toBe(false);
+  const oldSection = 'en-11-travel-departure';
+  saveBookProgress(book => ({ ...book, chapters: { 'en-11': {
+    bookmark: true, best: .8, latest: .6, wrong: ['en-11-q2'], section: oldSection,
+    practice: { [legacy.id]: { best: .9, latest: .7, wrong: [legacy.questions[0].id] } },
+  } } }), owner);
+  const before = readBookProgress(owner).chapters['en-11'];
+  expect(before.section).toBe(oldSection);
+  recordPracticeResult(chapter.id, weather.id, 9, 10, [weather.questions[0].id, legacy.questions[0].id], owner);
+  const after = readBookProgress(owner).chapters['en-11'];
+  expect(after.practice?.[legacy.id]).toEqual(before.practice?.[legacy.id]);
+  expect(after.practice?.[weather.id]).toEqual({ best: .9, latest: .9, wrong: [weather.questions[0].id] });
+  expect(after).toMatchObject({ bookmark: true, best: .8, latest: .6, wrong: ['en-11-q2'], section: oldSection });
+  expect(after.read).not.toBe(true);
+  const newSection = 'en-11-weather-forecast-roleplay';
+  saveBookProgress(book => ({ ...book, chapters: { ...book.chapters, 'en-11': { ...book.chapters['en-11'], section: newSection } } }), owner);
+  expect(readBookProgress(owner).chapters['en-11'].section).toBe(newSection);
+  expect(readBookProgress(owner).chapters['en-11'].practice).toEqual(after.practice);
+  expect(readBookProgress('different-weather-reader').chapters['en-11']).toBeUndefined();
 });

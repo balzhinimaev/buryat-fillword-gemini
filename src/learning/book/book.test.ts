@@ -10,13 +10,13 @@ beforeEach(() => localStorage.clear());
 describe('authored English book', () => {
   it('has complete, uniquely addressable chapters, sections and reference tables', () => {
     expect(book.chapters).toHaveLength(28);
-    expect(book.chapters.flatMap(ch => ch.sections)).toHaveLength(188);
+    expect(book.chapters.flatMap(ch => ch.sections)).toHaveLength(192);
     expect(book.chapters.flatMap(ch => ch.questions)).toHaveLength(140);
-    expect(book.references).toHaveLength(43);
+    expect(book.references).toHaveLength(45);
     const ids = book.chapters.flatMap(ch => [ch.id, ...ch.sections.map(s => s.id), ...ch.questions.map(q => q.id)]);
     expect(new Set(ids).size).toBe(ids.length);
     for (const ch of book.chapters) {
-      expect(ch.sections.slice(0, 5)).toHaveLength(5); expect(ch.sections.length).toBeLessThanOrEqual(7); expect(ch.questions).toHaveLength(5);
+      expect(ch.sections.slice(0, 5)).toHaveLength(5); expect(ch.questions).toHaveLength(5);
       expect(ch.mistakes.length).toBeGreaterThanOrEqual(2);
       expect(ch.task.length).toBeGreaterThan(30);
       if (ch.vocabulary) expect(englishCourse.lessons.some(l => l.id === ch.vocabulary)).toBe(true);

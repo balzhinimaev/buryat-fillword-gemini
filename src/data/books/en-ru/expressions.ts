@@ -1,3 +1,4 @@
+import { weatherTopics } from './weatherExpressions';
 import type { BookChapter, BookQuestion, BookReference } from '../../../learning/book/model';
 
 export interface Expression {
@@ -9,9 +10,11 @@ export interface Expression {
   prompt: string;
   answers: string[];
 }
-interface ExpressionTopic {
+export interface ExpressionTopic {
   id: string;
   chapter: string;
+  /** Persisted key for legacy practice; new topics derive their key from the topic ID. */
+  practiceId?: string;
   title: string;
   body: string;
   items: Expression[];
@@ -23,7 +26,7 @@ const entry = (id: string, text: string, ru: string, en: string, translation: st
 
 // Original Russian explanations and bilingual examples. Editorial sources: docs/*content*-2026*.md.
 export const expressionTopics: ExpressionTopic[] = [
-  { id: 'polite-phrases', chapter: 'en-07', title: 'Вежливые фразы на каждый день',
+  { id: 'polite-phrases', chapter: 'en-07', practiceId: 'en-07-expressions', title: 'Вежливые фразы на каждый день',
     body: 'Готовая фраза помогает начать разговор, но её нужно выбирать по ситуации. Просьба, благодарность и ответ на благодарность выполняют разные задачи. Сначала прочитайте пример, затем закройте перевод и произнесите свою реплику. В заданиях вписывайте только пропущенное слово, сохраняя смысл подсказки.',
     items: [
       entry('excuse-me', 'excuse me', 'извините (чтобы обратиться)', 'Excuse me, is this seat free?', 'Извините, это место свободно?', 'Excuse me привлекает внимание или сопровождает небольшое вмешательство; это не ответ на благодарность.', '___ me, is this seat free? — Извините, это место свободно?', 'excuse'),
@@ -33,7 +36,7 @@ export const expressionTopics: ExpressionTopic[] = [
       entry('here-you-are', 'here you are', 'вот, держите', 'Here you are: two tickets for tonight.', 'Вот, держите: два билета на сегодня вечером.', 'Here you are естественно, когда вы передаёте вещь. В этой ситуации буквальное «вы здесь» не передаёт смысл.', 'Here you ___: your ticket. — Вот ваш билет.', 'are'),
       entry('go-ahead', 'go ahead', 'давайте; можно (разрешение)', 'Can I open the window? — Yes, go ahead.', 'Можно открыть окно? — Да, конечно.', 'Go ahead в ответ на просьбу означает разрешение действовать, а не указание идти вперёд.', 'Can I use this chair? — Sure, go ___.', 'ahead'),
     ] },
-  { id: 'digital-phrasal-verbs', chapter: 'en-23', title: 'Фразовые глаголы: цифровые дела',
+  { id: 'digital-phrasal-verbs', chapter: 'en-23', practiceId: 'en-23-expressions', title: 'Фразовые глаголы: цифровые дела',
     body: 'Учите глагол вместе с частицей и конкретным значением. У разделяемых конструкций местоимение ставится внутри: back it up. У look into части не разделяются: look into it. Log in и log out описывают вход и выход; существительные login и logout пишутся слитно. В упражнениях нужен пропуск, а не перевод всего предложения.',
     items: [
       entry('log-in', 'log in', 'войти в аккаунт', 'Log in to your account to read the message.', 'Войдите в аккаунт, чтобы прочитать сообщение.', 'Log in — глагол из двух слов; login — существительное. Аккаунт можно указать через to: log in to your account.', 'Please log ___ to your account. — Войдите в аккаунт.', 'in'),
@@ -43,7 +46,7 @@ export const expressionTopics: ExpressionTopic[] = [
       entry('plug-in', 'plug in', 'подключить к розетке или разъёму', 'The charger is on the desk. Plug it in.', 'Зарядное устройство на столе. Подключите его.', 'В конструкции plug something in местоимение стоит перед in: plug it in, не plug in it.', 'Plug ___ in. — Подключите его; замените charger местоимением.', 'it'),
       entry('look-into', 'look into', 'разобраться; изучить проблему', 'Our team will look into the connection problem.', 'Наша команда разберётся с проблемой подключения.', 'Look into не разделяется: look into the problem / look into it. Здесь look — не просьба посмотреть внутрь предмета.', 'We will look ___ it. — Мы разберёмся с этим.', 'into'),
     ] },
-  { id: 'study-collocations', chapter: 'en-24', title: 'Устойчивые сочетания для учёбы и работы',
+  { id: 'study-collocations', chapter: 'en-24', practiceId: 'en-24-expressions', title: 'Устойчивые сочетания для учёбы и работы',
     body: 'Сочетаемость — это привычный выбор слов рядом друг с другом. Русское «делать» не всегда переводится make или do: сроки соблюдают с meet, а на детали обращают внимание с pay. Запоминайте сочетание целиком, затем меняйте время и подлежащее в собственном примере. В каждом задании русская подсказка уточняет требуемый смысл.',
     items: [
       entry('make-progress', 'make progress', 'делать успехи', 'You are making progress with your pronunciation.', 'Вы делаете успехи в произношении.', 'Progress в этом значении неисчисляемое: make progress, без a и без окончания -s.', 'You are making ___. — Вы делаете успехи. Впишите существительное.', 'progress'),
@@ -53,7 +56,7 @@ export const expressionTopics: ExpressionTopic[] = [
       entry('keep-promise', 'keep a promise', 'сдержать обещание', 'He kept his promise and sent the notes.', 'Он сдержал обещание и прислал записи.', 'Keep a promise — выполнить обещанное; break a promise — нарушить обещание. После his артикль не нужен.', 'He kept his ___. — Он сдержал своё обещание.', 'promise'),
       entry('raise-question', 'raise a question', 'поднять вопрос для обсуждения', 'She raised a question about the schedule.', 'Она подняла вопрос о расписании.', 'Raise a question вводит тему для обсуждения. Глагол raise требует дополнения; rise значит «подниматься» самостоятельно.', 'She ___ a question about the schedule. — Она подняла вопрос о расписании; используйте Past Simple от raise.', 'raised'),
     ] },
-  { id: 'conversation-idioms', chapter: 'en-26', title: 'Разговорные идиомы: смысл важнее букв',
+  { id: 'conversation-idioms', chapter: 'en-26', practiceId: 'en-26-expressions', title: 'Разговорные идиомы: смысл важнее букв',
     body: 'Идиома выражает переносный смысл, который нельзя получить простым переводом всех слов. Эти выражения — дополнительная разговорная лексика, а не обязательный список уровня B2. В официальном письме часто понятнее нейтральное выражение. Сопоставьте идиому с ситуацией и объясните смысл своими словами, прежде чем использовать её в разговоре.',
     items: [
       entry('break-ice', 'break the ice', 'помочь начать непринуждённое общение', 'A short introduction helped us break the ice.', 'Короткое знакомство помогло нам преодолеть неловкость.', 'Разговорная идиома о снятии первоначальной неловкости между незнакомыми людьми; лёд здесь не буквальный.', 'A friendly question helped us break the ___. — Вопрос помог преодолеть неловкость знакомства.', 'ice'),
@@ -63,7 +66,7 @@ export const expressionTopics: ExpressionTopic[] = [
       entry('blue-moon', 'once in a blue moon', 'крайне редко', 'We use that old printer once in a blue moon.', 'Мы пользуемся тем старым принтером крайне редко.', 'Разговорная идиома означает очень редкую повторяемость. Она не задаёт точный промежуток времени.', 'We use it once in a blue ___. — Мы пользуемся этим крайне редко.', 'moon'),
       entry('call-day', 'call it a day', 'закончить работу на сегодня', 'We have finished the main task. Let us call it a day.', 'Мы закончили основное задание. Давайте на сегодня завершим работу.', 'Выражение предлагает прекратить работу сейчас. В данном примере речь о конце рабочего дня, а не о дате; в другом контексте выражение может обозначать окончательное прекращение деятельности.', 'Let us call it a ___. — Давайте на сегодня завершим работу.', 'day'),
     ] },
-  { id: 'shopping-phrases', chapter: 'en-10', title: 'В магазине: примерка, наличие и возврат',
+  { id: 'shopping-phrases', chapter: 'en-10', practiceId: 'en-10-expressions', title: 'В магазине: примерка, наличие и возврат',
     body: 'Сравнивая покупки, уточняйте не только цену, но и размер, наличие и условия возврата. Refund — возврат денег, exchange — обмен товара: это разные просьбы. On sale без контекста не всегда означает скидку. Прочитайте примеры, затем разыграйте покупку и возврат: назовите вещь, объясните проблему и вежливо попросите нужное действие. После пропусков выберите реплику по ситуации и соберите вопрос из слов.',
     items: [
       entry('try-on', 'try on', 'примерять одежду', 'I like this jacket. Can I try it on?', 'Мне нравится эта куртка. Можно её примерить?', 'Try on разделяется: try on the jacket / try the jacket on, но try it on. Местоимение it нельзя ставить после on.', 'Can I try ___ on? — Можно её примерить? Замените jacket местоимением.', 'it'),
@@ -84,7 +87,7 @@ export const expressionTopics: ExpressionTopic[] = [
         tokens: ['on?', 'it', 'Can', 'try', 'I'], answer: 'Can I try it on?',
         explanation: 'Try on — разделяемый фразовый глагол. С местоимением используйте try it on, не try on it.' },
     ] },
-  { id: 'shopping-value', chapter: 'en-19', title: 'Цена, качество и вежливое уточнение',
+  { id: 'shopping-value', chapter: 'en-19', practiceId: 'en-19-expressions', title: 'Цена, качество и вежливое уточнение',
     body: 'Разговор о цене требует выбора тона. Shop around предлагает сравнить продавцов; value for money оценивает пользу за потраченные деньги, а не только низкую цену. Идиомы ниже — необязательное разговорное дополнение, а не официальный список уровня B1. В обращении в поддержку лучше назвать проблему и задать нейтральный вопрос. В косвенном вопросе после whether сохраняйте порядок подлежащее — сказуемое: whether it is, не whether is it.',
     items: [
       entry('shop-around', 'shop around', 'сравнивать предложения перед покупкой', 'Shop around before you choose a repair service.', 'Сравните предложения, прежде чем выбрать ремонтную мастерскую.', 'Shop around — сравнивать цены и качество у разных продавцов или исполнителей. Это не просто ходить за покупками и не shop the price around.', 'Shop ___ before you buy. — Сравните предложения перед покупкой.', 'around'),
@@ -105,7 +108,7 @@ export const expressionTopics: ExpressionTopic[] = [
         tokens: ['warranty?', 'is', 'you', 'whether', 'tell', 'under', 'it', 'Could', 'me', 'still'], answer: 'Could you tell me whether it is still under warranty?',
         explanation: 'После Could you tell me whether используйте прямой порядок it is. Under warranty означает, что гарантия действует.' },
     ] },
-  { id: 'travel-departure', chapter: 'en-11', title: 'В дорогу: расписание, посадка и заселение',
+  { id: 'travel-departure', chapter: 'en-11', practiceId: 'en-11-expressions', title: 'В дорогу: расписание, посадка и заселение',
     body: 'Сначала узнайте время отправления, затем договоритесь о поездке и заселении. Расписание обычно описывается Present Simple: The shuttle leaves at six. После when о будущем используйте настоящее время: We will check in when we arrive. On time — по расписанию, без опоздания; in time — достаточно рано, чтобы успеть что-то сделать. Разыграйте три реплики: во сколько вы выезжаете, на какой транспорт садитесь и когда заселяетесь. В пропусках нужно только одно слово.',
     items: [
       entry('set-off', 'set off', 'отправляться в путь', 'We are setting off at six to catch the early train.', 'Мы выезжаем в шесть, чтобы успеть на ранний поезд.', 'Set off здесь — начать поездку. Past Simple тоже set off: We set off yesterday. Другие значения, например срабатывание сигнализации, определяются контекстом.', 'We are setting ___ at six. — Мы выезжаем в шесть; используйте set off.', 'off'),
@@ -129,7 +132,7 @@ export const expressionTopics: ExpressionTopic[] = [
         tokens: ['arrive.', 'in', 'when', 'will', 'We', 'we', 'check'], answer: 'We will check in when we arrive.',
         explanation: 'В придаточном времени о будущем используется when we arrive, не when we will arrive.' },
     ] },
-  { id: 'travel-backup', chapter: 'en-16', title: 'Поездка: встреча, выезд и запасной план',
+  { id: 'travel-backup', chapter: 'en-16', practiceId: 'en-16-expressions', title: 'Поездка: встреча, выезд и запасной план',
     body: 'Если планы меняются, назовите условие и предложите действие: If there are no vacancies, we will try a hostel. Vacancy в гостинице — свободный номер, а не вакансия на работу. A twin room — номер с двумя отдельными кроватями. Accommodation в обычном значении «жильё на время поездки» неисчисляемое: some accommodation / a place to stay, не an accommodation. Luggage также неисчисляемое: two bags / two pieces of luggage. Идиомы hit the road и miss the boat — необязательное разговорное дополнение; они не обозначают официальный уровень сложности B1. Составьте свой план Б: где остановиться и кто встретит вас, если поезд опоздает.',
     items: [
       entry('check-out', 'check out', 'оформлять выезд из гостиницы', 'We need to check out of the hotel by eleven.', 'Нам нужно выехать из гостиницы не позднее одиннадцати.', 'Check out of + гостиница: check out of the hotel. By eleven означает не позднее одиннадцати, а не обязательно ровно в одиннадцать. Глагол пишется раздельно.', 'We need to check ___ by eleven. — Нам нужно оформить выезд не позднее одиннадцати.', 'out'),
@@ -153,7 +156,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['We need an accommodation for two nights.', 'We need some accommodation for two nights.', 'We need two accommodation for two nights.'], answer: 'We need some accommodation for two nights.',
         explanation: 'Accommodation в этом значении обычно неисчисляемое. Можно сказать some accommodation, a room или a place to stay. Американское accommodations — отдельный вариант употребления.' },
     ] },
-  { id: 'restaurant-order', chapter: 'en-09', title: 'В кафе: заказ, количество и счёт',
+  { id: 'restaurant-order', chapter: 'en-09', practiceId: 'en-09-expressions', title: 'В кафе: заказ, количество и счёт',
     body: 'Начните со столика, затем назовите блюдо и уточните детали заказа. Water обычно неисчисляемое: some water; ёмкости можно считать: a jug of water, two glasses of water. В ресторанной речи two coffees означает две порции кофе — это не отменяет различия между веществом и порцией. Savoury значит «несладкий», а не обязательно «острый»; для остроты используйте spicy или mild. Разыграйте диалог ниже, меняя блюдо и напиток, затем проверьте себя в заданиях.',
     items: [
       entry('table-for-two', 'a table for two', 'столик на двоих', 'Could we have a table for two, please?', 'Можно нам столик на двоих, пожалуйста?', 'For two указывает число гостей, а не число столов. Для времени добавьте at: a table for two at seven. Could we have…? смягчает просьбу.', 'A table ___ two, please. — Столик на двоих, пожалуйста.', 'for'),
@@ -189,7 +192,7 @@ export const expressionTopics: ExpressionTopic[] = [
         tokens: ['two?', 'table', 'we', 'for', 'Could', 'a', 'have'], answer: 'Could we have a table for two?',
         explanation: 'Could + подлежащее + have без to. A table for two — один столик для двух человек.' },
     ] },
-  { id: 'restaurant-requests', chapter: 'en-14', title: 'Просьбы, состав блюд и разговорные идиомы',
+  { id: 'restaurant-requests', chapter: 'en-14', practiceId: 'en-14-expressions', title: 'Просьбы, состав блюд и разговорные идиомы',
     body: 'Для вежливой просьбы подойдёт Could you + глагол без to. О предпочтении и аллергии говорят по-разному: not my cup of tea значит «не по вкусу», а I am allergic to… прямо сообщает об аллергии. Vegetarian не равно vegan: вегетарианское блюдо может содержать молоко или яйца. Название блюда или пометка vegan не заменяют уточнения конкретного ингредиента. Dig in и идиомы ниже — необязательное разговорное дополнение; их наличие здесь не означает, что вся эта лексика входит в официальный список A2. Сначала отработайте нейтральные просьбы.',
     items: [
       entry('help-yourself', 'help yourself', 'угощайтесь; берите сами', 'There is bread on the table. Help yourself to some.', 'На столе есть хлеб. Угощайтесь.', 'Приглашение самостоятельно взять еду: help yourself to something. Обращаясь к нескольким людям, скажите help yourselves. Здесь help не означает помощь в выполнении работы.', 'Help yourself ___ some bread. — Угощайтесь хлебом; добавьте предлог.', 'to'),
@@ -223,7 +226,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Он заказал только газированную воду.', 'Он взял на себя слишком сложную задачу.', 'Он попросил раздельный счёт.'], answer: 'Он взял на себя слишком сложную задачу.',
         explanation: 'Идиома означает взять больше работы, чем можешь осилить. Bit и could — формы прошлого времени, соответствующие рассказу о принятом обязательстве.' },
     ] },
-  { id: 'household-routine', chapter: 'en-04', title: 'Бытовые дела: привычки и порядок',
+  { id: 'household-routine', chapter: 'en-04', practiceId: 'en-04-expressions', title: 'Бытовые дела: привычки и порядок',
     body: 'Дополнительная практика A2 к теме привычек: I do the laundry on Saturdays — регулярная стирка; I am doing the laundry now — процесс сейчас. Housework означает работу по дому, а homework — домашнее задание; оба слова в этих значениях неисчисляемые. Отдельные обязанности можно считать: a chore, two chores. Do the laundry относится к белью, do the washing-up — к посуде. У put away и hang up местоимение ставится между частями: put it away, hang them up. Запоминайте бытовые действия вместе с предметами: sweep the floor, rinse a cloth, iron a shirt.',
     items: [
       entry('do-laundry', 'do the laundry', 'стирать бельё; заниматься стиркой', 'I do the laundry on Saturdays.', 'Я стираю по субботам.', 'Laundry относится к стирке или белью; do the laundry не означает мыть посуду. Также возможно do some laundry. Для посуды используйте do the washing-up или do the dishes.', 'I do the ___ on Saturdays. — Я стираю по субботам; используйте do the laundry.', 'laundry'),
@@ -259,7 +262,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['We often run detergent out of.', 'We often run out detergent.', 'We often run out of detergent.'], answer: 'We often run out of detergent.',
         explanation: 'We run out of something: после цельной конструкции run out of идёт название запаса. С другим подлежащим возможно Detergent often runs out, без of.' },
     ] },
-  { id: 'household-sharing', chapter: 'en-06', title: 'Дома вместе: помощь, просьбы и идиомы',
+  { id: 'household-sharing', chapter: 'en-06', practiceId: 'en-06-expressions', title: 'Дома вместе: помощь, просьбы и идиомы',
     body: 'Дополнительная практика к Present Continuous: I usually clean on Sundays описывает привычку, а I am cleaning now — действие сейчас. В общем доме полезны просьбы о помощи и договорённости: take turns doing something — делать что-то по очереди. Turn it down просит уменьшить громкость, turn it off — выключить. Разговорные идиомы ниже — необязательное расширение словаря, а не список обязательной лексики A1. Give someone a hand означает помочь; pull your weight — выполнять свою долю работы. При обсуждении обязанностей нейтральное Let us share the chores часто мягче, чем упрёк You are not pulling your weight.',
     items: [
       entry('take-turns', 'take turns', 'делать что-либо по очереди', 'We take turns cleaning the kitchen.', 'Мы по очереди убираем кухню.', 'После take turns можно использовать -ing: take turns cleaning; также встречается take turns to clean. Речь о чередовании участников, а не об одновременной уборке.', 'We take ___ cleaning the kitchen. — Мы убираем кухню по очереди; используйте take turns.', 'turns'),
@@ -295,7 +298,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Постройте для себя отдельный дом.', 'Выполните домашнее задание хозяина.', 'Устраивайтесь удобно, чувствуйте себя как дома.'], answer: 'Устраивайтесь удобно, чувствуйте себя как дома.',
         explanation: 'Это дружелюбное приглашение расслабиться в гостях. Оно не означает строительство дома или передачу жилья в собственность.' },
     ] },
-  { id: 'study-deadlines', chapter: 'en-15', title: 'Учёба: задания, сроки и переносы',
+  { id: 'study-deadlines', chapter: 'en-15', practiceId: 'en-15-expressions', title: 'Учёба: задания, сроки и переносы',
     body: 'Практика B1: сдайте assignment (задание), уточните срок и составьте план повторения. Coursework — работы в течение курса, обычно неисчисляемое слово; отдельную работу можно назвать an assignment. Syllabus описывает программу курса, worksheet содержит задания, handout — раздаточный материал. В британском английском revise for an exam — повторять материал перед экзаменом; в американском обычно study for an exam или review your notes. Другое значение revise — перерабатывать текст. By Friday задаёт крайний срок, until Friday — продолжительность: Hand it in by Friday; I will be away until Friday. Put off требует -ing, если дальше стоит действие: put off writing, не put off to write. После предлога в set aside time for также подходит -ing: for revising.',
     items: [
       entry('hand-in', 'hand in', 'сдавать работу на проверку', 'Please hand your assignment in by Friday.', 'Пожалуйста, сдайте задание не позднее пятницы.', 'Hand in разделяется: hand in the assignment / hand the assignment in, но hand it in. Submit — более официальный вариант. By Friday — не позднее пятницы; при необходимости уточните время.', 'The assignment is ready. Hand ___ in. — Задание готово. Сдайте его; замените assignment местоимением.', 'it'),
@@ -331,7 +334,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Повторяет изученный материал перед экзаменом.', 'Переносит экзамен на новую дату.', 'Пишет протокол рабочего совещания.'], answer: 'Повторяет изученный материал перед экзаменом.',
         explanation: 'Revise for an exam в британском английском — повторять материал. Не путайте с другим значением revise: перерабатывать текст или план.' },
     ] },
-  { id: 'team-workload', chapter: 'en-17', title: 'Команда: нагрузка, результат и первые шаги',
+  { id: 'team-workload', chapter: 'en-17', practiceId: 'en-17-expressions', title: 'Команда: нагрузка, результат и первые шаги',
     body: 'Практика B1 к длительности и результату: We have been working on the assignment for two hours выделяет процесс, We have submitted it — готовый результат. Процесс не гарантирует завершения. For two hours — длительность, since nine — начальная точка. Agenda — повестка до встречи, minutes — протокол сказанного и решённого; это слово во множественном числе, а не продолжительность встречи. Attend a workshop употребляется без to, collaborate with someone — с with, delegate a task to someone — с to. Британское prioritise соответствует американскому prioritize. После get down to действие принимает -ing, потому что to здесь предлог. Идиомы learn the ropes, get the ball rolling и back to the drawing board — необязательное разговорное дополнение; для официального сообщения есть нейтральные start и rethink the plan.',
     items: [
       entry('work-on', 'work on', 'работать над чем-либо', 'We have been working on the assignment for two hours.', 'Мы работаем над заданием уже два часа.', 'Work on + задача: work on the assignment / work on it. Present Perfect Continuous подчёркивает процесс до настоящего момента; из этой фразы не следует, что задание закончено.', 'We have been working ___ the assignment for two hours. — Мы работаем над заданием уже два часа.', 'on'),
@@ -367,7 +370,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Вернуться к разработке решения.', 'Считать работу успешно завершённой.', 'Обязательно купить доску для рисования.'], answer: 'Вернуться к разработке решения.',
         explanation: 'В данном контексте идиома означает заново продумать план после неудачной попытки. Буквальная доска для рисования не требуется.' },
     ] },
-  { id: 'leisure-invitations', chapter: 'en-13', title: 'Досуг: опыт, приглашения и компания',
+  { id: 'leisure-invitations', chapter: 'en-13', practiceId: 'en-13-expressions', title: 'Досуг: опыт, приглашения и компания',
     body: 'Дополнительная разговорная практика A2–B1: спросите об опыте, выберите занятие и пригласите друга. Have you ever been to a festival? спрашивает об опыте до настоящего момента; I went to one last summer называет законченное время и использует Past Simple. Leisure — свободное от обязанностей время, обычно без a; an outing — отдельная совместная прогулка или короткая поездка ради отдыха. A hike — пеший поход, a stroll — неторопливая прогулка. Exhibition — выставка, performance — представление, rehearsal — репетиция. Venue называет место проведения. An interval в британском театре — антракт; в американском обычно an intermission. После feel like и be up for действие выражается формой -ing. В look forward to слово to — предлог: to seeing, не to see. Неформальные hang out и be up for уместны среди знакомых; нейтральное приглашение — Would you like to join us?',
     items: [
       entry('meet-up', 'meet up', 'встретиться; собраться вместе', 'Let us meet up outside the venue at six.', 'Давай встретимся у входа на площадку в шесть.', 'Meet up — встретиться, часто по договорённости; meet up with someone уточняет, с кем. Местоимение стоит после with: meet up with them. Для времени используйте at six, для дня — on Saturday.', 'Let us meet ___ outside the venue at six. — Давай встретимся у входа на площадку в шесть; используйте meet up.', 'up'),
@@ -403,7 +406,7 @@ export const expressionTopics: ExpressionTopic[] = [
         tokens: ['you.', 'to', 'looking', 'I', 'seeing', 'forward', 'am'], answer: 'I am looking forward to seeing you.',
         explanation: 'To в look forward to — предлог, поэтому seeing, не see. Am looking forward описывает приятное ожидание будущей встречи.' },
     ] },
-  { id: 'leisure-plans', chapter: 'en-27', title: 'Встречи: отмена, перенос и запасной план',
+  { id: 'leisure-plans', chapter: 'en-27', practiceId: 'en-27-expressions', title: 'Встречи: отмена, перенос и запасной план',
     body: 'Дополнение к разговору об условиях: We will go for a hike unless it rains означает, что дождь — исключение из основного плана. Unless здесь = if it does not; после unless о будущем обычно Present Simple, не will. Take a jacket in case it gets cold объясняет, зачем подготовиться заранее, а не обещает похолодание. Cancel / call off — отменить событие; postpone — перенести на более позднее время. Само call off не сообщает новой даты. Decline an invitation — отклонить приглашение: другой смысл decline описывает снижение показателя. Accept an invitation — принять приглашение. Host — принимающая сторона, acquaintance — знакомый, не обязательно близкий друг. Take a rain check, play it by ear и the more the merrier — необязательные разговорные идиомы. После них полезно уточнить реальную договорённость: кто, где и когда встречается. Это практика значений и регистра, а не официальный список слов уровня B2.',
     items: [
       entry('call-off-event', 'call off', 'отменять запланированное событие', 'The venue is closed, so we have called the gathering off.', 'Место проведения закрыто, поэтому мы отменили встречу.', 'Call off разделяется: call off the gathering / call the gathering off, но call it off. Это отмена; postpone until Sunday прямо говорит о переносе на воскресенье. Call off само по себе не задаёт новой даты.', 'The gathering is cancelled. We called ___ off. — Встреча отменена. Замените gathering местоимением.', 'it'),
@@ -439,7 +442,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Встретиться сегодня, но только в дождь.', 'Вернуться к приглашению позже; новая дата пока не согласована.', 'Отменить мероприятие для всех гостей.'], answer: 'Вернуться к приглашению позже; новая дата пока не согласована.',
         explanation: 'Take a rain check — отложить принятие приглашения до другого раза. Это не прогноз погоды, не отмена всего события и не подтверждение конкретной новой даты.' },
     ] },
-  { id: 'health-symptom-story', chapter: 'en-12', title: 'Самочувствие: симптомы, начало и восстановление',
+  { id: 'health-symptom-story', chapter: 'en-12', practiceId: 'en-12-expressions', title: 'Самочувствие: симптомы, начало и восстановление',
     body: 'Дополнительная практика A2–B1: опишите ощущение и расскажите, когда оно появилось. While I was walking home, I started to feel dizzy: was walking задаёт фон, started — событие на этом фоне. Для уже закончившегося недомогания можно сказать I had a cold last week. A cold — простуда, а cold без артикля в I feel cold — ощущение холода. Ache — ноющая боль; a rash — сыпь; nausea — тошнота, обычно без a. Sore описывает болезненность участка тела: a sore throat; painful шире обозначает то, что причиняет боль. Dizzy, itchy, swollen и tired называют разные ощущения или признаки, а не взаимозаменяемые диагнозы. В британской речи feel sick часто означает тошноту; в американской может обозначать недомогание вообще, поэтому уточняйте, что именно чувствуете. On the mend — необязательная разговорная идиома о выздоровлении, не обещание полного восстановления. Уже знакомое under the weather разбирается в справочнике разговорных идиом; здесь оно не добавляется повторно.',
     items: [
       entry('have-sore-throat', 'have a sore throat', 'испытывать боль в горле', 'I had a sore throat yesterday.', 'Вчера у меня болело горло.', 'Говорим have a sore throat, с артиклем a. Sore здесь прилагательное: throat называет часть тела. Другой вариант — My throat hurts; не путайте его с I am hurt throat.', 'I have a ___ throat. — У меня болит горло; используйте have a sore throat.', 'sore'),
@@ -475,7 +478,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Он уже совсем не устаёт.', 'Он ремонтирует медицинский прибор.', 'Ему становится лучше, хотя усталость ещё есть.'], answer: 'Ему становится лучше, хотя усталость ещё есть.',
         explanation: 'On the mend описывает процесс выздоровления. Still tired прямо показывает, что усталость ещё сохраняется; полного восстановления фраза не обещает.' },
     ] },
-  { id: 'health-appointment-talk', chapter: 'en-18', title: 'На приёме: запись, осмотр и направление',
+  { id: 'health-appointment-talk', chapter: 'en-18', practiceId: 'en-18-expressions', title: 'На приёме: запись, осмотр и направление',
     body: 'Дополнение B1 к пассиву: My temperature was taken by a nurse — температуру измерила медсестра; by называет исполнителя, with a thermometer — инструмент. В форме was referred to a specialist время задаёт was, а referred — причастие с удвоенной r. Само направление не означает, что приём уже назначен: отдельно уточняйте appointment. Patient — пациент, а не название болезни; prescription — рецепт на лекарство, не кулинарный recipe. Pharmacy — аптека; leaflet — информационный листок, в упаковке лекарства часто листок-вкладыш; capsule — лекарственная форма. A check-up — осмотр общего состояния здоровья, не обязательно лечение конкретной жалобы; в американском написании встречается checkup, которое используется в филлворде. Have a check-up не равно check up on someone — проверить, как кто-то справляется или что делает. Be off sick обычно описывает отсутствие на работе из-за болезни; back on your feet в контексте болезни означает восстановление, а не только буквальное положение стоя. Нейтральная замена идиомы — well again.',
     items: [
       entry('make-appointment', 'make an appointment', 'записаться на приём; договориться о встрече', 'I would like to make an appointment with a doctor.', 'Я хотел бы записаться на приём к врачу.', 'Make an appointment with someone — договориться о приёме у кого-либо. Book an appointment — обычная альтернатива. Это не attend an appointment (прийти на уже назначенный приём). Вопрос Do I need a referral? отдельно уточняет необходимость направления.', 'I would like to make an ___ with a doctor. — Я хотел бы записаться на приём к врачу.', 'appointment'),
@@ -511,7 +514,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Медицинский осмотр общего состояния здоровья.', 'Проверку того, чем занят коллега.', 'Кулинарный рецепт.'], answer: 'Медицинский осмотр общего состояния здоровья.',
         explanation: 'A check-up — медицинский осмотр. Check up on someone — другое выражение, а кулинарный рецепт называется recipe, не prescription.' },
     ] },
-  { id: 'money-account-talk', chapter: 'en-20', title: 'Деньги: счёт, выписка и банковские операции',
+  { id: 'money-account-talk', chapter: 'en-20', practiceId: 'en-20-expressions', title: 'Деньги: счёт, выписка и банковские операции',
     body: 'Практика B1: уточняйте, о каком счёте, платеже или человеке идёт речь. The account that I opened yesterday — счёт, который я открыл вчера; that здесь дополнение, поэтому его можно опустить. The account that charges a monthly fee — счёт, по которому взимается ежемесячная плата; that здесь подлежащее, его нельзя просто убрать. Account в банковском контексте — счёт, а statement — выписка с операциями, не invoice (счёт на оплату) и не receipt (чек). В выписке по вашему банковскому счёту debit обозначает списание, credit — зачисление; в других контекстах credit может означать кредит. Deposit здесь внесение денег на счёт, withdrawal — снятие, transfer — перевод; эти значения не заменяют уже знакомые залог и трансфер. Overdraft — разрешённый банком перерасход по счёту, а не собственные сбережения. Currency — валюта. Instalment — один из регулярных платежей частями; американское написание installment тоже верно. Pay someone back возвращает долг человеку, а не товар продавцу. В примерах учимся уточнять операции, не выбирая конкретный финансовый продукт.',
     items: [
       entry('open-account', 'open an account', 'открыть банковский счёт', 'I opened an account that has no monthly fee.', 'Я открыл счёт без ежемесячной платы.', 'Перед account нужен определитель: an account / my account. В that has no monthly fee слово that — подлежащее придаточного, поэтому его нельзя опустить. Условия в примере относятся только к описанному счёту.', 'I would like to open an ___. — Я хотел бы открыть банковский счёт.', 'account'),
@@ -547,7 +550,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Мия дала деньги; я должен вернуть их Мии.', 'Я дал деньги; Мия должна вернуть их мне.', 'Банк подарил деньги нам обоим.'], answer: 'Мия дала деньги; я должен вернуть их Мии.',
         explanation: 'Lend–lent–lent: Mia lent me money — Мия дала мне взаймы. С другой точки зрения: I borrowed money from Mia. I owe Mia twenty pounds — я должен Мии двадцать фунтов.' },
     ] },
-  { id: 'money-budget-talk', chapter: 'en-21', title: 'Бюджет: накопления, расходы и сожаление о прошлом',
+  { id: 'money-budget-talk', chapter: 'en-21', practiceId: 'en-21-expressions', title: 'Бюджет: накопления, расходы и сожаление о прошлом',
     body: 'Практика B2: обсуждаем вымышленные расходы и прошлые решения. Income — доход, earnings — заработок от работы, savings — накопленные деньги; это не синонимы. Expense — отдельный расход, expenses — расходы в целом. Debt — задолженность, loan — конкретный заём; repayment — его погашение или отдельный платёж. Interest — проценты: их могут начислять по сбережениям или взимать по займу. Affordable оценивает доступность по цене относительно возможностей человека. I wish I had saved more last month — сожаление о прошлом: wish + Past Perfect, не реальный план. If I had saved more, I would not have needed a loan — нереальное прошлое условие и результат. В I should have checked the fee после have нужно причастие checked. Live within your means — жить по средствам; make ends meet — иметь достаточно денег на необходимое, часто с трудом. Это не обещание богатства. Save for a rainy day — откладывать на непредвиденные нужды, а не на дождливую погоду. Идиомы даны с нейтральными заменами и не объявляются официальным списком уровня B2. Уже знакомое set aside не добавляется повторно.',
     items: [
       entry('live-within-means', 'live within your means', 'жить по средствам', 'I want to live within my means, so I am reviewing my expenses.', 'Я хочу жить по средствам, поэтому пересматриваю свои расходы.', 'Means здесь — имеющиеся финансовые средства; форма множественного числа сохраняется: my means. Нейтрально: spend no more than you can afford. Live beyond your means, наоборот, — тратить больше своих возможностей.', 'I want to live ___ my means. — Я хочу жить по средствам; используйте live within your means.', 'within'),
@@ -583,7 +586,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Чтобы иметь запас на непредвиденные расходы.', 'Только чтобы купить дождевик к прогнозируемому дождю.', 'Чтобы обязательно потратить все накопления сегодня.'], answer: 'Чтобы иметь запас на непредвиденные расходы.',
         explanation: 'Rainy day — переносное обозначение возможного трудного периода или неожиданной потребности в деньгах. Фраза не задаёт точную сумму и не связана с прогнозом погоды.' },
     ] },
-  { id: 'news-source-questions', chapter: 'en-22', title: 'Новости: уточняем сообщение и источник',
+  { id: 'news-source-questions', chapter: 'en-22', practiceId: 'en-22-expressions', title: 'Новости: уточняем сообщение и источник',
     body: 'Практика B2: задаём точные вопросы о вымышленной новости. Newsroom — редакция новостей; correspondent готовит сообщения с места или по своей теме, columnist ведёт постоянную колонку. Bulletin — краткий выпуск новостей, coverage — освещение событий, editorial — редакционная статья с позицией издания. News грамматически единственное: the news is, хотя слово оканчивается на s. Information неисчисляемое: some information, не an information. Quotation — цитата, testimony — свидетельские показания; сама цитата ещё не доказывает верность сказанного. Rumour (амер. rumor) — слух, allegation — пока не доказанное утверждение о нарушении. Они не обязательно ложны. Rebuttal оспаривает чужое утверждение; retraction отзывает ранее сделанное утверждение. В Who wrote the bulletin? who — подлежащее, did не требуется. В Who did the correspondent interview? who — дополнение. Косвенный вопрос сохраняет порядок утверждения: Do you know where the quotation came from? Find out — выяснить сведения; hear from someone — получить сообщение от человека, а hear about something — услышать о событии. By word of mouth описывает устную передачу, но не гарантирует точность.',
     items: [
       entry('find-out', 'find out', 'выяснить; узнать сведения', 'Let us find out who wrote the bulletin.', 'Давайте выясним, кто написал выпуск новостей.', 'Find out относится к получению сведений; find без out может означать найти предмет. После find out who/where используйте порядок утверждения: find out where it came from.', 'Let us find ___ who wrote it. — Давайте выясним, кто это написал; используйте find out.', 'out'),
@@ -619,7 +622,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['is', 'are', 'be'], answer: 'is',
         explanation: 'News в этом значении — неисчисляемое существительное с согласованием единственного числа: the news is. Конечная s не делает его множественным.' },
     ] },
-  { id: 'news-certainty', chapter: 'en-25', title: 'Источники: слух, проверка и осторожный вывод',
+  { id: 'news-certainty', chapter: 'en-25', practiceId: 'en-25-expressions', title: 'Источники: слух, проверка и осторожный вывод',
     body: 'Практика B2: отделяем сообщение от доказательства и собственной оценки. Verification — проверка достоверности; credibility — степень доверия к источнику, не гарантия истины. Byline называет автора статьи, но сама по себе не подтверждает её содержание. Hoax — намеренный обман, unverified — лишь непроверенный: это разные оценки. Authentic описывает подлинность предмета или документа; подлинный снимок может сопровождаться misleading — вводящей в заблуждение — подписью. Distort — исказить смысл или факты. Factual опирается на факты, impartial не отдаёт предпочтения стороне, balanced учитывает разные стороны; эти слова не взаимозаменяемы. Plausible — правдоподобный, не proven — доказанный. According to называет источник, as far as I know ограничивает утверждение имеющимися сведениями; эти конструкции уже введены в главе. The bulletin might have referred to last Saturday — возможное объяснение прошлого: might have + V3. Hear through the grapevine описывает косвенный путь новости, а не её истинность. Take it with a pinch of salt предлагает отнестись скептически, не объявляет сообщение заведомой ложью. Read between the lines — понять подразумеваемое; такой вывод нельзя выдавать за прямую цитату. Разговорные идиомы ниже даны с нейтральными заменами как расширение темы, а не официальный список CEFR.',
     items: [
       entry('hear-grapevine', 'hear through the grapevine', 'услышать по неофициальным каналам; узнать через знакомых', 'I heard through the grapevine that the gallery might close early.', 'Я услышал через знакомых, что галерея, возможно, закроется раньше.', 'Разговорная идиома о новости, прошедшей через других людей. Возможен вариант on the grapevine. Нейтрально: hear informally from other people. Выражение не доказывает, что новость ложная.', 'I heard it through the ___. — Я узнал об этом через знакомых; закончите идиому.', 'grapevine'),
@@ -657,7 +660,7 @@ export const expressionTopics: ExpressionTopic[] = [
     ] },
   {
     "id": "intro-names",
-    "chapter": "en-01",
+    "chapter": "en-01", practiceId: 'en-01-expressions',
     "title": "Знакомство: имя, буквы и произношение",
     "body": "Дополнительная практика к главе о чтении: сначала представьтесь, затем уточните написание и произношение имени. Forename — личное имя, не surname — фамилия; в анкетах встречается также given name. Порядок частей имени зависит от традиции, поэтому не определяйте фамилию только по её месту. Nickname — неофициальное имя или прозвище; оно не обязательно сокращение. Initials — инициалы: первые буквы частей имени, например A. B. для Anna Brown. Greeting — приветствие, introduction здесь — представление при знакомстве, salutation — более формальное слово для приветственного обращения, особенно в письме. Spelling сообщает буквы, pronunciation — звучание слова: How do you spell it? и How do you pronounce it? запрашивают разную информацию. Intonation — движение тона в речи, fluency — её беглость; беглость не означает отсутствие любого акцента. Speaker — говорящий, listener — слушатель; здесь speaker не обозначает динамик. Introduce myself — представиться самому, introduce yourself — предложить собеседнику представиться. Nice to meet you обычно говорят при первом знакомстве; Nice to see you again — при повторной встрече. On first-name terms — необязательное разговорное расширение: люди достаточно знакомы, чтобы обращаться по имени. Это не обязательная лексика стартового уровня и не утверждение о близкой дружбе.",
     "items": [
@@ -832,7 +835,7 @@ export const expressionTopics: ExpressionTopic[] = [
   },
   {
     "id": "intro-conversation",
-    "chapter": "en-02",
+    "chapter": "en-02", practiceId: 'en-02-expressions',
     "title": "Общение: найти общее и продолжить знакомство",
     "body": "Дополнительная практика к главе о be и местоимениях: I am a newcomer, she is my classmate, they are sociable. Newcomer — новичок в группе или месте, classmate — человек, с которым учатся в одном классе или группе. Neighbour (амер. neighbor) — сосед, penfriend — друг по переписке, friendship — дружба. Handshake — рукопожатие; это один из способов приветствия, не обязательный при каждом знакомстве. Conversation — беседа; small talk — лёгкий разговор на общие темы. Courtesy — вежливость, обычно неисчисляемое слово в этом значении. Outgoing и sociable описывают общительность, chatty — разговорчивость в неформальной речи. Reserved — сдержанный: такой человек не обязательно недружелюбен. Для занятия или профессии используйте a/an: I am a designer. Вопрос What do you do? при знакомстве обычно о работе или основном занятии; What are you doing? — о действии сейчас. Are you a student? строится с be без do. Get to know someone — узнавать человека постепенно, не просто впервые встретить. Have something in common — иметь общую черту или интерес, не обязательно соглашаться во всём. Keep in touch with someone — поддерживать связь. Ring a bell и hit it off — необязательные разговорные идиомы; начинайте с нейтральных замен sound familiar и like each other immediately. Это расширение темы A2/B1, а не обязательный список слов A1.",
     "items": [
@@ -1004,7 +1007,7 @@ export const expressionTopics: ExpressionTopic[] = [
       }
     ]
   },
-  { id: 'housing-moving', chapter: 'en-03', title: 'Жильё: выбор, переезд и чувство дома',
+  { id: 'housing-moving', chapter: 'en-03', practiceId: 'en-03-expressions', title: 'Жильё: выбор, переезд и чувство дома',
     body: 'Дополнительная тема к артиклям и существительным. Flat в британском английском — квартира, а не только прилагательное «ровный»; apartment — квартира, особенно в американском английском. Studio здесь — квартира-студия с общей жилой и спальной зоной, не студия звукозаписи. Bungalow обычно означает одноэтажный жилой дом, cottage — небольшой загородный дом, building — любое здание, не обязательно жилое. Property встречается в объявлениях о недвижимости: a property — отдельный объект. Lodger снимает комнату в чужом доме; landlord сдаёт жильё, tenant его арендует. Lease — договор аренды, tenancy — сама аренда жилья или срок проживания по найму, rental здесь — съёмное жильё. Unfurnished означает «без мебели»; конкретную комплектацию уточняют отдельно. Термины аренды здесь объясняют язык объявления, а не устанавливают юридические права. Вводим новое жильё с a/an: a flat, an apartment, an unfurnished studio; выбор зависит от ближайшего звука. При повторном упоминании: I found a flat. The flat is small. После my артикль не нужен: my flat. Move in означает начать жить в новом месте, move out — выехать из прежнего; с названным жильём: move into a flat и move out of a flat. Settle in — привыкнуть к новому месту, что не всегда происходит в день переезда. Feel at home описывает ощущение уюта; знакомое make yourself at home — приглашение гостю чувствовать себя свободно. A roof over your head значит место для жизни, не обязательно собственное или роскошное. Термины аренды и идиомы — необязательное расширение; сначала освоите названия жилья и артикли.',
     items: [
       entry('look-for', 'look for', 'искать', 'We are looking for an unfurnished flat.', 'Мы ищем квартиру без мебели.', 'Look for описывает поиск, а find — его результат. Look for не разделяется: look for it. После for может стоять существительное с подходящим артиклем.', 'We are looking ___ a flat. — Мы ищем квартиру; впишите предлог.', 'for'),
@@ -1038,7 +1041,7 @@ export const expressionTopics: ExpressionTopic[] = [
         tokens: ['Friday.', 'into', 'We', 'on', 'flat', 'a', 'are', 'moving'], answer: 'We are moving into a flat on Friday.',
         explanation: 'Перед названным жильём используем move into a flat. Вариант без названия: move in on Friday. On ставится перед днём недели.' },
     ] },
-  { id: 'housing-location', chapter: 'en-05', title: 'Дом и район: расположение и ориентиры',
+  { id: 'housing-location', chapter: 'en-05', practiceId: 'en-05-expressions', title: 'Дом и район: расположение и ориентиры',
     body: 'Сначала сообщите, что есть в доме: There is an attic. There are two rooms. Затем уточните расположение известного объекта: The attic is upstairs. Attic — чердак под крышей, basement — подвал или подвальный этаж; downstairs значит «внизу, на нижнем этаже» и не обязательно обозначает подвал. Hallway — прихожая или внутренний коридор; driveway — частная подъездная дорожка к дому, не тротуар. Upstairs и downstairs здесь наречия места и направления: The bedroom is upstairs. Go downstairs. Не нужно to перед upstairs или downstairs. Pavement в британском английском — тротуар, в американском обычно sidewalk; американское pavement может обозначать твёрдое дорожное покрытие. Crossroads — перекрёсток, форма сохраняется в a crossroads и two crossroads. Underpass — проход или проезд под дорогой; alley — узкий переулок или проход между зданиями. Suburb — пригород или окраинный район, neighbourhood — район и ближайшие окрестности; американское написание neighborhood тоже нормативно. Across from означает «напротив», next door to — в соседнем помещении или доме, around the corner — за углом; эти ориентиры не взаимозаменяемы. В вопросе о наличии: Is there a shop nearby?, а не Does there have…? Within walking distance означает расстояние, которое удобно пройти пешком, без гарантии точного числа минут. Get your bearings — сориентироваться; a stone’s throw from — совсем близко от. Для точного маршрута уточните расстояние или время, а не полагайтесь только на идиому. Это необязательное лексическое расширение к there is/are и предлогам; сначала освойте простое описание комнаты.',
     items: [
       entry('across-from', 'across from', 'напротив; на другой стороне от', 'The pharmacy is across from our building.', 'Аптека находится напротив нашего здания.', 'Across from задаёт расположение напротив; близкий вариант — opposite. Across the road from уточняет, что объекты разделяет дорога.', 'The pharmacy is across ___ our building. — Аптека напротив нашего здания; впишите предлог.', 'from'),
@@ -1072,7 +1075,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['До парка ровно сто метров.', 'Чтобы найти парк, нужно бросить камень.', 'Парк совсем близко; точное расстояние не названо.'], answer: 'Парк совсем близко; точное расстояние не названо.',
         explanation: 'A stone’s throw — образное выражение о малом расстоянии, а не измерение. Если нужна точность, уточните время ходьбы или расстояние.' },
     ] },
-  { id: 'story-past', chapter: 'en-08', title: 'Истории и впечатления: рассказ о прошлом',
+  { id: 'story-past', chapter: 'en-08', practiceId: 'en-08-expressions', title: 'Истории и впечатления: рассказ о прошлом',
     body: 'Сначала назовите законченный момент: Last Saturday I visited my hometown. Затем сообщите события по порядку в Past Simple. Hometown — родной город, childhood — детство; memory здесь — отдельное воспоминание, поэтому a memory и memories, хотя memory также означает способность помнить. Souvenir — памятная вещь из поездки, adventure — приключение, coincidence — совпадение. Stranger — незнакомый человек, не обязательно иностранец; encounter — встреча, часто случайная. Mishap — небольшая неприятность: забытый билет может быть a mishap, но серьёзную трагедию так обычно не называют. Memorable означает запоминающийся, не обязательно приятный. Astonished — изумлённый, disappointed — разочарованный; I was disappointed описывает чувство, the ending was disappointing — то, что его вызвало. У grow формы grow–grew–grown: I grew up here, но Did you grow up here? и I did not grow up here. После did нужна начальная форма. At first вводит начальное впечатление, которое затем изменилось; first просто начинает последовательность. In the end сообщает итог, а at the end of the day — время в конце дня в буквальном контексте. By chance означает случайную встречу или событие. Turn out здесь описывает обнаружившийся результат: The stranger turned out to be our guide. Для воспоминаний о приятном прошлом можно сказать a trip down memory lane; это необязательная идиома, а не физическая поездка по улице. Сначала освойте простую цепочку действий и вопросы с did; новые слова и идиома расширяют базовый материал главы.',
     items: [
       entry('grow-up', 'grow up', 'вырасти; провести детство', 'I grew up in a small town near the lake.', 'Я вырос в небольшом городе у озера.', 'В рассказе о детстве: grow–grew–grown. После did возвращается grow: Where did you grow up? Вырасти здесь не значит просто стать выше.', 'I ___ up near the lake. — Я вырос у озера; поставьте grow в Past Simple.', 'grew'),
@@ -1106,7 +1109,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['disappointed', 'disappointing', 'disappoint'], answer: 'disappointed',
         explanation: 'Disappointed описывает того, кто испытывает разочарование; disappointing — то, что разочаровывает. I was disappointed, но the ending was disappointing.' },
     ] },
-  { id: 'story-main-point', chapter: 'en-28', title: 'Истории и впечатления: выделить главное',
+  { id: 'story-main-point', chapter: 'en-28', practiceId: 'en-28-expressions', title: 'Истории и впечатления: выделить главное',
     body: 'Anecdote — короткий рассказ о случае из жизни, часто забавном или интересном; это не обязательно анекдот с придуманной шуткой. Narrator — тот, кто рассказывает, не обязательно автор или участник. Flashback возвращает повествование к более ранним событиям; это здесь приём рассказа, а не медицинский термин. Suspense — напряжённое ожидание того, что произойдёт; climax — кульминация, anticlimax — разочаровывающая развязка или спад после сильного ожидания, а не просто любой конец. Highlight — самый яркий момент; takeaway здесь — главный вывод из рассказа, не еда навынос. Recollection означает воспоминание или припоминание, recap — краткое повторение главного. Incident — отдельное происшествие, часто неприятное; occasion — определённый случай или событие: on that occasion. Не переводите русское «случай» всегда одним словом. Чтобы исправить имя участника, выделите его: It was Nina who found the photo. Чтобы назвать неожиданную деталь: What surprised me was the date. В What surprised me нет вопросительной перестановки. Для подтверждения действия: I did see the photo — после усилительного did нужна начальная форма see, не saw. Only Nina saw it значит, что видела только Нина; Nina saw only the photo ограничивает увиденный предмет. To cut a long story short вводит сокращённый итог, get to the point — переход к сути, sum up — краткое обобщение; с местоимением sum it up. Прямое Get to the point! может звучать нетерпеливо, поэтому для себя лучше Let me get to the point, а для собеседника — Could you tell me the main point? The turning point — событие, изменившее ход истории, и оно не всегда совпадает с climax или highlight. Believe it or not вводит удивительный факт, но не доказывает его истинность. Out of the blue подчёркивает неожиданность события; by chance — его случайность. Эти выражения помогают связать рассказ, но не заменяют точные факты.',
     items: [
       entry('cut-story-short', 'to cut a long story short', 'короче говоря; если опустить подробности', 'To cut a long story short, we found the owner of the photo.', 'Короче говоря, мы нашли владельца фотографии.', 'Разговорный способ перейти к сокращённому итогу. Нейтрально: in brief. Американский вариант to make a long story short тоже употребляется; здесь тренируем вариант с cut.', 'To ___ a long story short, we found the owner. — Короче говоря, мы нашли владельца; впишите глагол в одном из двух изученных вариантов.', 'cut', 'make'),
@@ -1140,6 +1143,7 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['Главный вывод из рассказа.', 'Заказ еды навынос.', 'Имя каждого участника по порядку.'], answer: 'Главный вывод из рассказа.',
         explanation: 'Здесь takeaway — основная мысль, которую вы извлекли. Значение «еда навынос» существует отдельно, но не подходит к вопросу об итогах рассказа.' },
     ] },
+  ...weatherTopics,
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
 export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({
@@ -1149,25 +1153,27 @@ export const expressionReferences: BookReference[] = expressionTopics.map(topic 
 }));
 export function withExpressions(chapters: BookChapter[]): BookChapter[] {
   return chapters.map(chapter => {
-    const topic = expressionTopics.find(item => item.chapter === chapter.id);
-    if (!topic) return chapter;
-    const sectionId = `${chapter.id}-${topic.id}`;
-    const rolePlay = topic.rolePlay ? {
-      id: `${sectionId}-roleplay`, title: topic.rolePlay.title,
-      body: topic.rolePlay.task, examples: topic.rolePlay.dialogue,
-    } : undefined;
-    return { ...chapter,
-      sections: [...chapter.sections, { id: sectionId, title: topic.title, body: topic.body,
-        table: { headers: ['Выражение', 'Значение', 'Употребление'], rows: topic.items.map(item => [item.text, item.ru, item.note]) },
-        examples: topic.items.map(item => item.example),
-      }, ...(rolePlay ? [rolePlay] : [])],
-      practice: [...(chapter.practice ?? []), { id: `${chapter.id}-expressions`, title: 'Фразы в контексте', kind: 'training',
-        description: 'В пропусках вписывайте только нужное слово. В ситуативных заданиях выберите подходящую реплику или соберите предложение. После ответа прочитайте пояснение.',
-        chapterIds: [chapter.id], questions: [...topic.items.map(item => ({
-          id: `${item.id}-practice`, type: 'input' as const, prompt: item.prompt, answers: item.answers,
-          explanation: item.note, sectionIds: [sectionId], hint: 'Напишите только слово, заменяющее пропуск ___.',
-        })), ...(topic.situations ?? []).map(question => ({ ...question, sectionIds: rolePlay ? [sectionId, rolePlay.id] : [sectionId] }))],
-      }],
-    };
+    const topics = expressionTopics.filter(item => item.chapter === chapter.id);
+    return topics.reduce<BookChapter>((current, topic) => {
+      const sectionId = `${chapter.id}-${topic.id}`;
+      const rolePlay = topic.rolePlay ? {
+        id: `${sectionId}-roleplay`, title: topic.rolePlay.title,
+        body: topic.rolePlay.task, examples: topic.rolePlay.dialogue,
+      } : undefined;
+      return { ...current,
+        sections: [...current.sections, { id: sectionId, title: topic.title, body: topic.body,
+          table: { headers: ['Выражение', 'Значение', 'Употребление'], rows: topic.items.map(item => [item.text, item.ru, item.note]) },
+          examples: topic.items.map(item => item.example),
+        }, ...(rolePlay ? [rolePlay] : [])],
+        practice: [...(current.practice ?? []), { id: topic.practiceId ?? `${sectionId}-expressions`,
+          title: topic.practiceId ? 'Фразы в контексте' : `Фразы: ${topic.title}`, kind: 'training',
+          description: 'В пропусках вписывайте только нужное слово. В ситуативных заданиях выберите подходящую реплику или соберите предложение. После ответа прочитайте пояснение.',
+          chapterIds: [chapter.id], questions: [...topic.items.map(item => ({
+            id: `${item.id}-practice`, type: 'input' as const, prompt: item.prompt, answers: item.answers,
+            explanation: item.note, sectionIds: [sectionId], hint: 'Напишите только слово, заменяющее пропуск ___.',
+          })), ...(topic.situations ?? []).map(question => ({ ...question, sectionIds: rolePlay ? [sectionId, rolePlay.id] : [sectionId] }))],
+        }],
+      };
+    }, chapter);
   });
 }

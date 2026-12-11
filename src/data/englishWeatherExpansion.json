@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "weather26-drizzle",
+      "text": "drizzle",
+      "ru": "морось; мелкий дождь",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-downpour",
+      "text": "downpour",
+      "ru": "сильный ливень",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-shower",
+      "text": "shower",
+      "ru": "кратковременный дождь; ливневый дождь",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-breeze",
+      "text": "breeze",
+      "ru": "лёгкий ветер; бриз",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-gust",
+      "text": "gust",
+      "ru": "порыв ветра",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-lightning",
+      "text": "lightning",
+      "ru": "молния",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-thunder",
+      "text": "thunder",
+      "ru": "гром",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-frost",
+      "text": "frost",
+      "ru": "мороз; заморозки",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-fog",
+      "text": "fog",
+      "ru": "туман",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-mist",
+      "text": "mist",
+      "ru": "лёгкий туман; дымка",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-hail",
+      "text": "hail",
+      "ru": "град",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-sleet",
+      "text": "sleet",
+      "ru": "мокрый снег; дождь со снегом (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-overcast",
+      "text": "overcast",
+      "ru": "пасмурный; затянутый облаками",
+      "pos": "adjective"
+    },
+    {
+      "id": "weather26-humid",
+      "text": "humid",
+      "ru": "влажный (о воздухе или погоде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "weather26-chilly",
+      "text": "chilly",
+      "ru": "прохладный; зябкий",
+      "pos": "adjective"
+    },
+    {
+      "id": "weather26-slippery",
+      "text": "slippery",
+      "ru": "скользкий",
+      "pos": "adjective"
+    },
+    {
+      "id": "weather26-soaked",
+      "text": "soaked",
+      "ru": "промокший насквозь",
+      "pos": "adjective"
+    },
+    {
+      "id": "weather26-heatwave",
+      "text": "heatwave",
+      "ru": "период сильной жары",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-blizzard",
+      "text": "blizzard",
+      "ru": "сильная метель; снежная буря",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-drought",
+      "text": "drought",
+      "ru": "засуха",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-thaw",
+      "text": "thaw",
+      "ru": "оттепель",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-puddle",
+      "text": "puddle",
+      "ru": "лужа",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-rainbow",
+      "text": "rainbow",
+      "ru": "радуга",
+      "pos": "noun"
+    },
+    {
+      "id": "weather26-shelter",
+      "text": "shelter",
+      "ru": "укрытие от непогоды",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "weather-forecast",
+      "title": "Погода и планы: понять прогноз",
+      "level": "A2",
+      "modules": [
+        {
+          "id": "weather-observations",
+          "title": "Назвать погоду и её изменения",
+          "bookChapters": [
+            11
+          ],
+          "puzzles": [
+            {
+              "id": "weather-rain-wind",
+              "title": "Описать дождь и ветер",
+              "words": [
+                {
+                  "id": "weather-rain-wind-drizzle",
+                  "sense": "weather26-drizzle"
+                },
+                {
+                  "id": "weather-rain-wind-downpour",
+                  "sense": "weather26-downpour"
+                },
+                {
+                  "id": "weather-rain-wind-shower",
+                  "sense": "weather26-shower"
+                },
+                {
+                  "id": "weather-rain-wind-breeze",
+                  "sense": "weather26-breeze"
+                },
+                {
+                  "id": "weather-rain-wind-gust",
+                  "sense": "weather26-gust"
+                },
+                {
+                  "id": "weather-rain-wind-lightning",
+                  "sense": "weather26-lightning"
+                }
+              ]
+            },
+            {
+              "id": "weather-cold-sky",
+              "title": "Различить осадки и видимость",
+              "words": [
+                {
+                  "id": "weather-cold-sky-thunder",
+                  "sense": "weather26-thunder"
+                },
+                {
+                  "id": "weather-cold-sky-frost",
+                  "sense": "weather26-frost"
+                },
+                {
+                  "id": "weather-cold-sky-fog",
+                  "sense": "weather26-fog"
+                },
+                {
+                  "id": "weather-cold-sky-mist",
+                  "sense": "weather26-mist"
+                },
+                {
+                  "id": "weather-cold-sky-hail",
+                  "sense": "weather26-hail"
+                },
+                {
+                  "id": "weather-cold-sky-sleet",
+                  "sense": "weather26-sleet"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather-outdoor-plans",
+      "title": "Погода и планы: выбрать занятие",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "weather-decisions",
+          "title": "Обсудить условия и запасной план",
+          "bookChapters": [
+            16
+          ],
+          "puzzles": [
+            {
+              "id": "weather-conditions",
+              "title": "Обсудить условия прогулки",
+              "words": [
+                {
+                  "id": "weather-conditions-overcast",
+                  "sense": "weather26-overcast"
+                },
+                {
+                  "id": "weather-conditions-humid",
+                  "sense": "weather26-humid"
+                },
+                {
+                  "id": "weather-conditions-chilly",
+                  "sense": "weather26-chilly"
+                },
+                {
+                  "id": "weather-conditions-slippery",
+                  "sense": "weather26-slippery"
+                },
+                {
+                  "id": "weather-conditions-soaked",
+                  "sense": "weather26-soaked"
+                },
+                {
+                  "id": "weather-conditions-heatwave",
+                  "sense": "weather26-heatwave"
+                }
+              ]
+            },
+            {
+              "id": "weather-landscape",
+              "title": "Описать погоду и найти укрытие",
+              "words": [
+                {
+                  "id": "weather-landscape-blizzard",
+                  "sense": "weather26-blizzard"
+                },
+                {
+                  "id": "weather-landscape-drought",
+                  "sense": "weather26-drought"
+                },
+                {
+                  "id": "weather-landscape-thaw",
+                  "sense": "weather26-thaw"
+                },
+                {
+                  "id": "weather-landscape-puddle",
+                  "sense": "weather26-puddle"
+                },
+                {
+                  "id": "weather-landscape-rainbow",
+                  "sense": "weather26-rainbow"
+                },
+                {
+                  "id": "weather-landscape-shelter",
+                  "sense": "weather26-shelter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
