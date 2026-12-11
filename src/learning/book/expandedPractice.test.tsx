@@ -145,7 +145,7 @@ describe('practice entry, attempts and review navigation', () => {
     open(); fireEvent.click(screen.getByRole('button', { name: 'Начать с первой главы' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Долгий звук' }));
     fireEvent.click(screen.getByRole('button', { name: /Расширенная практика/ }));
-    expect(within(screen.getByRole('region', { name: 'Практика главы' })).getAllByRole('group')).toHaveLength(10);
+    expect(within(screen.getByRole('region', { name: 'Практика главы' })).getAllByRole('group').filter(group => group.tagName === 'FIELDSET')).toHaveLength(10);
     expect(screen.queryByRole('radio', { name: 'Долгий звук' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Базовая проверка/ }));
     expect(screen.getByRole('radio', { name: 'Долгий звук' })).toBeChecked();
@@ -248,7 +248,11 @@ it('preserves same-chapter attempts across outer and inner pickers, but resets o
   const order = training.questions[orderIndex];
   if (order.type !== 'order') throw Error('Expected word order fixture');
   const orderGroup = screen.getByRole('group', { name: `${orderIndex + 1}. ${order.prompt}` });
-  fireEvent.click(within(orderGroup).getByRole('button', { name: order.tokens[0] }));
+  const bank = within(orderGroup).getByRole('group', { name: 'Слова для предложения' });
+  const tokens = within(bank).getAllByRole('button');
+  tokens.slice(0, 3).forEach(token => fireEvent.click(token));
+  const answer = within(orderGroup).getByRole('group', { name: 'Ваше предложение' });
+  fireEvent.click(within(answer).getAllByRole('button')[1]);
   fireEvent.click(screen.getByText('Смешанные проверки'));
   const mixed = chapter.practice!.find(set => set.kind === 'mixed')!;
   const outer = screen.getByRole('button', { name: mixed.title });
@@ -262,7 +266,10 @@ it('preserves same-chapter attempts across outer and inner pickers, but resets o
   fireEvent.click(within(hub).getByRole('button', { name: new RegExp(training.title) }));
   expect(outer).toHaveAttribute('aria-pressed', 'false');
   expect(draft).toBeVisible(); expect(draft).toHaveValue('unfinished draft');
-  expect(within(orderGroup).getByRole('button', { name: order.tokens[0] })).toBeDisabled();
+  expect(tokens[0]).toBeDisabled();
+  expect(tokens[1]).toBeEnabled();
+  expect(tokens[2]).toBeDisabled();
+  expect(within(answer).getAllByRole('button').map(button => button.getAttribute('data-chosen'))).toEqual(['0', '2']);
   expect(screen.getByText('Проверено 1 из 10. Правильно: 1.')).toBeInTheDocument();
   fireEvent.click(outer);
   expect(outer).toHaveAttribute('aria-pressed', 'true');
