@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { CheckCircle2, CircleHelp, PenLine, RotateCcw, ArrowRight } from 'lucide-react';
 import { answerText, BOOK_PASS_RATIO, isCorrect, type BookQuestion } from './model';
-export function GrammarPractice({ questions, onResult, title = 'Проверь себя', headingId = 'practice-title', onReview }: {
-  questions: BookQuestion[]; title?: string; headingId?: string; onReview?: (id: string) => void; onResult: (correct: number, total: number, wrong: string[]) => void;
+import { PracticeRuleReview } from './PracticeRuleReview';
+export function GrammarPractice({ questions, onResult, title = 'Проверь себя', headingId = 'practice-title' }: {
+  questions: BookQuestion[]; title?: string; headingId?: string; onResult: (correct: number, total: number, wrong: string[]) => void;
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [orders, setOrders] = useState<Record<string, number[]>>({});
@@ -65,10 +66,10 @@ export function GrammarPractice({ questions, onResult, title = 'Проверь �
           }}>Убрать последнее слово</button>
         </div>}
         {!locked && <button type="button" className="book-button book-primary" disabled={!answers[q.id]?.trim() || (q.type === 'order' && selected.length !== q.tokens.length)} onClick={() => check(q)}>Проверить ответ</button>}
-        {locked && <div role="status" className={`book-feedback ${ok ? 'is-correct' : 'is-wrong'}`}>
-          <strong className="book-feedback-title">{ok ? <CheckCircle2 size={18} aria-hidden="true" /> : <CircleHelp size={18} aria-hidden="true" />}{ok ? 'Верно.' : 'Пока неверно.'}</strong> {!ok && <p>Правильный ответ: <span lang="en">{answerText(q)}</span></p>}
-          <p>{q.explanation}</p>
-          {onReview && q.sectionIds && <div className="book-rule-links"><span>Повторить правило:</span>{q.sectionIds.map(id => <button className="book-text-button" type="button" key={id} onClick={() => onReview(id)}>Глава {Number(id.slice(3, 5))}, тема {id.split('-s')[1]}</button>)}</div>}
+        {locked && <div className={`book-feedback ${ok ? 'is-correct' : 'is-wrong'}`}>
+          <div role="status"><strong className="book-feedback-title">{ok ? <CheckCircle2 size={18} aria-hidden="true" /> : <CircleHelp size={18} aria-hidden="true" />}{ok ? 'Верно.' : 'Пока неверно.'}</strong> {!ok && <p>Правильный ответ: <span lang="en">{answerText(q)}</span></p>}
+          <p>{q.explanation}</p></div>
+          {q.sectionIds && <PracticeRuleReview sectionIds={q.sectionIds} />}
           <button type="button" className="book-button book-next-question" onClick={() => { if (next) jumpTo(next.id); else { resultNode.current?.scrollIntoView?.({ block: 'start' }); resultNode.current?.focus({ preventScroll: true }); } }}>{next ? 'Следующее задание' : 'К результату'}<ArrowRight size={16} aria-hidden="true" /></button>
         </div>}
       </fieldset>;

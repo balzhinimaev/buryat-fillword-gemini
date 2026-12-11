@@ -3,7 +3,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { englishBook } from '../../data/books/en-ru';
 import { expressionTopics, withExpressions } from '../../data/books/en-ru/expressions';
 import { setRuntimeCourse } from '../../courses/activeCourse';
-import { useGameStore } from '../../store/gameStore';
 import { PracticeHub } from './PracticeHub';
 import { readBookProgress } from './bookProgress';
 
@@ -11,8 +10,7 @@ const chapter = englishBook.chapters.find(ch => ch.id === 'en-11')!;
 const weather = chapter.practice!.find(set => set.id === 'en-11-weather-forecast-expressions')!;
 const travel = chapter.practice!.find(set => set.id === 'en-11-expressions')!;
 function Harness() {
-  const store = useGameStore();
-  return <PracticeHub chapter={chapter} store={store} initialSet={weather.id} />;
+  return <PracticeHub chapter={chapter} initialSet={weather.id} />;
 }
 beforeEach(() => {
   localStorage.clear(); setRuntimeCourse('en-ru');

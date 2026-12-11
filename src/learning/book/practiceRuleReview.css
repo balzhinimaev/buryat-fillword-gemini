@@ -1,0 +1,15 @@
+.book-rule-review { margin-top: 16px; min-width: 0; }
+.english-book .book-rule-review .book-rule-links button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  max-width: 100%; text-align: left; white-space: normal;
+}
+.book-rule-review .book-rule-links [aria-expanded="true"] { text-decoration: underline; text-underline-offset: 4px; }
+.book-rule-preview {
+  margin-top: 12px; padding: clamp(14px, 3vw, 24px); min-width: 0;
+  border: 1px solid var(--book-border); border-inline-start: 3px solid var(--book-accent);
+  border-radius: 12px; background: var(--book-card); color: var(--book-text);
+}
+.book-rule-preview[hidden] { display: none; }
+.book-rule-preview h3 { margin-top: 0; scroll-margin-block: 100px 24px; }
+.book-rule-preview .book-examples { margin-block: 16px; }
+.book-rule-preview > .book-button { white-space: normal; }
