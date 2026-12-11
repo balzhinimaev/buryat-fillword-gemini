@@ -13,7 +13,7 @@ const guides: { level: StudyLevel; title: string; outcome: string; references: s
   { level: 'A2', title: 'Повседневное общение', outcome: 'Расскажите о прошлом, договоритесь о планах, сравните варианты и дайте совет.',
     references: ['articles', 'quantity', 'comparison', 'tenses', 'irregular', 'modals', 'shopping-phrases', 'travel-departure', 'restaurant-order', 'restaurant-requests', 'household-routine', 'household-sharing'] },
   { level: 'B1', title: 'Самостоятельная речь', outcome: 'Связывайте мысли, пересказывайте чужие слова и объясняйте свою точку зрения.',
-    references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check', 'digital-phrasal-verbs', 'study-collocations', 'shopping-value', 'travel-backup'] },
+    references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check', 'digital-phrasal-verbs', 'study-collocations', 'shopping-value', 'travel-backup', 'study-deadlines', 'team-workload'] },
   { level: 'B2', title: 'Точность в разговоре', outcome: 'Выражайте степень уверенности, обсуждайте условия и расставляйте смысловые акценты.',
     references: ['conditionals', 'modals', 'verb-patterns', 'self-check', 'conversation-idioms'] },
 ];

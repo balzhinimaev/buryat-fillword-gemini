@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "study26-assignment",
+      "text": "assignment",
+      "ru": "учебное задание",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-syllabus",
+      "text": "syllabus",
+      "ru": "программа учебного курса",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-handout",
+      "text": "handout",
+      "ru": "раздаточный материал",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-worksheet",
+      "text": "worksheet",
+      "ru": "лист с заданиями",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-coursework",
+      "text": "coursework",
+      "ru": "учебные работы в течение курса",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-revision",
+      "text": "revision",
+      "ru": "повторение материала перед экзаменом (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-seminar",
+      "text": "seminar",
+      "ru": "семинар",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-workshop",
+      "text": "workshop",
+      "ru": "практическое занятие; мастер-класс",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-mentor",
+      "text": "mentor",
+      "ru": "наставник",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-intern",
+      "text": "intern",
+      "ru": "стажёр",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-trainee",
+      "text": "trainee",
+      "ru": "сотрудник, проходящий обучение",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-attendance",
+      "text": "attendance",
+      "ru": "посещение занятий; присутствие",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-workload",
+      "text": "workload",
+      "ru": "объём работы; рабочая нагрузка",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-agenda",
+      "text": "agenda",
+      "ru": "повестка встречи",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-minutes",
+      "text": "minutes",
+      "ru": "протокол встречи",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-milestone",
+      "text": "milestone",
+      "ru": "важный этап проекта",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-extension",
+      "text": "extension",
+      "ru": "продление срока",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-submission",
+      "text": "submission",
+      "ru": "сдача работы на проверку",
+      "pos": "noun"
+    },
+    {
+      "id": "study26-submit",
+      "text": "submit",
+      "ru": "сдавать работу на проверку",
+      "pos": "verb"
+    },
+    {
+      "id": "study26-attend",
+      "text": "attend",
+      "ru": "посещать; присутствовать на",
+      "pos": "verb"
+    },
+    {
+      "id": "study26-delegate",
+      "text": "delegate",
+      "ru": "поручать задачу другому",
+      "pos": "verb"
+    },
+    {
+      "id": "study26-collaborate",
+      "text": "collaborate",
+      "ru": "сотрудничать; работать совместно",
+      "pos": "verb"
+    },
+    {
+      "id": "study26-prioritise",
+      "text": "prioritise",
+      "ru": "расставлять приоритеты (брит. написание)",
+      "pos": "verb"
+    },
+    {
+      "id": "study26-revise",
+      "text": "revise",
+      "ru": "повторять материал перед экзаменом (брит.)",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "work-study-planning",
+      "title": "Работа и учёба: задачи и сроки",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "study-preparation",
+          "title": "Подготовка и сдача заданий",
+          "bookChapters": [
+            15,
+            17
+          ],
+          "puzzles": [
+            {
+              "id": "study-materials",
+              "title": "Материалы для занятий",
+              "words": [
+                {
+                  "id": "study-materials-assignment",
+                  "sense": "study26-assignment"
+                },
+                {
+                  "id": "study-materials-syllabus",
+                  "sense": "study26-syllabus"
+                },
+                {
+                  "id": "study-materials-handout",
+                  "sense": "study26-handout"
+                },
+                {
+                  "id": "study-materials-worksheet",
+                  "sense": "study26-worksheet"
+                },
+                {
+                  "id": "study-materials-coursework",
+                  "sense": "study26-coursework"
+                },
+                {
+                  "id": "study-materials-revision",
+                  "sense": "study26-revision"
+                }
+              ]
+            },
+            {
+              "id": "learning-together",
+              "title": "Занятия и участники",
+              "words": [
+                {
+                  "id": "learning-together-seminar",
+                  "sense": "study26-seminar"
+                },
+                {
+                  "id": "learning-together-workshop",
+                  "sense": "study26-workshop"
+                },
+                {
+                  "id": "learning-together-mentor",
+                  "sense": "study26-mentor"
+                },
+                {
+                  "id": "learning-together-intern",
+                  "sense": "study26-intern"
+                },
+                {
+                  "id": "learning-together-trainee",
+                  "sense": "study26-trainee"
+                },
+                {
+                  "id": "learning-together-attendance",
+                  "sense": "study26-attendance"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-planning",
+          "title": "Совместная работа и сроки",
+          "bookChapters": [
+            15,
+            17
+          ],
+          "puzzles": [
+            {
+              "id": "plan-shared-work",
+              "title": "План и сроки общей работы",
+              "words": [
+                {
+                  "id": "plan-shared-work-workload",
+                  "sense": "study26-workload"
+                },
+                {
+                  "id": "plan-shared-work-agenda",
+                  "sense": "study26-agenda"
+                },
+                {
+                  "id": "plan-shared-work-minutes",
+                  "sense": "study26-minutes"
+                },
+                {
+                  "id": "plan-shared-work-milestone",
+                  "sense": "study26-milestone"
+                },
+                {
+                  "id": "plan-shared-work-extension",
+                  "sense": "study26-extension"
+                },
+                {
+                  "id": "plan-shared-work-submission",
+                  "sense": "study26-submission"
+                }
+              ]
+            },
+            {
+              "id": "study-work-actions",
+              "title": "Учиться и распределять работу",
+              "words": [
+                {
+                  "id": "study-work-actions-submit",
+                  "sense": "study26-submit"
+                },
+                {
+                  "id": "study-work-actions-attend",
+                  "sense": "study26-attend"
+                },
+                {
+                  "id": "study-work-actions-delegate",
+                  "sense": "study26-delegate"
+                },
+                {
+                  "id": "study-work-actions-collaborate",
+                  "sense": "study26-collaborate"
+                },
+                {
+                  "id": "study-work-actions-prioritise",
+                  "sense": "study26-prioritise"
+                },
+                {
+                  "id": "study-work-actions-revise",
+                  "sense": "study26-revise"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

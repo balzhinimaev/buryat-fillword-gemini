@@ -21,7 +21,7 @@ interface ExpressionTopic {
 const entry = (id: string, text: string, ru: string, en: string, translation: string, note: string, prompt: string, ...answers: string[]): Expression =>
   ({ id: 'expression-' + id, text, ru, example: [en, translation], note, prompt, answers });
 
-// Original Russian explanations and bilingual examples. Editorial sources: docs/*content*-20261210.md.
+// Original Russian explanations and bilingual examples. Editorial sources: docs/*content*-2026*.md.
 export const expressionTopics: ExpressionTopic[] = [
   { id: 'polite-phrases', chapter: 'en-07', title: 'Вежливые фразы на каждый день',
     body: 'Готовая фраза помогает начать разговор, но её нужно выбирать по ситуации. Просьба, благодарность и ответ на благодарность выполняют разные задачи. Сначала прочитайте пример, затем закройте перевод и произнесите свою реплику. В заданиях вписывайте только пропущенное слово, сохраняя смысл подсказки.',
@@ -294,6 +294,78 @@ export const expressionTopics: ExpressionTopic[] = [
       { id: 'household-welcome-idiom', type: 'choice', prompt: 'Хозяин встречает гостя словами “Make yourself at home.” Как понять приглашение?',
         options: ['Постройте для себя отдельный дом.', 'Выполните домашнее задание хозяина.', 'Устраивайтесь удобно, чувствуйте себя как дома.'], answer: 'Устраивайтесь удобно, чувствуйте себя как дома.',
         explanation: 'Это дружелюбное приглашение расслабиться в гостях. Оно не означает строительство дома или передачу жилья в собственность.' },
+    ] },
+  { id: 'study-deadlines', chapter: 'en-15', title: 'Учёба: задания, сроки и переносы',
+    body: 'Практика B1: сдайте assignment (задание), уточните срок и составьте план повторения. Coursework — работы в течение курса, обычно неисчисляемое слово; отдельную работу можно назвать an assignment. Syllabus описывает программу курса, worksheet содержит задания, handout — раздаточный материал. В британском английском revise for an exam — повторять материал перед экзаменом; в американском обычно study for an exam или review your notes. Другое значение revise — перерабатывать текст. By Friday задаёт крайний срок, until Friday — продолжительность: Hand it in by Friday; I will be away until Friday. Put off требует -ing, если дальше стоит действие: put off writing, не put off to write. После предлога в set aside time for также подходит -ing: for revising.',
+    items: [
+      entry('hand-in', 'hand in', 'сдавать работу на проверку', 'Please hand your assignment in by Friday.', 'Пожалуйста, сдайте задание не позднее пятницы.', 'Hand in разделяется: hand in the assignment / hand the assignment in, но hand it in. Submit — более официальный вариант. By Friday — не позднее пятницы; при необходимости уточните время.', 'The assignment is ready. Hand ___ in. — Задание готово. Сдайте его; замените assignment местоимением.', 'it'),
+      entry('put-off-task', 'put off', 'откладывать задачу или событие', 'I keep putting off writing my assignment.', 'Я всё откладываю написание задания.', 'В значении переноса put off = postpone: put the meeting off / put it off. Если называете действие, нужна форма -ing: put off writing. Другое значение put someone off — отбить у человека желание; здесь оно не используется.', 'I keep putting off ___ my assignment. — Я всё откладываю написание задания; используйте write в нужной форме.', 'writing'),
+      entry('catch-up-on', 'catch up on', 'наверстать пропущенное или отложенное', 'I need to catch up on the coursework I missed last week.', 'Мне нужно наверстать учебные работы, пропущенные на прошлой неделе.', 'Catch up on + то, что нужно наверстать: catch up on coursework / catch up on it. Не разделяйте конструкцию. Catch up with a person может означать догнать человека или обменяться новостями.', 'I need to catch up ___ the coursework I missed. — Мне нужно наверстать пропущенные учебные работы; используйте catch up on.', 'on'),
+      entry('keep-up-with', 'keep up with', 'успевать за; не отставать от', 'She studies every day to keep up with the course.', 'Она занимается каждый день, чтобы не отставать от программы курса.', 'Keep up with — сохранять нужный темп, catch up on — наверстывать уже накопившееся. После with назовите нагрузку, курс или человека; конструкция не разделяется: keep up with it.', 'She studies daily to keep up ___ the course. — Она занимается ежедневно, чтобы не отставать от курса.', 'with'),
+      entry('ask-extension', 'ask for an extension', 'попросить продлить срок', 'Could I ask for an extension until Monday?', 'Можно попросить продлить срок до понедельника?', 'Ask for an extension — попросить, а не автоматически получить дополнительное время. Extension исчисляемое, поэтому an. После согласования срока можно уточнить: May I hand it in by noon on Monday?', 'Could I ask for ___ extension until Monday? — Можно попросить продлить срок до понедельника? Впишите артикль.', 'an'),
+      entry('set-aside-time', 'set aside', 'выделить; отвести (время или средства)', 'I set aside an hour for revision every evening.', 'Я выделяю час на повторение материала каждый вечер.', 'Set aside time for + существительное или -ing: for revision / for revising. С местоимением: set it aside. Здесь речь о времени; в других контекстах set aside также значит отложить деньги или оставить вопрос в стороне.', 'I set ___ an hour for revision every evening. — Я выделяю час на повторение материала; используйте set aside.', 'aside'),
+    ],
+    rolePlay: {
+      title: 'Диалог: попросить продлить срок задания',
+      task: 'Разыграйте разговор студента и преподавателя. Назовите задание, объясните, что нужно наверстать, и попросите дополнительное время. Замените дату и время сдачи, затем подтвердите их через by. Это самостоятельная устная тренировка без автоматической оценки. Проверяемые задания находятся в «Фразах в контексте».',
+      dialogue: [
+        ['Mia: I missed the seminar and need to catch up on the coursework.', 'Мия: Я пропустила семинар, и мне нужно наверстать учебные работы.'],
+        ['Tutor: The handout and worksheet are online. Can you hand the assignment in by Friday?', 'Преподаватель: Раздаточный материал и лист с заданиями доступны онлайн. Ты сможешь сдать задание не позднее пятницы?'],
+        ['Mia: Could I ask for an extension until Monday?', 'Мия: Можно попросить продлить срок до понедельника?'],
+        ['Tutor: Yes. Please hand it in by noon on Monday.', 'Преподаватель: Да. Пожалуйста, сдай его не позднее полудня понедельника.'],
+        ['Mia: Thank you. I will set aside two hours tomorrow and stop putting it off.', 'Мия: Спасибо. Я выделю два часа завтра и перестану это откладывать.'],
+        ['Tutor: Good. The syllabus lists what you need to revise for the exam.', 'Преподаватель: Хорошо. В программе курса перечислено, что нужно повторить к экзамену.'],
+      ],
+    },
+    situations: [
+      { id: 'study-by-until', type: 'choice', prompt: 'Преподаватель пишет: “Hand it in by noon on Monday.” Что означает срок?',
+        options: ['Сдавать работу непрерывно до полудня понедельника.', 'Сдать работу не позднее полудня понедельника.', 'Сдать работу только после полудня понедельника.'], answer: 'Сдать работу не позднее полудня понедельника.',
+        explanation: 'By задаёт крайнюю границу: можно раньше, но не позже. Until описывает, до какого момента продолжается состояние или действие.' },
+      { id: 'study-put-off-pattern', type: 'choice', prompt: 'Вы решили больше не откладывать написание задания. Выберите грамматически правильный план.',
+        options: ['I will stop putting off to write my assignment.', 'I will stop putting writing off to my assignment.', 'I will stop putting off writing my assignment.'], answer: 'I will stop putting off writing my assignment.',
+        explanation: 'Stop putting off — перестать откладывать; put off writing — откладывать написание. После put off действие выражают формой -ing, не инфинитивом с to.' },
+      { id: 'study-hand-in-order', type: 'order', prompt: 'Соберите просьбу «Пожалуйста, сдай его не позднее пятницы», заменив assignment местоимением.',
+        tokens: ['Friday.', 'in', 'Please', 'by', 'it', 'hand'], answer: 'Please hand it in by Friday.',
+        explanation: 'У разделяемого hand in местоимение it стоит между глаголом и частицей. By Friday обозначает крайний срок сдачи.' },
+      { id: 'study-revise-meaning', type: 'choice', prompt: 'Британская студентка говорит: “I am revising for my exam.” Чем она занимается?',
+        options: ['Повторяет изученный материал перед экзаменом.', 'Переносит экзамен на новую дату.', 'Пишет протокол рабочего совещания.'], answer: 'Повторяет изученный материал перед экзаменом.',
+        explanation: 'Revise for an exam в британском английском — повторять материал. Не путайте с другим значением revise: перерабатывать текст или план.' },
+    ] },
+  { id: 'team-workload', chapter: 'en-17', title: 'Команда: нагрузка, результат и первые шаги',
+    body: 'Практика B1 к длительности и результату: We have been working on the assignment for two hours выделяет процесс, We have submitted it — готовый результат. Процесс не гарантирует завершения. For two hours — длительность, since nine — начальная точка. Agenda — повестка до встречи, minutes — протокол сказанного и решённого; это слово во множественном числе, а не продолжительность встречи. Attend a workshop употребляется без to, collaborate with someone — с with, delegate a task to someone — с to. Британское prioritise соответствует американскому prioritize. После get down to действие принимает -ing, потому что to здесь предлог. Идиомы learn the ropes, get the ball rolling и back to the drawing board — необязательное разговорное дополнение; для официального сообщения есть нейтральные start и rethink the plan.',
+    items: [
+      entry('work-on', 'work on', 'работать над чем-либо', 'We have been working on the assignment for two hours.', 'Мы работаем над заданием уже два часа.', 'Work on + задача: work on the assignment / work on it. Present Perfect Continuous подчёркивает процесс до настоящего момента; из этой фразы не следует, что задание закончено.', 'We have been working ___ the assignment for two hours. — Мы работаем над заданием уже два часа.', 'on'),
+      entry('take-on-work', 'take on', 'брать на себя (работу или ответственность)', 'I cannot take on another task this week.', 'Я не могу взять на себя ещё одну задачу на этой неделе.', 'Take on a task — согласиться за неё отвечать. С местоимением: take it on. Не путайте с take off или take over; здесь не говорится ни о снятии чего-либо, ни о замене другого исполнителя.', 'I cannot take ___ another task this week. — Я не могу взять на себя ещё одну задачу; используйте take on.', 'on'),
+      entry('get-down-to', 'get down to', 'приступать всерьёз к делу', 'Let us get down to planning the workshop.', 'Давайте приступим к планированию практического занятия.', 'После get down to идёт существительное или -ing: get down to work / get down to planning. To — предлог, поэтому не get down to plan. Конструкция не разделяется.', 'Let us get down to ___ the workshop. — Давайте приступим к планированию практического занятия; используйте plan в нужной форме.', 'planning'),
+      entry('learn-ropes', 'learn the ropes', 'осваиваться; осваивать основы работы', 'Our mentor is helping the trainee learn the ropes.', 'Наш наставник помогает новому сотруднику освоить основы работы.', 'Разговорная идиома о том, как освоить работу или деятельность, а не об изучении верёвок. Нейтрально: learn how things work. Learn the ropes не означает уже стать экспертом.', 'Our mentor helps new staff learn the ___. — Наставник помогает новым сотрудникам освоиться; используйте learn the ropes.', 'ropes'),
+      entry('get-ball-rolling', 'get the ball rolling', 'дать делу ход; начать процесс', 'Let us get the ball rolling by agreeing on an agenda.', 'Давайте начнём с согласования повестки.', 'Разговорная идиома означает запустить работу. В официальном письме можно использовать start the process. By agreeing описывает способ начать и не задаёт календарный срок.', 'Let us get the ___ rolling. — Давайте дадим делу ход; используйте get the ball rolling.', 'ball'),
+      entry('back-drawing-board', 'back to the drawing board', 'снова продумывать план после неудачи', 'Our first plan did not work, so it is back to the drawing board.', 'Наш первый план не сработал, поэтому нужно снова его продумать.', 'Идиома означает вернуться к поиску решения, когда предыдущий план не удался. Здесь не обязательно речь о рисовании. Нейтрально: We need to rethink the plan. Это не сообщение об успешном завершении.', 'The plan failed. It is back to the drawing ___. — План не сработал, нужно снова искать решение; используйте back to the drawing board.', 'board'),
+    ],
+    rolePlay: {
+      title: 'Диалог: распределить работу и уточнить результат',
+      task: 'Разыграйте разговор команды перед практическим занятием. Назовите длительность работы, уточните готовый результат и договоритесь о следующем шаге. Замените задачу и время, затем переформулируйте одну идиому нейтрально. Это самостоятельная устная тренировка без автоматической оценки; задания с проверкой — в «Фразах в контексте».',
+      dialogue: [
+        ['Mia: We have been working on the workshop agenda since nine.', 'Мия: Мы работаем над повесткой практического занятия с девяти.'],
+        ['Alex: Have you submitted it to our mentor yet?', 'Алекс: Вы уже отправили её нашему наставнику на проверку?'],
+        ['Mia: Not yet. Our workload is heavy. Could you take on one task?', 'Мия: Пока нет. У нас большая нагрузка. Можешь взять на себя одну задачу?'],
+        ['Alex: Yes. I can check the minutes from our last meeting and help the intern learn the ropes.', 'Алекс: Да. Я могу проверить протокол прошлой встречи и помочь стажёру освоиться.'],
+        ['Mia: Thanks. Let us get the ball rolling by choosing our first milestone.', 'Мия: Спасибо. Давай начнём с выбора первого важного этапа.'],
+        ['Alex: Agreed. Then we can get down to planning the workshop activities.', 'Алекс: Согласен. Затем сможем приступить к планированию заданий для занятия.'],
+      ],
+    },
+    situations: [
+      { id: 'team-process-result', type: 'choice', prompt: 'Команда говорит: “We have been working on the assignment for two hours.” Какой вывод подтверждается самой фразой?',
+        options: ['Задание обязательно уже сдано.', 'Работа над заданием длится два часа; о завершении не сказано.', 'Команда начнёт работу только через два часа.'], answer: 'Работа над заданием длится два часа; о завершении не сказано.',
+        explanation: 'Present Perfect Continuous с for two hours выделяет процесс и длительность до настоящего момента. Для готового результата можно сказать We have submitted it.' },
+      { id: 'team-get-down-order', type: 'order', prompt: 'Соберите: «Давайте приступим к планированию практического занятия». После get down to используйте форму -ing.',
+        tokens: ['planning', 'us', 'workshop.', 'down', 'Let', 'the', 'get', 'to'], answer: 'Let us get down to planning the workshop.',
+        explanation: 'Get down to + planning: to здесь предлог, а не часть инфинитива. Workshop в данном контексте — практическое занятие.' },
+      { id: 'team-agenda-minutes', type: 'choice', prompt: 'Встреча уже закончилась. Коллеге нужна запись того, что обсуждали и решили, а не список будущих тем. Что отправить?',
+        options: ['The syllabus.', 'The agenda.', 'The minutes.'], answer: 'The minutes.',
+        explanation: 'Minutes — протокол прошедшей встречи; agenda — повестка для обсуждения. Syllabus описывает программу учебного курса.' },
+      { id: 'team-drawing-board-meaning', type: 'choice', prompt: 'Первый план не сработал. Коллега говорит: “It is back to the drawing board.” Что он предлагает?',
+        options: ['Вернуться к разработке решения.', 'Считать работу успешно завершённой.', 'Обязательно купить доску для рисования.'], answer: 'Вернуться к разработке решения.',
+        explanation: 'В данном контексте идиома означает заново продумать план после неудачной попытки. Буквальная доска для рисования не требуется.' },
     ] },
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
