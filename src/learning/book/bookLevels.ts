@@ -9,13 +9,13 @@ export const chapterLevel = (chapter: BookChapter): StudyLevel =>
 
 const guides: { level: StudyLevel; title: string; outcome: string; references: string[] }[] = [
   { level: 'A1', title: 'Первые шаги', outcome: 'Научитесь читать, представляться, задавать простые вопросы и говорить о своём дне.',
-    references: ['sounds', 'pronouns', 'articles', 'tenses', 'irregular', 'modals', 'prepositions', 'polite-phrases', 'intro-names', 'intro-conversation', 'housing-moving', 'housing-location'] },
+    references: ['sounds', 'pronouns', 'articles', 'tenses', 'irregular', 'modals', 'prepositions', 'polite-phrases', 'intro-names', 'intro-conversation', 'housing-moving', 'housing-location', 'story-past'] },
   { level: 'A2', title: 'Повседневное общение', outcome: 'Расскажите о прошлом, договоритесь о планах, сравните варианты и дайте совет.',
-    references: ['articles', 'quantity', 'comparison', 'tenses', 'irregular', 'modals', 'shopping-phrases', 'travel-departure', 'restaurant-order', 'restaurant-requests', 'household-routine', 'household-sharing', 'leisure-invitations', 'health-symptom-story', 'intro-names', 'intro-conversation', 'housing-moving', 'housing-location'] },
+    references: ['articles', 'quantity', 'comparison', 'tenses', 'irregular', 'modals', 'shopping-phrases', 'travel-departure', 'restaurant-order', 'restaurant-requests', 'household-routine', 'household-sharing', 'leisure-invitations', 'health-symptom-story', 'intro-names', 'intro-conversation', 'housing-moving', 'housing-location', 'story-past'] },
   { level: 'B1', title: 'Самостоятельная речь', outcome: 'Связывайте мысли, пересказывайте чужие слова и объясняйте свою точку зрения.',
     references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check', 'digital-phrasal-verbs', 'study-collocations', 'shopping-value', 'travel-backup', 'study-deadlines', 'team-workload', 'leisure-invitations', 'leisure-plans', 'health-symptom-story', 'health-appointment-talk', 'money-account-talk'] },
   { level: 'B2', title: 'Точность в разговоре', outcome: 'Выражайте степень уверенности, обсуждайте условия и расставляйте смысловые акценты.',
-    references: ['conditionals', 'modals', 'verb-patterns', 'self-check', 'conversation-idioms', 'leisure-plans', 'money-budget-talk', 'news-source-questions', 'news-certainty'] },
+    references: ['conditionals', 'modals', 'verb-patterns', 'self-check', 'conversation-idioms', 'leisure-plans', 'money-budget-talk', 'news-source-questions', 'news-certainty', 'story-main-point'] },
 ];
 
 export const levelGuides = guides.map(guide => {

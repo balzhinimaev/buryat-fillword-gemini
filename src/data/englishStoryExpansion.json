@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "story26-childhood",
+      "text": "childhood",
+      "ru": "детство",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-memory",
+      "text": "memory",
+      "ru": "воспоминание",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-hometown",
+      "text": "hometown",
+      "ru": "родной город",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-souvenir",
+      "text": "souvenir",
+      "ru": "сувенир; памятная вещь из поездки",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-adventure",
+      "text": "adventure",
+      "ru": "приключение",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-coincidence",
+      "text": "coincidence",
+      "ru": "совпадение",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-stranger",
+      "text": "stranger",
+      "ru": "незнакомец; незнакомый человек",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-encounter",
+      "text": "encounter",
+      "ru": "встреча, особенно случайная",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-mishap",
+      "text": "mishap",
+      "ru": "небольшая неприятность; неудачный случай",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-memorable",
+      "text": "memorable",
+      "ru": "запоминающийся",
+      "pos": "adjective"
+    },
+    {
+      "id": "story26-astonished",
+      "text": "astonished",
+      "ru": "изумлённый",
+      "pos": "adjective"
+    },
+    {
+      "id": "story26-disappointed",
+      "text": "disappointed",
+      "ru": "разочарованный",
+      "pos": "adjective"
+    },
+    {
+      "id": "story26-anecdote",
+      "text": "anecdote",
+      "ru": "короткий рассказ о случае из жизни",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-narrator",
+      "text": "narrator",
+      "ru": "рассказчик; повествователь",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-flashback",
+      "text": "flashback",
+      "ru": "возврат к прошлым событиям в повествовании",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-suspense",
+      "text": "suspense",
+      "ru": "напряжённое ожидание развязки",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-climax",
+      "text": "climax",
+      "ru": "кульминация",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-anticlimax",
+      "text": "anticlimax",
+      "ru": "разочаровывающая развязка; спад после ожидания",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-highlight",
+      "text": "highlight",
+      "ru": "самый яркий или интересный момент",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-takeaway",
+      "text": "takeaway",
+      "ru": "главный вывод из услышанного или прочитанного",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-recollection",
+      "text": "recollection",
+      "ru": "воспоминание; припоминание",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-recap",
+      "text": "recap",
+      "ru": "краткое повторение основных событий или мыслей",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-incident",
+      "text": "incident",
+      "ru": "происшествие; отдельный случай",
+      "pos": "noun"
+    },
+    {
+      "id": "story26-occasion",
+      "text": "occasion",
+      "ru": "случай; определённый момент или событие",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "story-memories",
+      "title": "Истории и впечатления: личные воспоминания",
+      "level": "A2",
+      "modules": [
+        {
+          "id": "story-past",
+          "title": "Рассказать о памятном случае",
+          "bookChapters": [
+            8
+          ],
+          "puzzles": [
+            {
+              "id": "story-keepsakes",
+              "title": "Вспомнить детство и поездки",
+              "words": [
+                {
+                  "id": "story-keepsakes-childhood",
+                  "sense": "story26-childhood"
+                },
+                {
+                  "id": "story-keepsakes-memory",
+                  "sense": "story26-memory"
+                },
+                {
+                  "id": "story-keepsakes-hometown",
+                  "sense": "story26-hometown"
+                },
+                {
+                  "id": "story-keepsakes-souvenir",
+                  "sense": "story26-souvenir"
+                },
+                {
+                  "id": "story-keepsakes-adventure",
+                  "sense": "story26-adventure"
+                },
+                {
+                  "id": "story-keepsakes-coincidence",
+                  "sense": "story26-coincidence"
+                }
+              ]
+            },
+            {
+              "id": "story-surprises",
+              "title": "Рассказать о встрече и впечатлениях",
+              "words": [
+                {
+                  "id": "story-surprises-stranger",
+                  "sense": "story26-stranger"
+                },
+                {
+                  "id": "story-surprises-encounter",
+                  "sense": "story26-encounter"
+                },
+                {
+                  "id": "story-surprises-mishap",
+                  "sense": "story26-mishap"
+                },
+                {
+                  "id": "story-surprises-memorable",
+                  "sense": "story26-memorable"
+                },
+                {
+                  "id": "story-surprises-astonished",
+                  "sense": "story26-astonished"
+                },
+                {
+                  "id": "story-surprises-disappointed",
+                  "sense": "story26-disappointed"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-focus",
+      "title": "Истории и впечатления: главное в рассказе",
+      "level": "B2",
+      "modules": [
+        {
+          "id": "story-main-point",
+          "title": "Выделить главную мысль и подвести итог",
+          "bookChapters": [
+            28
+          ],
+          "puzzles": [
+            {
+              "id": "story-narrative",
+              "title": "Обсудить построение рассказа",
+              "words": [
+                {
+                  "id": "story-narrative-anecdote",
+                  "sense": "story26-anecdote"
+                },
+                {
+                  "id": "story-narrative-narrator",
+                  "sense": "story26-narrator"
+                },
+                {
+                  "id": "story-narrative-flashback",
+                  "sense": "story26-flashback"
+                },
+                {
+                  "id": "story-narrative-suspense",
+                  "sense": "story26-suspense"
+                },
+                {
+                  "id": "story-narrative-climax",
+                  "sense": "story26-climax"
+                },
+                {
+                  "id": "story-narrative-anticlimax",
+                  "sense": "story26-anticlimax"
+                }
+              ]
+            },
+            {
+              "id": "story-summary",
+              "title": "Назвать яркий момент и главный вывод",
+              "words": [
+                {
+                  "id": "story-summary-highlight",
+                  "sense": "story26-highlight"
+                },
+                {
+                  "id": "story-summary-takeaway",
+                  "sense": "story26-takeaway"
+                },
+                {
+                  "id": "story-summary-recollection",
+                  "sense": "story26-recollection"
+                },
+                {
+                  "id": "story-summary-recap",
+                  "sense": "story26-recap"
+                },
+                {
+                  "id": "story-summary-incident",
+                  "sense": "story26-incident"
+                },
+                {
+                  "id": "story-summary-occasion",
+                  "sense": "story26-occasion"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
