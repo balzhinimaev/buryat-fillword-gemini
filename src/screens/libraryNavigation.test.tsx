@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useGameStore } from '../store/gameStore';
@@ -17,6 +18,7 @@ const entries = fillwordChapters.flatMap(chapter => chapter.modules.flatMap(modu
 const budget = entries.find(entry => entry.puzzle.words.some(word => word.text.toLowerCase() === 'budget'))!;
 function Flow({ book = false }: { book?: boolean }) {
   const store = useGameStore();
+  useEffect(() => { window.scrollTo(0, 0); }, [store.state.currentScreen]);
   if (store.state.currentScreen === 'menu') return <button onClick={() => store.navigate(book ? 'textbook' : 'levels')}>Открыть</button>;
   if (store.state.currentScreen === 'game') return <><h1>{store.state.selectedCategory}</h1><button onClick={store.goBack}>Вернуться из игры</button></>;
   if (book) return <EnglishBookScreen store={store} />;
@@ -154,7 +156,7 @@ it('opens the actual matching topic, focuses it and returns to the saved search 
   fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
   expect(screen.getByRole('searchbox')).toHaveValue(section.title);
   expect(screen.getByRole('button', { name: 'Темы' })).toHaveAttribute('aria-current', 'page');
-  expect(screen.getByRole('button', { name: 'Открыть тему: ' + section.title })).toHaveFocus();
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Открыть тему: ' + section.title })).toHaveFocus());
 });
 
 it('offers a way out of a level-restricted empty search', () => {
@@ -167,7 +169,7 @@ it('offers a way out of a level-restricted empty search', () => {
   expect(screen.getByRole('searchbox')).toHaveValue('weather permitting');
 });
 
-it('restores the exact chapter card and scroll target with search, level and bookmark filters intact', () => {
+it('restores the exact chapter card and scroll target with search, level and bookmark filters intact', async () => {
   const chapter = englishBook.chapters[3];
   saveBookProgress(p => ({ ...p, level: 'A1', chapters: { [chapter.id]: { bookmark: true } } }));
   const scroll = vi.fn();
@@ -181,7 +183,8 @@ it('restores the exact chapter card and scroll target with search, level and boo
     scroll.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
     const card = document.getElementById(id)!;
-    expect(card).toHaveFocus();
+    await waitFor(() => expect(card).toHaveFocus());
+    expect(scroll.mock.invocationCallOrder.at(-1)).toBeGreaterThan(vi.mocked(window.scrollTo).mock.invocationCallOrder.at(-1)!);
     expect(scroll).toHaveBeenCalledWith({ block: 'center' });
     expect(scroll.mock.contexts).toContain(card);
     expect(screen.getByRole('searchbox')).toHaveValue(chapter.title);
@@ -191,16 +194,18 @@ it('restores the exact chapter card and scroll target with search, level and boo
     act(() => { saveBookProgress(p => ({ ...p, chapters: { ...p.chapters, [chapter.id]: { ...p.chapters[chapter.id], bookmark: false } } })); });
     fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
     expect(document.getElementById(id)).toBeNull();
-    expect(screen.getByRole('searchbox')).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+    expect(scroll.mock.contexts.at(-1)).toBe(screen.getByRole('searchbox'));
+    expect(screen.getByRole('combobox', { name: 'Показать' })).toHaveValue('bookmarks');
   } finally { HTMLElement.prototype.scrollIntoView = original; }
 });
 
-it('does not restore another account or course chapter anchor', () => {
+it('does not restore another account or course chapter anchor', async () => {
   const chapter = englishBook.chapters[3];
   open(true);
   fireEvent.click(document.getElementById('book-chapter-' + chapter.id)!);
   fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
-  expect(document.getElementById('book-chapter-' + chapter.id)).toHaveFocus();
+  await waitFor(() => expect(document.getElementById('book-chapter-' + chapter.id)).toHaveFocus());
   cleanup(); setRuntimeCourse('cs-ru');
   expect(readProgress('library-view:v1:book')).toBeNull();
   setRuntimeCourse('en-ru');
@@ -209,4 +214,13 @@ it('does not restore another account or course chapter anchor', () => {
   setRuntimeCourse('en-ru'); open(true);
   expect(document.getElementById('book-chapter-' + chapter.id)).not.toHaveFocus();
   expect(readProgress('library-view:v1:book')).toBeNull();
+});
+
+it('cancels pending catalogue restoration when navigating away before the frame', () => {
+  const request = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(912);
+  const cancel = vi.spyOn(window, 'cancelAnimationFrame');
+  open(true);
+  expect(request).toHaveBeenCalled();
+  fireEvent.click(document.getElementById('book-chapter-' + englishBook.chapters[0].id)!);
+  expect(cancel).toHaveBeenCalledWith(912);
 });

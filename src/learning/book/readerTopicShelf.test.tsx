@@ -64,6 +64,6 @@ it('saves and removes a topic in the reader, syncing the catalog without changin
   fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
   expect(screen.queryByRole('button', { name: 'Открыть тему: ' + section.title })).not.toBeInTheDocument();
   expect(screen.getByText(/Отложенных тем пока нет/)).toBeInTheDocument();
-  expect(screen.getByRole('searchbox')).toHaveFocus();
+  await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
   expect(readBookProgress().chapters).toEqual(before.chapters);
 });

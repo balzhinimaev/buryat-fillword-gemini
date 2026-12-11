@@ -74,9 +74,12 @@ export function BookHome({ store }: { store: GameStore }) {
     store.navigateToBookChapter(chapter.id);
   };
   useEffect(() => {
-    const target = document.getElementById(view.anchor.startsWith('book-chapter-') ? view.anchor : 'book-topic-' + view.anchor);
-    if (target) { target.focus({ preventScroll: true }); target.scrollIntoView?.({ block: 'center' }); }
-    else if (view.anchor) searchInput.current?.focus();
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(view.anchor.startsWith('book-chapter-') ? view.anchor : 'book-topic-' + view.anchor);
+      if (target) { target.focus({ preventScroll: true }); target.scrollIntoView?.({ block: 'center' }); }
+      else if (view.anchor) { searchInput.current?.focus({ preventScroll: true }); searchInput.current?.scrollIntoView?.({ block: 'center' }); }
+    });
+    return () => cancelAnimationFrame(frame);
     // Restore the selected search result when returning from the reader, not while typing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

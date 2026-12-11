@@ -108,7 +108,7 @@ it('keeps topic shelves separate from chapter bookmarks and results, restoring t
   expect(readBookProgress().chapters[chapter.id]?.best).toBeUndefined();
   expect(readBookProgress().chapters['en-01']).toEqual(before.chapters['en-01']);
   returnToTopics();
-  expect(screen.getByRole('button', { name: 'Открыть тему: ' + section.title })).toHaveFocus();
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Открыть тему: ' + section.title })).toHaveFocus());
   pick('Подборка тем', 'Недавние');
   expect(screen.getByRole('button', { name: 'Открыть тему: ' + section.title })).toBeInTheDocument();
   pick('Подборка тем', 'На потом');

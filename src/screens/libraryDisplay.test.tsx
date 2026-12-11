@@ -124,7 +124,7 @@ it('keeps sorted compact topics after reader return and tab changes without chan
   expect(card.querySelector('mark')).not.toBeNull();
   fireEvent.click(card);
   fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
-  expect(screen.getByRole('button', { name })).toHaveFocus();
+  await waitFor(() => expect(screen.getByRole('button', { name })).toHaveFocus());
   expect(document.querySelector('.book-topic-list')).toHaveAttribute('data-layout', 'compact');
   expect(screen.getByRole('combobox', { name: 'Порядок материалов' })).toHaveValue('title');
   fireEvent.click(screen.getByRole('button', { name: 'Главы' }));

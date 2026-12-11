@@ -266,8 +266,13 @@ it('preserves same-chapter attempts across outer and inner pickers, but resets o
   expect(screen.getByText('Проверено 1 из 10. Правильно: 1.')).toBeInTheDocument();
   fireEvent.click(outer);
   expect(outer).toHaveAttribute('aria-pressed', 'true');
+  expect(within(hub).getByRole('button', { name: new RegExp(mixed.title) })).toHaveAttribute('aria-pressed', 'true');
+  expect(within(hub).getByRole('button', { name: new RegExp(training.title) })).toHaveAttribute('aria-pressed', 'false');
   expect(screen.getByText('Проверено 10 из 10. Правильно: 10.')).toBeInTheDocument();
   expect(writes.mock.calls.filter(([key]) => key.includes('self-study-book'))).toHaveLength(0);
+  fireEvent.click(screen.getByRole('button', { name: 'Пройти проверку заново' }));
+  mixed.questions.forEach((q, n) => solve(q, n));
+  expect(writes.mock.calls.filter(([key]) => key.includes('self-study-book'))).toHaveLength(1);
   fireEvent.change(screen.getByRole('combobox', { name: 'Глава для тренировки' }), { target: { value: book.chapters[0].id } });
   fireEvent.change(screen.getByRole('combobox', { name: 'Глава для тренировки' }), { target: { value: chapter.id } });
   expect(screen.getByText('Проверено 0 из 10. Правильно: 0.')).toBeInTheDocument();

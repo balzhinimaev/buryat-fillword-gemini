@@ -12,3 +12,10 @@
 - Changed-file ESLint, TypeScript (both build profiles), web and Android web-asset builds passed. `git diff --check` passed.
 - Unchanged size budgets passed: web main JS 399.20 KiB; Android main JS 395.60 KiB; main CSS 119.94 KiB for both (limits 400 / 160 KiB).
 - Existing build warnings about runtime scripts, old Browserslist data and large lazy chunks remain. Android verification covers web assets only, not an APK/device run. No browser QA or deployment performed.
+
+## Review follow-up
+
+- Return-anchor focus and scrolling now run in a cancellable animation frame, after the parent screen-change scroll reset. Missing chapter/topic targets explicitly scroll the still-filtered search field into view; leaving before the frame cancels restoration.
+- The existing controlled `activeSet`/`onSetChange` contract already synchronizes both practice pickers. Additional assertions verify both pressed states after internal-to-outer reactivation and exactly one new result write after an explicit retry. Chapter identity, owner remount and invalid reader initial-set fallback are unchanged.
+- Focused navigation/practice suite: 39 tests passed. Full suite: 465 passed and three legacy synchronous focus assertions failed; those assertions now await deferred focus, and all 11 tests in the three affected files passed on rerun (468 tests covered overall). One worker and CLI-only 30-second test timeout retained.
+- Follow-up checks: changed-file lint passed (two existing unrelated warnings); TypeScript, web and Android web-assets builds and both size checks passed. Main JS remains 399.20 / 395.60 KiB (web / Android); CSS 119.94 KiB. No budget or timeout configuration changes, browser QA or deployment.
