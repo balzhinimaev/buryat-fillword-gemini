@@ -32,6 +32,7 @@ import clothingExpansion from '../data/englishClothingExpansion.json';
 import transitExpansion from '../data/englishTransitExpansion.json';
 import readingExpansion from '../data/englishReadingExpansion.json';
 import museumExpansion from '../data/englishMuseumExpansion.json';
+import spaceExpansion from '../data/englishSpaceExpansion.json';
 import { generateFillwordBoard } from '../courses/fillwordBoard';
 import { fillwordPuzzles } from '../courses/englishFillwordFallback';
 import { answerText, isCorrect, searchText } from '../learning/book/model';
@@ -39,7 +40,7 @@ import { readBookProgress, recordPracticeResult, saveBookProgress } from '../lea
 
 afterEach(() => { localStorage.clear(); setRuntimeCourse('bua-ru'); });
 
-it.each([{ pack: expansion, games: 8, senses: 48 }, { pack: shoppingExpansion, games: 4, senses: 24 }, { pack: travelExpansion, games: 4, senses: 24 }, { pack: diningExpansion, games: 4, senses: 24 }, { pack: householdExpansion, games: 4, senses: 24 }, { pack: workStudyExpansion, games: 4, senses: 24 }, { pack: leisureExpansion, games: 4, senses: 24 }, { pack: healthExpansion, games: 4, senses: 24 }, { pack: moneyExpansion, games: 4, senses: 24 }, { pack: newsExpansion, games: 4, senses: 24 }, { pack: introductionsExpansion, games: 4, senses: 24 }, { pack: housingExpansion, games: 4, senses: 24 }, { pack: storyExpansion, games: 4, senses: 24 }, { pack: weatherExpansion, games: 4, senses: 24 }, { pack: digitalExpansion, games: 4, senses: 24 }, { pack: environmentExpansion, games: 4, senses: 24 }, { pack: cookingExpansion, games: 4, senses: 24 }, { pack: sportsExpansion, games: 4, senses: 24 }, { pack: postalExpansion, games: 4, senses: 24 }, { pack: cultureExpansion, games: 4, senses: 24 }, { pack: musicExpansion, games: 4, senses: 24 }, { pack: repairsExpansion, games: 4, senses: 24 }, { pack: gardenExpansion, games: 4, senses: 24 }, { pack: clothingExpansion, games: 4, senses: 24 }, { pack: transitExpansion, games: 2, senses: 12 }, { pack: readingExpansion, games: 2, senses: 12 }, { pack: museumExpansion, games: 2, senses: 12 }])('makes the $games-game expansion playable without changing the twenty core lessons', ({ pack, games, senses }) => {
+it.each([{ pack: expansion, games: 8, senses: 48 }, { pack: shoppingExpansion, games: 4, senses: 24 }, { pack: travelExpansion, games: 4, senses: 24 }, { pack: diningExpansion, games: 4, senses: 24 }, { pack: householdExpansion, games: 4, senses: 24 }, { pack: workStudyExpansion, games: 4, senses: 24 }, { pack: leisureExpansion, games: 4, senses: 24 }, { pack: healthExpansion, games: 4, senses: 24 }, { pack: moneyExpansion, games: 4, senses: 24 }, { pack: newsExpansion, games: 4, senses: 24 }, { pack: introductionsExpansion, games: 4, senses: 24 }, { pack: housingExpansion, games: 4, senses: 24 }, { pack: storyExpansion, games: 4, senses: 24 }, { pack: weatherExpansion, games: 4, senses: 24 }, { pack: digitalExpansion, games: 4, senses: 24 }, { pack: environmentExpansion, games: 4, senses: 24 }, { pack: cookingExpansion, games: 4, senses: 24 }, { pack: sportsExpansion, games: 4, senses: 24 }, { pack: postalExpansion, games: 4, senses: 24 }, { pack: cultureExpansion, games: 4, senses: 24 }, { pack: musicExpansion, games: 4, senses: 24 }, { pack: repairsExpansion, games: 4, senses: 24 }, { pack: gardenExpansion, games: 4, senses: 24 }, { pack: clothingExpansion, games: 4, senses: 24 }, { pack: transitExpansion, games: 2, senses: 12 }, { pack: readingExpansion, games: 2, senses: 12 }, { pack: museumExpansion, games: 2, senses: 12 }, { pack: spaceExpansion, games: 2, senses: 12 }])('makes the $games-game expansion playable without changing the twenty core lessons', ({ pack, games, senses }) => {
   checkCatalog(pack, false);
   const added = pack.chapters.flatMap(ch => ch.modules.flatMap(m => m.puzzles));
   expect(added).toHaveLength(games);
@@ -73,7 +74,7 @@ it('includes the thematic dictionary and contextual phrases, deduplicates meanin
   const keys = all.map(w => w.bur.toLowerCase() + '|' + w.ru.toLowerCase());
   expect(new Set(keys).size).toBe(all.length);
   for (const word of courseWords()) expect(all.find(w => w.id === word.id)?.ru).toBe(word.ru);
-  for (const sense of [...expansion.senses, ...shoppingExpansion.senses, ...travelExpansion.senses, ...diningExpansion.senses, ...householdExpansion.senses, ...workStudyExpansion.senses, ...leisureExpansion.senses, ...healthExpansion.senses, ...moneyExpansion.senses, ...newsExpansion.senses, ...introductionsExpansion.senses, ...housingExpansion.senses, ...storyExpansion.senses, ...weatherExpansion.senses, ...digitalExpansion.senses, ...environmentExpansion.senses, ...cookingExpansion.senses, ...sportsExpansion.senses, ...postalExpansion.senses, ...cultureExpansion.senses, ...musicExpansion.senses, ...repairsExpansion.senses, ...gardenExpansion.senses, ...clothingExpansion.senses, ...transitExpansion.senses, ...readingExpansion.senses, ...museumExpansion.senses]) expect(all.some(w => w.bur.toLowerCase() === sense.text && w.ru === sense.ru)).toBe(true);
+  for (const sense of [...expansion.senses, ...shoppingExpansion.senses, ...travelExpansion.senses, ...diningExpansion.senses, ...householdExpansion.senses, ...workStudyExpansion.senses, ...leisureExpansion.senses, ...healthExpansion.senses, ...moneyExpansion.senses, ...newsExpansion.senses, ...introductionsExpansion.senses, ...housingExpansion.senses, ...storyExpansion.senses, ...weatherExpansion.senses, ...digitalExpansion.senses, ...environmentExpansion.senses, ...cookingExpansion.senses, ...sportsExpansion.senses, ...postalExpansion.senses, ...cultureExpansion.senses, ...musicExpansion.senses, ...repairsExpansion.senses, ...gardenExpansion.senses, ...clothingExpansion.senses, ...transitExpansion.senses, ...readingExpansion.senses, ...museumExpansion.senses, ...spaceExpansion.senses]) expect(all.some(w => w.bur.toLowerCase() === sense.text && w.ru === sense.ru)).toBe(true);
   expect(all.filter(word => word.bur === 'pass').map(word => word.ru)).toEqual(expect.arrayContaining(['передавать мяч', 'проездной билет']));
   const transitPhrase = offlineGetWordDetail('expression-transit-crossroads').word;
   expect(transitPhrase.exampleBur).toContain('retrain');
@@ -97,8 +98,8 @@ it('does not leak English expressions or catalog words into Czech or Buryat', ()
 });
 
 it('links every expression to searchable theory and a separately saved practice result', () => {
-  expect(englishExpressions).toHaveLength(318);
-  expect(new Set(englishExpressions.map(x => x.id)).size).toBe(318);
+  expect(englishExpressions).toHaveLength(324);
+  expect(new Set(englishExpressions.map(x => x.id)).size).toBe(324);
   expect(new Set(expressionTopics.map(topic => topic.id)).size).toBe(expressionTopics.length);
   expect(new Set(englishExpressions.map(item => item.text.toLowerCase())).size).toBe(englishExpressions.length);
   const practices = englishBook.chapters.flatMap(chapter => chapter.practice ?? []);

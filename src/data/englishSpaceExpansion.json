@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "space26-telescope",
+      "text": "telescope",
+      "ru": "телескоп",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-planet",
+      "text": "planet",
+      "ru": "планета",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-constellation",
+      "text": "constellation",
+      "ru": "созвездие",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-galaxy",
+      "text": "galaxy",
+      "ru": "галактика",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-comet",
+      "text": "comet",
+      "ru": "комета",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-meteor",
+      "text": "meteor",
+      "ru": "метеор; световой след в атмосфере",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-rocket",
+      "text": "rocket",
+      "ru": "ракета",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-astronaut",
+      "text": "astronaut",
+      "ru": "космонавт; астронавт",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-satellite",
+      "text": "satellite",
+      "ru": "спутник небесного тела; искусственный спутник",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-orbit",
+      "text": "orbit",
+      "ru": "орбита",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-gravity",
+      "text": "gravity",
+      "ru": "гравитация; сила притяжения",
+      "pos": "noun"
+    },
+    {
+      "id": "space26-eclipse",
+      "text": "eclipse",
+      "ru": "затмение",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "space-and-sky",
+      "level": "B1",
+      "title": "Космос и наблюдение за небом",
+      "modules": [
+        {
+          "id": "space-observation",
+          "title": "Ночное небо, полёт и впечатления",
+          "bookChapters": [
+            14,
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "space-night-sky",
+              "title": "Рассмотреть ночное небо",
+              "words": [
+                {
+                  "id": "space-night-sky-telescope",
+                  "sense": "space26-telescope"
+                },
+                {
+                  "id": "space-night-sky-planet",
+                  "sense": "space26-planet"
+                },
+                {
+                  "id": "space-night-sky-constellation",
+                  "sense": "space26-constellation"
+                },
+                {
+                  "id": "space-night-sky-galaxy",
+                  "sense": "space26-galaxy"
+                },
+                {
+                  "id": "space-night-sky-comet",
+                  "sense": "space26-comet"
+                },
+                {
+                  "id": "space-night-sky-meteor",
+                  "sense": "space26-meteor"
+                }
+              ]
+            },
+            {
+              "id": "space-flight",
+              "title": "Обсудить космический полёт",
+              "words": [
+                {
+                  "id": "space-flight-rocket",
+                  "sense": "space26-rocket"
+                },
+                {
+                  "id": "space-flight-astronaut",
+                  "sense": "space26-astronaut"
+                },
+                {
+                  "id": "space-flight-satellite",
+                  "sense": "space26-satellite"
+                },
+                {
+                  "id": "space-flight-orbit",
+                  "sense": "space26-orbit"
+                },
+                {
+                  "id": "space-flight-gravity",
+                  "sense": "space26-gravity"
+                },
+                {
+                  "id": "space-flight-eclipse",
+                  "sense": "space26-eclipse"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
