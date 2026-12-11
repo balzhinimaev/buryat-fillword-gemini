@@ -1,9 +1,10 @@
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import DictionaryScreen from './DictionaryScreen';
 import * as api from '../services/api';
 import type { GameStore } from '../store/gameStore';
 vi.mock('../store/authStore', () => ({ useAuth: () => ({ state: { user: null } }) }));
+beforeEach(() => localStorage.clear());
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 const store = { state: { stats: { learnedWords: [] } }, goBack: vi.fn(), navigateToWord: vi.fn() } as unknown as GameStore;
 it('keeps the current category when the previous request finishes late', async () => {

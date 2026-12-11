@@ -11,6 +11,9 @@ import type { GameStore } from '../store/gameStore';
 import { getCategories, getWords, uploadWordAudio, type ApiCategory, type ApiWord } from '../services/api';
 import { useAuth } from '../store/authStore';
 import { hintOf, useGameLang } from '../services/gameLang';
+import { useLibraryView } from '../hooks/useLibraryView';
+import { courseStorageKey } from '../services/courseStorage';
+import { progressKey, PROGRESS_OWNER_EVENT } from '../services/progressStorage';
 import { WaveAudioButton } from '../components/WaveAudioButton';
 
 const WORDS_PER_PAGE = 50;
@@ -147,8 +150,20 @@ const QuickRecord: React.FC<{
 };
 
 const EMPTY_WORDS: ApiWord[] = [];
+const EMPTY_CATEGORIES: ApiCategory[] = [];
 
 export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => {
+  const [, refresh] = useState(0);
+  useEffect(() => {
+    const changed = () => refresh(value => value + 1);
+    window.addEventListener(PROGRESS_OWNER_EVENT, changed);
+    return () => window.removeEventListener(PROGRESS_OWNER_EVENT, changed);
+  }, []);
+  const scope = progressKey(courseStorageKey('dictionary'));
+  return <DictionaryView key={scope} store={store} />;
+};
+
+const DictionaryView: React.FC<DictionaryScreenProps> = ({ store }) => {
   const language = useGameLang(); // перерисовка подсказок при смене языка
   const { state, goBack, navigateToWord } = store;
   const { stats } = state;
@@ -158,11 +173,20 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
   useBackButton(() => goBack());
 
   // UI state
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [showLearnedOnly, setShowLearnedOnly] = useState(false);
-  const [expandedWordId, setExpandedWordId] = useState<string | null>(null);
-  const [visibleLimit, setVisibleLimit] = useState(WORDS_PER_PAGE);
+  const [view, updateView] = useLibraryView('dictionary', {
+    query: '', category: '', learned: 0, expanded: '', limit: WORDS_PER_PAGE, anchor: '',
+  });
+  const searchQuery = view.query;
+  const selectedCategory = view.category || null;
+  const showLearnedOnly = view.learned === 1;
+  const expandedWordId = view.expanded;
+  const visibleLimit = Math.max(WORDS_PER_PAGE, Math.floor(view.limit));
+  const pending = useRef(view.anchor);
+  const rows = useRef(new Map<string, HTMLButtonElement>());
+  const changeFilters = (patch: Partial<typeof view>) => {
+    pending.current = '';
+    updateView({ ...patch, anchor: '', limit: WORDS_PER_PAGE });
+  };
   const searchRef = useRef<HTMLInputElement>(null);
   const query = searchQuery.trim().toLocaleLowerCase();
   const filtering = Boolean(query || showLearnedOnly);
@@ -170,7 +194,8 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
   const hasFilters = filtering || selectedCategory !== null;
 
   // API data
-  const [apiCategories, setApiCategories] = useState<ApiCategory[]>([]);
+  const [categories, setApiCategories] = useState<ApiCategory[] | null>(null);
+  const apiCategories = categories ?? EMPTY_CATEGORIES;
   const { state: authState } = useAuth();
   const canRecordAudio = authState.user?.role === 'moderator' || authState.user?.role === 'admin';
   const [page, setPage] = useState<{ category: string | null; words: ApiWord[]; total: number; error: string | null; moreError?: boolean } | null>(null);
@@ -185,9 +210,11 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
 
   // Fetch categories on mount
   useEffect(() => {
+    let current = true;
     getCategories()
-      .then(cats => setApiCategories(cats.filter(c => c.isActive)))
-      .catch(err => console.error('Failed to load categories:', err));
+      .then(cats => { if (current) setApiCategories(cats.filter(c => c.isActive)); })
+      .catch(() => { if (current) setApiCategories([]); });
+    return () => { current = false; };
   }, []);
 
   // Fetch words
@@ -299,11 +326,28 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
     return result;
   }, [selectedCategory, filteredWords, apiCategories, visibleLimit]);
 
+  // Wait for the saved window (or the existing full-search scan), never chase an
+  // absent anchor with extra pages. Two frames run after App's screen reset.
+  useEffect(() => {
+    if (!pending.current || categories === null) return;
+    const missingCategory = selectedCategory && !categories.some(cat => cat._id === selectedCategory);
+    if (!missingCategory && (loading || loadingMore || error || activePage?.moreError)) return;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        if (!pending.current) return;
+        const target = !missingCategory && rows.current.get(pending.current);
+        const element = target || searchRef.current;
+        element?.focus({ preventScroll: true });
+        element?.scrollIntoView({ block: 'center', behavior: 'instant' });
+        pending.current = '';
+        updateView({ anchor: '', ...(missingCategory ? { category: '', expanded: '' } : {}) });
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [categories, loading, loadingMore, error, activePage, selectedCategory, updateView]);
+
   function resetFilters() {
-    setSearchQuery('');
-    setSelectedCategory(null);
-    setShowLearnedOnly(false);
-    setVisibleLimit(WORDS_PER_PAGE);
+    changeFilters({ query: '', category: '', learned: 0 });
     searchRef.current?.focus();
   }
 
@@ -322,18 +366,18 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
           <div className="relative mb-3">
             <Search size={19} aria-hidden className="ui-dimmed absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input ref={searchRef} type="text" aria-label="Поиск по слову или переводу" placeholder="Слово или перевод" value={searchQuery}
-              onChange={event => { setSearchQuery(event.target.value); setVisibleLimit(WORDS_PER_PAGE); }}
+              onChange={event => { changeFilters({ query: event.target.value }); }}
               className="w-full min-h-12 pl-10 pr-12 rounded-xl" />
-            {searchQuery && <button type="button" aria-label="Очистить поиск" onClick={() => { setSearchQuery(''); setVisibleLimit(WORDS_PER_PAGE); searchRef.current?.focus(); }}
+            {searchQuery && <button type="button" aria-label="Очистить поиск" onClick={() => { changeFilters({ query: '' }); searchRef.current?.focus(); }}
               className="absolute right-0 inset-y-0 w-11 grid place-items-center ui-dimmed"><X size={18} /></button>}
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" aria-pressed={showLearnedOnly} onClick={() => { setShowLearnedOnly(!showLearnedOnly); setVisibleLimit(WORDS_PER_PAGE); }}
+            <button type="button" aria-pressed={showLearnedOnly} onClick={() => { changeFilters({ learned: showLearnedOnly ? 0 : 1 }); }}
               className={cn('inline-flex gap-2 items-center min-h-11 px-3 rounded-xl border text-sm font-medium', showLearnedOnly ? 'ui-primary' : 'ui-secondary')}>
               <Check size={16} aria-hidden />Выученные
             </button>
             {apiCategories.length > 0 && <select aria-label="Категория слов" value={selectedCategory ?? ''}
-              onChange={event => { setSelectedCategory(event.target.value || null); setVisibleLimit(WORDS_PER_PAGE); }}
+              onChange={event => { changeFilters({ category: event.target.value }); }}
               className="ui-secondary flex-1 min-w-32 max-w-full min-h-11 px-2 rounded-xl border text-sm">
               <option value="">Все категории</option>
               {apiCategories.map(cat => <option key={cat._id} value={cat._id}>{cat.name}</option>)}
@@ -476,8 +520,9 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
                       {/* Collapsed row */}
                       <div className="flex items-center gap-3">
                         <button type="button" aria-expanded={isExpanded}
-                          onClick={() => setExpandedWordId(prev => prev === word._id ? null : word._id)}
-                          className="flex items-center gap-3 text-left min-h-11 min-w-0 flex-1 rounded-lg">
+                          ref={element => { if (element) rows.current.set(word._id, element); else rows.current.delete(word._id); }}
+                          onClick={() => updateView({ expanded: expandedWordId === word._id ? '' : word._id })}
+                          className="flex items-center gap-3 text-left min-h-11 min-w-0 flex-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
                           <span className="ui-soft ui-accent-text w-10 h-10 grid place-items-center rounded-xl shrink-0 font-bold" aria-hidden>{isLearned ? <Check size={18} /> : word.bur.charAt(0)}</span>
                           <span className="min-w-0 flex-1 break-words">
                             <span className="ui-text block font-semibold">{word.bur}</span>
@@ -610,7 +655,7 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
                               <div className="flex items-center gap-2 pt-1">
                                 {/* Open full page */}
                                 <button
-                                  onClick={(e) => { e.stopPropagation(); navigateToWord(word._id); }}
+                                  onClick={(e) => { e.stopPropagation(); updateView({ anchor: word._id, expanded: word._id }); navigateToWord(word._id); }}
                                   className={cn(
                                     "flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-medium transition-colors",
                                     isDark
@@ -639,7 +684,7 @@ export const DictionaryScreen: React.FC<DictionaryScreenProps> = ({ store }) => 
           <button type="button" className="ui-accent-text min-h-11 px-3 font-semibold" onClick={() => setPage({ ...activePage, moreError: false })}>Повторить загрузку</button>
         </div>}
         {!error && !loading && (filteredWords.length > visibleLimit || (!filtering && hasUnloaded)) && (
-          <button type="button" disabled={loadingMore || activePage?.moreError} onClick={() => setVisibleLimit(limit => limit + WORDS_PER_PAGE)}
+          <button type="button" disabled={loadingMore || activePage?.moreError} onClick={() => updateView({ limit: visibleLimit + WORDS_PER_PAGE })}
             className="ui-secondary min-h-11 w-full mt-4 rounded-xl border font-semibold disabled:opacity-60">{loadingMore ? 'Загружаем…' : 'Показать ещё'}</button>
         )}
       </main>
