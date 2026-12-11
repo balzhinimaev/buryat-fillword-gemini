@@ -199,7 +199,7 @@ const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
   const networkWord = supportsWordCommunity(wordId);
   const isAuthenticated = authState.isAuthenticated && !!getStoredTokens()?.refresh_token;
 
-  useBackButton(() => goBack());
+  useBackButton(goBack);
 
   // Основные данные
   const [data, setData] = useState<ApiWordDetailResponse | null>(null);
@@ -399,7 +399,7 @@ const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
     <div ref={startRef} tabIndex={-1} aria-label="Карточка слова" className={cn(theme.backgrounds.primaryGradient, 'min-h-[100dvh] flex flex-col relative overflow-x-hidden')}>
       <StickyHeader
         title={word ? capitalize(word.bur) : 'Слово'}
-        onBack={() => goBack()}
+        onBack={goBack}
       />
 
       {/* Декор */}
@@ -414,8 +414,9 @@ const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => goBack()}
-            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
+            onClick={goBack}
+            aria-label="Назад"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
           >
             <ArrowLeft size={22} />
           </motion.button>

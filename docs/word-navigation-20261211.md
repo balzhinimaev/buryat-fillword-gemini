@@ -63,3 +63,25 @@ git diff --check
 ```
 
 Results: 8/8 tests; TypeScript clean; lint zero errors and two existing exhaustive-deps warnings (App vkLogin and WordDetail allComments). Sequential web/Android builds and unchanged budgets pass: main JS **399.12/395.51 KiB**, CSS **119.94 KiB**. No browser testing, integration, push or deployment. App scroll/error-boundary wiring was code-reviewed and build-checked, not exercised by an App-level DOM test.
+
+## Accessible Back / Telegram follow-up
+
+- Main header Back now has Russian accessible name «Назад» and explicit minimum 44×44px sizing with centered icon.
+- Main header, StickyHeader and native Telegram Back all receive the same store goBack handler. Shared StickyHeader styling is unchanged.
+- Replaced the word-detail Back-hook stub with Telegram's BackButton fixture pattern from the lore tests. Verified one registered handler across A → B → C and every Back hop, then hide/unregister on return to the source; also verified native Back during loading/error.
+- DOM regression exercises both named main-header and revealed sticky-header controls against the same word/source history. Touch sizing is asserted through the CSS classes; no browser measurement or visual QA performed.
+
+Exact verification commands:
+
+```sh
+npx vitest run src/screens/WordDetailScreen.navigation.test.tsx src/screens/LoreArticleScreen.navigation.test.tsx src/store/gameStore.wordNavigation.test.tsx --maxWorkers=1
+npx eslint src/screens/WordDetailScreen.tsx src/screens/WordDetailScreen.navigation.test.tsx
+npx tsc -b
+npm run build:web
+npm run size:check
+npm run build:android
+npm run size:check
+git diff --check
+```
+
+All passed. Tests: 15/15. Lint: zero errors, one existing allComments exhaustive-deps warning. Sequential web/Android JS: **399.12/395.51 KiB / 400**; CSS: **120.01 KiB / 160**. Budgets unchanged. Logs: `/tmp/burlive-word-navigation-20261211/back-{tests,lint,types,build-web,size-web,build-android,size-android}.log`. No integration, push, deployment or browser testing.

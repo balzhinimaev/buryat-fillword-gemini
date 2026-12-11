@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import WordDetailScreen from './WordDetailScreen';
 import { ThemeProvider } from '../theme/ThemeContext';
@@ -7,8 +7,13 @@ import { useGameStore, type GameStore } from '../store/gameStore';
 import * as api from '../services/api';
 
 const auth = vi.hoisted(() => ({ authenticated: false }));
-const back = vi.hoisted(() => ({ current: () => {} }));
-vi.mock('../hooks/useTelegram', () => ({ useBackButton: (fn: () => void) => { back.current = fn; } }));
+const handlers = new Set<() => void>();
+let visible = false;
+function nativeBack() {
+  expect(visible).toBe(true);
+  expect(handlers.size).toBe(1);
+  act(() => [...handlers][0]());
+}
 vi.mock('../store/authStore', () => ({ useAuth: () => ({ state: { isAuthenticated: auth.authenticated, user: { _id: 'tester', role: 'user' } } }) }));
 vi.mock('../services/prefetch', () => ({ warmAudio: vi.fn() }));
 vi.mock('../components/lore/WordLoreCard', () => ({ WordLoreCard: () => null }));
@@ -25,8 +30,14 @@ function Harness() {
   return <ThemeProvider themeId="light">{current.state.currentScreen === 'wordDetail'
     ? <WordDetailScreen store={current} /> : <div>source:{current.state.currentScreen}</div>}</ThemeProvider>;
 }
-beforeEach(() => { auth.authenticated = false; localStorage.clear(); vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); });
-afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
+beforeEach(() => {
+  handlers.clear(); visible = false;
+  vi.stubGlobal('Telegram', { WebApp: { BackButton: {
+    onClick: (fn: () => void) => handlers.add(fn), offClick: (fn: () => void) => handlers.delete(fn),
+    show: () => { visible = true; }, hide: () => { visible = false; },
+  } } });
+  auth.authenticated = false; localStorage.clear(); vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); });
+afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 it('opens alternate meanings and related words, then hardware Back restores A and its source', async () => {
   vi.spyOn(api, 'getWordDetail').mockImplementation(async id => detail(id));
   render(<Harness />);
@@ -38,12 +49,14 @@ it('opens alternate meanings and related words, then hardware Back restores A an
   fireEvent.click(screen.getByRole('button', { name: /related C/ }));
   await screen.findAllByText('translationC');
   for (const id of ['B', 'A']) {
-    act(() => back.current());
+    nativeBack();
     await screen.findAllByText(`translation${id}`);
   }
-  act(() => back.current());
+  nativeBack();
   expect(screen.getByText('source:dictionary')).toBeInTheDocument();
   expect(store.state.selectedWordId).toBeNull();
+  expect(visible).toBe(false);
+  expect(handlers.size).toBe(0);
 });
 it('isolates pending A/B responses from C, including a late rejection', async () => {
   const pending = new Map<string, { resolve: (value: api.ApiWordDetailResponse) => void; reject: (error: Error) => void }>();
@@ -88,4 +101,37 @@ it('clears comment drafts and suggestion UI on a hop; late comment refresh canno
   expect(screen.getByPlaceholderText('Напишите комментарий…')).toHaveFocus();
   expect(screen.queryByText(`translation${a}`)).not.toBeInTheDocument();
   expect(screen.getAllByText(`translation${b}`).length).toBeGreaterThan(0);
+});
+
+it('uses the same word history for accessible main and sticky Back controls', async () => {
+  vi.spyOn(api, 'getWordDetail').mockImplementation(async id => detail(id));
+  render(<Harness />);
+  act(() => { store.navigate('dictionary'); store.navigateToWord('A'); });
+  await screen.findAllByText('translationA');
+  fireEvent.click(screen.getByRole('button', { name: /alternative B/ }));
+  await screen.findAllByText('translationB');
+  const mainBack = within(screen.getByRole('banner')).getByRole('button', { name: 'Назад' });
+  expect(mainBack).toHaveClass('min-w-[44px]', 'min-h-[44px]');
+  fireEvent.click(mainBack);
+  await screen.findAllByText('translationA');
+  fireEvent.scroll(window, { target: { scrollY: 400 } });
+  fireEvent.scroll(window, { target: { scrollY: 200 } });
+  const stickyBack = screen.getAllByRole('button', { name: 'Назад' }).find(button => !button.closest('header'));
+  expect(stickyBack).toBeDefined();
+  fireEvent.click(stickyBack!);
+  expect(screen.getByText('source:dictionary')).toBeInTheDocument();
+  expect(handlers.size).toBe(0);
+});
+
+it.each(['loading', 'error'])('supports Telegram native Back while word detail is %s', async state => {
+  const request = vi.spyOn(api, 'getWordDetail');
+  if (state === 'loading') request.mockReturnValue(new Promise(() => {}));
+  else request.mockRejectedValue(new Error('offline'));
+  render(<Harness />);
+  act(() => { store.navigate('dictionary'); store.navigateToWord('A'); });
+  if (state === 'error') await screen.findByText('offline');
+  nativeBack();
+  expect(screen.getByText('source:dictionary')).toBeInTheDocument();
+  expect(visible).toBe(false);
+  expect(handlers.size).toBe(0);
 });
