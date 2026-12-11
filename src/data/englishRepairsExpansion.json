@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "repair26-hammer",
+      "text": "hammer",
+      "ru": "молоток",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-screwdriver",
+      "text": "screwdriver",
+      "ru": "отвёртка",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-spanner",
+      "text": "spanner",
+      "ru": "гаечный ключ (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-pliers",
+      "text": "pliers",
+      "ru": "плоскогубцы; клещи",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-drill",
+      "text": "drill",
+      "ru": "дрель",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-chisel",
+      "text": "chisel",
+      "ru": "стамеска; долото",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-nail",
+      "text": "nail",
+      "ru": "гвоздь",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-screw",
+      "text": "screw",
+      "ru": "винт; шуруп",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-bolt",
+      "text": "bolt",
+      "ru": "болт",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-nut",
+      "text": "nut",
+      "ru": "гайка",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-washer",
+      "text": "washer",
+      "ru": "шайба",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-hinge",
+      "text": "hinge",
+      "ru": "петля (дверная или мебельная)",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-clamp",
+      "text": "clamp",
+      "ru": "зажим; струбцина",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-sandpaper",
+      "text": "sandpaper",
+      "ru": "наждачная бумага",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-workbench",
+      "text": "workbench",
+      "ru": "верстак",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-toolbox",
+      "text": "toolbox",
+      "ru": "ящик для инструментов",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-ladder",
+      "text": "ladder",
+      "ru": "приставная лестница; стремянка",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-vice",
+      "text": "vice",
+      "ru": "тиски (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "repair26-tighten",
+      "text": "tighten",
+      "ru": "затягивать; закреплять туже",
+      "pos": "verb"
+    },
+    {
+      "id": "repair26-loosen",
+      "text": "loosen",
+      "ru": "ослаблять; делать менее тугим",
+      "pos": "verb"
+    },
+    {
+      "id": "repair26-assemble",
+      "text": "assemble",
+      "ru": "собирать из частей",
+      "pos": "verb"
+    },
+    {
+      "id": "repair26-dismantle",
+      "text": "dismantle",
+      "ru": "разбирать на части",
+      "pos": "verb"
+    },
+    {
+      "id": "repair26-worn",
+      "text": "worn",
+      "ru": "изношенный",
+      "pos": "adjective"
+    },
+    {
+      "id": "repair26-spare",
+      "text": "spare",
+      "ru": "запасной",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "repairs-and-tools",
+      "level": "B1",
+      "title": "Ремонт и инструменты",
+      "modules": [
+        {
+          "id": "repair-tools",
+          "title": "Инструменты и крепёж",
+          "bookChapters": [
+            20
+          ],
+          "puzzles": [
+            {
+              "id": "repair-hand-tools",
+              "title": "Выбрать ручные инструменты",
+              "words": [
+                {
+                  "id": "repair-hand-tools-hammer",
+                  "sense": "repair26-hammer"
+                },
+                {
+                  "id": "repair-hand-tools-screwdriver",
+                  "sense": "repair26-screwdriver"
+                },
+                {
+                  "id": "repair-hand-tools-spanner",
+                  "sense": "repair26-spanner"
+                },
+                {
+                  "id": "repair-hand-tools-pliers",
+                  "sense": "repair26-pliers"
+                },
+                {
+                  "id": "repair-hand-tools-drill",
+                  "sense": "repair26-drill"
+                },
+                {
+                  "id": "repair-hand-tools-chisel",
+                  "sense": "repair26-chisel"
+                }
+              ]
+            },
+            {
+              "id": "repair-fasteners",
+              "title": "Крепёж и соединения",
+              "words": [
+                {
+                  "id": "repair-fasteners-nail",
+                  "sense": "repair26-nail"
+                },
+                {
+                  "id": "repair-fasteners-screw",
+                  "sense": "repair26-screw"
+                },
+                {
+                  "id": "repair-fasteners-bolt",
+                  "sense": "repair26-bolt"
+                },
+                {
+                  "id": "repair-fasteners-nut",
+                  "sense": "repair26-nut"
+                },
+                {
+                  "id": "repair-fasteners-washer",
+                  "sense": "repair26-washer"
+                },
+                {
+                  "id": "repair-fasteners-hinge",
+                  "sense": "repair26-hinge"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "repair-maintenance",
+          "title": "Мастерская и ремонт",
+          "bookChapters": [
+            18
+          ],
+          "puzzles": [
+            {
+              "id": "repair-workspace",
+              "title": "Оборудовать рабочее место",
+              "words": [
+                {
+                  "id": "repair-workspace-clamp",
+                  "sense": "repair26-clamp"
+                },
+                {
+                  "id": "repair-workspace-sandpaper",
+                  "sense": "repair26-sandpaper"
+                },
+                {
+                  "id": "repair-workspace-workbench",
+                  "sense": "repair26-workbench"
+                },
+                {
+                  "id": "repair-workspace-toolbox",
+                  "sense": "repair26-toolbox"
+                },
+                {
+                  "id": "repair-workspace-ladder",
+                  "sense": "repair26-ladder"
+                },
+                {
+                  "id": "repair-workspace-vice",
+                  "sense": "repair26-vice"
+                }
+              ]
+            },
+            {
+              "id": "repair-actions",
+              "title": "Сборка и состояние деталей",
+              "words": [
+                {
+                  "id": "repair-actions-tighten",
+                  "sense": "repair26-tighten"
+                },
+                {
+                  "id": "repair-actions-loosen",
+                  "sense": "repair26-loosen"
+                },
+                {
+                  "id": "repair-actions-assemble",
+                  "sense": "repair26-assemble"
+                },
+                {
+                  "id": "repair-actions-dismantle",
+                  "sense": "repair26-dismantle"
+                },
+                {
+                  "id": "repair-actions-worn",
+                  "sense": "repair26-worn"
+                },
+                {
+                  "id": "repair-actions-spare",
+                  "sense": "repair26-spare"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
