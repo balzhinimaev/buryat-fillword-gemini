@@ -19,3 +19,9 @@
 - The existing controlled `activeSet`/`onSetChange` contract already synchronizes both practice pickers. Additional assertions verify both pressed states after internal-to-outer reactivation and exactly one new result write after an explicit retry. Chapter identity, owner remount and invalid reader initial-set fallback are unchanged.
 - Focused navigation/practice suite: 39 tests passed. Full suite: 465 passed and three legacy synchronous focus assertions failed; those assertions now await deferred focus, and all 11 tests in the three affected files passed on rerun (468 tests covered overall). One worker and CLI-only 30-second test timeout retained.
 - Follow-up checks: changed-file lint passed (two existing unrelated warnings); TypeScript, web and Android web-assets builds and both size checks passed. Main JS remains 399.20 / 395.60 KiB (web / Android); CSS 119.94 KiB. No budget or timeout configuration changes, browser QA or deployment.
+
+## Course-switch acceptance follow-up
+
+- Added a regression switching an unfinished English practice to Czech and back through the existing course guard. Checked feedback and draft input reset, inactive practice controls disappear, and previously earned English scores remain unchanged. No production code changes were needed.
+- Navigation and expanded-practice suites passed together: 40 tests, one worker, CLI-only 30-second timeout. This rerun includes the parent-scroll-reset ordering harness, animation-frame cancellation, both selectors, and explicit retry recording one additional result.
+- Follow-up verification: changed-file lint passed (two existing unrelated warnings), TypeScript and both web/Android web-asset builds passed, and both unchanged size budgets passed (main JS 399.20 / 395.60 KiB, CSS 119.94 KiB). No browser QA or deployment.

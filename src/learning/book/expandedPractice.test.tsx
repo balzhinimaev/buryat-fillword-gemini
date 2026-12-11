@@ -278,3 +278,30 @@ it('preserves same-chapter attempts across outer and inner pickers, but resets o
   expect(screen.getByText('Проверено 0 из 10. Правильно: 0.')).toBeInTheDocument();
   expect(draft).not.toBeInTheDocument();
 });
+
+it('discards unfinished attempts across a course switch while retaining earned English scores', () => {
+  const chapter = book.chapters[0];
+  const training = chapter.practice![0];
+  saveBookProgress(p => ({ ...p, chapters: { [chapter.id]: { best: .8, practice: { [training.id]: { best: .9, latest: .9, wrong: [] } } } } }));
+  const saved = readBookProgress();
+  const view = render(<ThemeProvider themeId="light"><Harness /></ThemeProvider>);
+  fireEvent.click(screen.getByRole('button', { name: 'Учиться' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Практика' }));
+  const checkedIndex = training.questions.findIndex(q => q.type === 'choice');
+  solve(training.questions[checkedIndex], checkedIndex);
+  const draftIndex = training.questions.findIndex(q => q.type === 'input');
+  const draftName = `${draftIndex + 1}. ${training.questions[draftIndex].prompt}`;
+  fireEvent.change(within(screen.getByRole('group', { name: draftName })).getByRole('textbox'), { target: { value: 'unfinished before course switch' } });
+  expect(screen.getByText('Проверено 1 из 10. Правильно: 1.')).toBeInTheDocument();
+  setRuntimeCourse('cs-ru');
+  view.rerender(<ThemeProvider themeId="light"><Harness /></ThemeProvider>);
+  expect(screen.getByText('Эта книга доступна в английском курсе.')).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: 'Практика главы' })).not.toBeInTheDocument();
+  setRuntimeCourse('en-ru');
+  view.rerender(<ThemeProvider themeId="light"><Harness /></ThemeProvider>);
+  fireEvent.click(screen.getByRole('button', { name: 'Практика' }));
+  expect(screen.getByText('Проверено 0 из 10. Правильно: 0.')).toBeInTheDocument();
+  expect(within(screen.getByRole('group', { name: draftName })).getByRole('textbox')).toHaveValue('');
+  expect(screen.queryByText('Верно.')).not.toBeInTheDocument();
+  expect(readBookProgress()).toEqual(saved);
+});
