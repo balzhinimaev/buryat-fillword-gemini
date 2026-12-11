@@ -71,6 +71,7 @@ export interface GameSettings {
 
 export interface GameState {
   currentScreen: Screen;
+  wordHistory: (string | null)[]; // runtime-only word context aligned with screenHistory
   screenHistory: Screen[]; // стек навигации для кнопки «назад»
   selectedCategory: string | null;
   selectedLevelPack: string | null; // выбранный пакет уровней

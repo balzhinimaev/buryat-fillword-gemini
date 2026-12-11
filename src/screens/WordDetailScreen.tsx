@@ -182,7 +182,12 @@ InfoRow.displayName = 'InfoRow';
    Компонент
    ============================== */
 
-export const WordDetailScreen: React.FC<WordDetailScreenProps> = ({ store }) => {
+// A word owns its drafts, dialogs, players and async state, including on direct renders.
+export const WordDetailScreen: React.FC<WordDetailScreenProps> = ({ store }) => (
+  <WordDetailContent key={store.state.selectedWordId} store={store} />
+);
+
+const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
   const { state, goBack, navigateToWord } = store;
   const { isDark, theme } = useTheme();
   const { state: authState } = useAuth();

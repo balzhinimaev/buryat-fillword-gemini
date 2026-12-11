@@ -120,6 +120,7 @@ const defaultEndlessProgress: EndlessProgress = {
 const defaultGameState: GameState = {
   currentScreen: 'menu',
   screenHistory: [],
+  wordHistory: [],
   selectedCategory: null,
   selectedLevelPack: null,
   selectedEndlessLevel: null,
@@ -195,6 +196,7 @@ const loadState = (): GameState => {
       return {
         ...defaultGameState,
         ...parsed,
+        wordHistory: [],
         screenHistory: [], // не восстанавливаем историю навигации
         // Не восстанавливаем и текущий экран: рестарт прямо в 'game' сразу открывал
         // последний уровень, и если тот заблокирован (не хватает звёзд) — пользователь
@@ -216,6 +218,7 @@ const saveState = (state: GameState, owner: string, storageKey: string) => {
   try {
     const toSave: Partial<GameState> = { ...state };
     delete toSave.screenHistory;
+    delete toSave.wordHistory;
     writeOwnerProgress(storageKey, JSON.stringify(toSave), owner);
   } catch (e) {
     console.error('Failed to save game state:', e);
@@ -227,6 +230,12 @@ const XP_PER_LEVEL = 100;
 const XP_PER_WORD = 10;
 const XP_PER_STAR = 25;
 const XP_BONUS_FAST = 50; // Бонус за быстрое прохождение
+
+// Keep screen-only history compatible with existing source-screen consumers.
+const pushHistory = (state: GameState) => ({
+  screenHistory: [...state.screenHistory, state.currentScreen],
+  wordHistory: [...state.wordHistory, state.selectedWordId],
+});
 
 // Хук для управления состоянием игры
 export const useGameStore = () => {
@@ -243,7 +252,7 @@ export const useGameStore = () => {
   const navigate = useCallback((screen: Screen) => {
     setState(prev => ({
       ...prev,
-      screenHistory: screen === 'menu' ? [] : screen === prev.currentScreen ? prev.screenHistory : [...prev.screenHistory, prev.currentScreen],
+      ...(screen === 'menu' ? { screenHistory: [], wordHistory: [] } : screen === prev.currentScreen ? {} : pushHistory(prev)),
       ...(screen === 'menu' ? { campaignPreferredModuleId: null, campaignModuleEntry: null } : {}),
       currentScreen: screen,
     }));
@@ -254,10 +263,14 @@ export const useGameStore = () => {
     setState(prev => {
       const history = [...prev.screenHistory];
       const previousScreen = history.pop() || 'menu';
+      const wordHistory = [...prev.wordHistory];
+      const selectedWordId = wordHistory.pop() ?? null;
       return {
         ...prev,
         screenHistory: history,
         currentScreen: previousScreen,
+        wordHistory,
+        selectedWordId,
       };
     });
   }, []);
@@ -268,23 +281,28 @@ export const useGameStore = () => {
   const replaceScreen = useCallback((screen: Screen) => {
     setState(prev => {
       const history = [...prev.screenHistory];
+      const wordHistory = [...prev.wordHistory];
+      let selectedWordId = prev.selectedWordId;
       if (history[history.length - 1] === screen) {
         history.pop();
+        selectedWordId = wordHistory.pop() ?? null;
       }
 
       return {
         ...prev,
         screenHistory: history,
         currentScreen: screen,
+        wordHistory,
+        selectedWordId,
       };
     });
   }, []);
 
   // Навигация к детальной странице слова
   const navigateToWord = useCallback((wordId: string) => {
-    setState(prev => ({
+    setState(prev => prev.currentScreen === 'wordDetail' && prev.selectedWordId === wordId ? prev : ({
       ...prev,
-      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      ...pushHistory(prev),
       selectedWordId: wordId,
       currentScreen: 'wordDetail' as Screen,
     }));
@@ -293,7 +311,7 @@ export const useGameStore = () => {
   const navigateToLoreArticle = useCallback((loreId: string) => {
     setState(prev => ({
       ...prev,
-      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      ...pushHistory(prev),
       selectedLoreId: loreId,
       currentScreen: 'loreArticle' as Screen,
     }));
@@ -302,7 +320,7 @@ export const useGameStore = () => {
   const openFillwordChapter = useCallback((chapterId: string, moduleId?: string) => {
     setState(prev => ({
       ...prev,
-      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      ...pushHistory(prev),
       fillwordChapterId: chapterId,
       fillwordModuleId: moduleId,
       currentScreen: moduleId ? 'fillwordTopics' : 'fillwordModules',
@@ -312,9 +330,7 @@ export const useGameStore = () => {
   const navigateToBookChapter = useCallback((id: string, practice?: string) => {
     setState(prev => ({
       ...prev,
-      screenHistory: prev.currentScreen === 'bookChapter'
-        ? prev.screenHistory
-        : [...prev.screenHistory, prev.currentScreen],
+      ...(prev.currentScreen === 'bookChapter' ? {} : pushHistory(prev)),
       selectedBookChapter: id,
       selectedBookPractice: practice,
       currentScreen: 'bookChapter' as Screen,
@@ -325,9 +341,7 @@ export const useGameStore = () => {
     setState(prev => ({
       ...prev,
       // урок → урок («следующий») не копит историю: back всегда ведёт в план
-      screenHistory: prev.currentScreen === 'textbookLesson'
-        ? prev.screenHistory
-        : [...prev.screenHistory, prev.currentScreen],
+      ...(prev.currentScreen === 'textbookLesson' ? {} : pushHistory(prev)),
       selectedTextbookUnit: slug,
       currentScreen: 'textbookLesson' as Screen,
     }));
@@ -336,7 +350,7 @@ export const useGameStore = () => {
   const selectCategory = useCallback((categoryId: string) => {
     setState(prev => ({ 
       ...prev, 
-      screenHistory: prev.currentScreen === 'game' ? prev.screenHistory : [...prev.screenHistory, prev.currentScreen],
+      ...(prev.currentScreen === 'game' ? {} : pushHistory(prev)),
       ...(prev.currentScreen !== 'game' && prev.currentScreen !== 'levels' ? { campaignPreferredModuleId: null, campaignModuleEntry: null } : {}),
       selectedCategory: categoryId,
       gameMode: 'campaign',
@@ -366,7 +380,7 @@ export const useGameStore = () => {
   const selectLevelPack = useCallback((packId: string) => {
     setState(prev => ({ 
       ...prev, 
-      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      ...pushHistory(prev),
       selectedLevelPack: packId,
       currentScreen: 'levelPack' 
     }));
@@ -376,7 +390,7 @@ export const useGameStore = () => {
   const selectEndlessLevel = useCallback((level: number) => {
     setState(prev => ({ 
       ...prev, 
-      screenHistory: prev.currentScreen === 'game' ? prev.screenHistory : [...prev.screenHistory, prev.currentScreen],
+      ...(prev.currentScreen === 'game' ? {} : pushHistory(prev)),
       selectedEndlessLevel: level,
       gameMode: 'endless',
       currentScreen: 'game' 
@@ -387,7 +401,7 @@ export const useGameStore = () => {
   const startDailyGame = useCallback(() => {
     setState(prev => ({
       ...prev,
-      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      ...pushHistory(prev),
       gameMode: 'daily',
       currentScreen: 'game',
     }));
@@ -398,7 +412,7 @@ export const useGameStore = () => {
   const navigateToLevelEditor = useCallback((levelNumber: number | null) => {
     setState(prev => ({
       ...prev,
-      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      ...pushHistory(prev),
       adminEditLevelNumber: levelNumber,
       currentScreen: 'adminLevelEditor' as Screen,
     }));
@@ -409,7 +423,7 @@ export const useGameStore = () => {
   const navigateToDailyWordEditor = useCallback((date: string | null) => {
     setState(prev => ({
       ...prev,
-      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      ...pushHistory(prev),
       adminEditDailyDate: date,
       currentScreen: 'adminDailyWord' as Screen,
     }));
@@ -419,7 +433,7 @@ export const useGameStore = () => {
   const navigateToCampaignMapEditor = useCallback((lessonSlug: string) => {
     setState(prev => ({
       ...prev,
-      screenHistory: [...prev.screenHistory, prev.currentScreen],
+      ...pushHistory(prev),
       adminCampaignMapLessonSlug: lessonSlug,
       currentScreen: 'adminCampaignMaps' as Screen,
     }));
