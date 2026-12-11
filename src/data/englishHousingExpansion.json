@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "housing26-flat",
+      "text": "flat",
+      "ru": "квартира (британский английский)",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-apartment",
+      "text": "apartment",
+      "ru": "квартира",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-studio",
+      "text": "studio",
+      "ru": "квартира-студия",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-bungalow",
+      "text": "bungalow",
+      "ru": "одноэтажный жилой дом",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-cottage",
+      "text": "cottage",
+      "ru": "небольшой загородный дом",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-property",
+      "text": "property",
+      "ru": "недвижимость; объект недвижимости",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-lodger",
+      "text": "lodger",
+      "ru": "жилец, снимающий комнату в чужом доме",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-lease",
+      "text": "lease",
+      "ru": "договор аренды",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-tenancy",
+      "text": "tenancy",
+      "ru": "аренда жилья; срок проживания по найму",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-rental",
+      "text": "rental",
+      "ru": "съёмное жильё",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-unfurnished",
+      "text": "unfurnished",
+      "ru": "без мебели (о жилье)",
+      "pos": "adjective"
+    },
+    {
+      "id": "housing26-building",
+      "text": "building",
+      "ru": "здание",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-attic",
+      "text": "attic",
+      "ru": "чердак",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-basement",
+      "text": "basement",
+      "ru": "подвал; подвальный этаж",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-hallway",
+      "text": "hallway",
+      "ru": "прихожая; коридор",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-driveway",
+      "text": "driveway",
+      "ru": "подъездная дорожка к дому",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-upstairs",
+      "text": "upstairs",
+      "ru": "наверху; на верхний этаж",
+      "pos": "adverb"
+    },
+    {
+      "id": "housing26-downstairs",
+      "text": "downstairs",
+      "ru": "внизу; на нижний этаж",
+      "pos": "adverb"
+    },
+    {
+      "id": "housing26-pavement",
+      "text": "pavement",
+      "ru": "тротуар (британский английский)",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-crossroads",
+      "text": "crossroads",
+      "ru": "перекрёсток",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-underpass",
+      "text": "underpass",
+      "ru": "подземный переход или проезд",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-alley",
+      "text": "alley",
+      "ru": "переулок; узкий проход между зданиями",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-suburb",
+      "text": "suburb",
+      "ru": "пригород; окраинный район города",
+      "pos": "noun"
+    },
+    {
+      "id": "housing26-neighbourhood",
+      "text": "neighbourhood",
+      "ru": "район; окрестности (британское написание)",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "housing-neighbourhood",
+      "title": "Жильё и район: переезд и ориентиры",
+      "level": "A2",
+      "modules": [
+        {
+          "id": "housing-moving",
+          "title": "Выбрать жильё и обжиться",
+          "bookChapters": [
+            3
+          ],
+          "puzzles": [
+            {
+              "id": "housing-types",
+              "title": "Выбрать тип жилья",
+              "words": [
+                {
+                  "id": "housing-types-flat",
+                  "sense": "housing26-flat"
+                },
+                {
+                  "id": "housing-types-apartment",
+                  "sense": "housing26-apartment"
+                },
+                {
+                  "id": "housing-types-studio",
+                  "sense": "housing26-studio"
+                },
+                {
+                  "id": "housing-types-bungalow",
+                  "sense": "housing26-bungalow"
+                },
+                {
+                  "id": "housing-types-cottage",
+                  "sense": "housing26-cottage"
+                },
+                {
+                  "id": "housing-types-property",
+                  "sense": "housing26-property"
+                }
+              ]
+            },
+            {
+              "id": "housing-renting",
+              "title": "Понять объявление об аренде",
+              "words": [
+                {
+                  "id": "housing-renting-lodger",
+                  "sense": "housing26-lodger"
+                },
+                {
+                  "id": "housing-renting-lease",
+                  "sense": "housing26-lease"
+                },
+                {
+                  "id": "housing-renting-tenancy",
+                  "sense": "housing26-tenancy"
+                },
+                {
+                  "id": "housing-renting-rental",
+                  "sense": "housing26-rental"
+                },
+                {
+                  "id": "housing-renting-unfurnished",
+                  "sense": "housing26-unfurnished"
+                },
+                {
+                  "id": "housing-renting-building",
+                  "sense": "housing26-building"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "housing-location",
+          "title": "Описать дом и район",
+          "bookChapters": [
+            5
+          ],
+          "puzzles": [
+            {
+              "id": "housing-layout",
+              "title": "Описать расположение комнат",
+              "words": [
+                {
+                  "id": "housing-layout-attic",
+                  "sense": "housing26-attic"
+                },
+                {
+                  "id": "housing-layout-basement",
+                  "sense": "housing26-basement"
+                },
+                {
+                  "id": "housing-layout-hallway",
+                  "sense": "housing26-hallway"
+                },
+                {
+                  "id": "housing-layout-driveway",
+                  "sense": "housing26-driveway"
+                },
+                {
+                  "id": "housing-layout-upstairs",
+                  "sense": "housing26-upstairs"
+                },
+                {
+                  "id": "housing-layout-downstairs",
+                  "sense": "housing26-downstairs"
+                }
+              ]
+            },
+            {
+              "id": "housing-neighbourhood",
+              "title": "Найти дорогу в районе",
+              "words": [
+                {
+                  "id": "housing-neighbourhood-pavement",
+                  "sense": "housing26-pavement"
+                },
+                {
+                  "id": "housing-neighbourhood-crossroads",
+                  "sense": "housing26-crossroads"
+                },
+                {
+                  "id": "housing-neighbourhood-underpass",
+                  "sense": "housing26-underpass"
+                },
+                {
+                  "id": "housing-neighbourhood-alley",
+                  "sense": "housing26-alley"
+                },
+                {
+                  "id": "housing-neighbourhood-suburb",
+                  "sense": "housing26-suburb"
+                },
+                {
+                  "id": "housing-neighbourhood-neighbourhood",
+                  "sense": "housing26-neighbourhood"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
