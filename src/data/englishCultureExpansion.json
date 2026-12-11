@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "culture26-novel",
+      "text": "novel",
+      "ru": "роман",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-paperback",
+      "text": "paperback",
+      "ru": "книга в мягкой обложке",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-hardback",
+      "text": "hardback",
+      "ru": "книга в твёрдом переплёте",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-genre",
+      "text": "genre",
+      "ru": "жанр",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-biography",
+      "text": "biography",
+      "ru": "биография",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-fiction",
+      "text": "fiction",
+      "ru": "художественная литература",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-nonfiction",
+      "text": "nonfiction",
+      "ru": "нехудожественная литература",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-sequel",
+      "text": "sequel",
+      "ru": "продолжение книги или фильма",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-adaptation",
+      "text": "adaptation",
+      "ru": "адаптация произведения; экранизация",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-screenplay",
+      "text": "screenplay",
+      "ru": "киносценарий",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-spoiler",
+      "text": "spoiler",
+      "ru": "спойлер; раскрытие сюжетной детали",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-cliffhanger",
+      "text": "cliffhanger",
+      "ru": "напряжённый обрыв повествования",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-subtitle",
+      "text": "subtitle",
+      "ru": "субтитр",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-dubbing",
+      "text": "dubbing",
+      "ru": "дубляж",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-cast",
+      "text": "cast",
+      "ru": "актёрский состав",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-director",
+      "text": "director",
+      "ru": "режиссёр",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-soundtrack",
+      "text": "soundtrack",
+      "ru": "звуковая дорожка фильма; саундтрек",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-screening",
+      "text": "screening",
+      "ru": "показ фильма",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-review",
+      "text": "review",
+      "ru": "рецензия; отзыв о произведении",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-critic",
+      "text": "critic",
+      "ru": "критик",
+      "pos": "noun"
+    },
+    {
+      "id": "culture26-predictable",
+      "text": "predictable",
+      "ru": "предсказуемый",
+      "pos": "adjective"
+    },
+    {
+      "id": "culture26-overrated",
+      "text": "overrated",
+      "ru": "переоценённый",
+      "pos": "adjective"
+    },
+    {
+      "id": "culture26-believable",
+      "text": "believable",
+      "ru": "правдоподобный",
+      "pos": "adjective"
+    },
+    {
+      "id": "culture26-masterpiece",
+      "text": "masterpiece",
+      "ru": "шедевр",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "culture-books-films",
+      "level": "B1",
+      "title": "Книги и кино",
+      "modules": [
+        {
+          "id": "culture-reading",
+          "title": "От книги к экранизации",
+          "bookChapters": [
+            20
+          ],
+          "puzzles": [
+            {
+              "id": "culture-formats",
+              "title": "Выбрать книгу",
+              "words": [
+                {
+                  "id": "culture-formats-novel",
+                  "sense": "culture26-novel"
+                },
+                {
+                  "id": "culture-formats-paperback",
+                  "sense": "culture26-paperback"
+                },
+                {
+                  "id": "culture-formats-hardback",
+                  "sense": "culture26-hardback"
+                },
+                {
+                  "id": "culture-formats-genre",
+                  "sense": "culture26-genre"
+                },
+                {
+                  "id": "culture-formats-biography",
+                  "sense": "culture26-biography"
+                },
+                {
+                  "id": "culture-formats-fiction",
+                  "sense": "culture26-fiction"
+                }
+              ]
+            },
+            {
+              "id": "culture-story",
+              "title": "Обсудить историю без спойлеров",
+              "words": [
+                {
+                  "id": "culture-story-nonfiction",
+                  "sense": "culture26-nonfiction"
+                },
+                {
+                  "id": "culture-story-sequel",
+                  "sense": "culture26-sequel"
+                },
+                {
+                  "id": "culture-story-adaptation",
+                  "sense": "culture26-adaptation"
+                },
+                {
+                  "id": "culture-story-screenplay",
+                  "sense": "culture26-screenplay"
+                },
+                {
+                  "id": "culture-story-spoiler",
+                  "sense": "culture26-spoiler"
+                },
+                {
+                  "id": "culture-story-cliffhanger",
+                  "sense": "culture26-cliffhanger"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "culture-viewing",
+          "title": "Просмотр и впечатления",
+          "bookChapters": [
+            15
+          ],
+          "puzzles": [
+            {
+              "id": "culture-screen",
+              "title": "Посмотреть фильм",
+              "words": [
+                {
+                  "id": "culture-screen-subtitle",
+                  "sense": "culture26-subtitle"
+                },
+                {
+                  "id": "culture-screen-dubbing",
+                  "sense": "culture26-dubbing"
+                },
+                {
+                  "id": "culture-screen-cast",
+                  "sense": "culture26-cast"
+                },
+                {
+                  "id": "culture-screen-director",
+                  "sense": "culture26-director"
+                },
+                {
+                  "id": "culture-screen-soundtrack",
+                  "sense": "culture26-soundtrack"
+                },
+                {
+                  "id": "culture-screen-screening",
+                  "sense": "culture26-screening"
+                }
+              ]
+            },
+            {
+              "id": "culture-review",
+              "title": "Поделиться впечатлениями",
+              "words": [
+                {
+                  "id": "culture-review-review",
+                  "sense": "culture26-review"
+                },
+                {
+                  "id": "culture-review-critic",
+                  "sense": "culture26-critic"
+                },
+                {
+                  "id": "culture-review-predictable",
+                  "sense": "culture26-predictable"
+                },
+                {
+                  "id": "culture-review-overrated",
+                  "sense": "culture26-overrated"
+                },
+                {
+                  "id": "culture-review-believable",
+                  "sense": "culture26-believable"
+                },
+                {
+                  "id": "culture-review-masterpiece",
+                  "sense": "culture26-masterpiece"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

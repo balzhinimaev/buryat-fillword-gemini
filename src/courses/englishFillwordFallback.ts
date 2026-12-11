@@ -17,6 +17,7 @@ import environmentExpansion from '../data/englishEnvironmentExpansion.json';
 import cookingExpansion from '../data/englishCookingExpansion.json';
 import sportsExpansion from '../data/englishSportsExpansion.json';
 import postalExpansion from '../data/englishPostalExpansion.json';
+import cultureExpansion from '../data/englishCultureExpansion.json';
 import { englishCourse } from './english';
 import type { CourseLesson } from './model';
 import type { StudyLevel } from '../learning/book/bookLevels';
@@ -687,7 +688,7 @@ export const fillwordChapters: FillwordChapter[] = [
     ] },
   ] },
 
-  ...[expansion, shoppingExpansion, travelExpansion, diningExpansion, householdExpansion, workStudyExpansion, leisureExpansion, healthExpansion, moneyExpansion, newsExpansion, introductionsExpansion, housingExpansion, storyExpansion, weatherExpansion, digitalExpansion, environmentExpansion, cookingExpansion, sportsExpansion, postalExpansion].flatMap(pack => pack.chapters.map(chapter => ({ ...chapter, level: chapter.level as StudyLevel,
+  ...[expansion, shoppingExpansion, travelExpansion, diningExpansion, householdExpansion, workStudyExpansion, leisureExpansion, healthExpansion, moneyExpansion, newsExpansion, introductionsExpansion, housingExpansion, storyExpansion, weatherExpansion, digitalExpansion, environmentExpansion, cookingExpansion, sportsExpansion, postalExpansion, cultureExpansion].flatMap(pack => pack.chapters.map(chapter => ({ ...chapter, level: chapter.level as StudyLevel,
     modules: chapter.modules.map(module => ({ ...module,
       puzzles: module.puzzles.map(game => ({ id: game.id, title: game.title,
         words: game.words.map(ref => {
