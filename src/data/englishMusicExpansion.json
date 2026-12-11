@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "music26-melody",
+      "text": "melody",
+      "ru": "мелодия",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-chorus",
+      "text": "chorus",
+      "ru": "припев",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-lyrics",
+      "text": "lyrics",
+      "ru": "текст песни; слова песни",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-ballad",
+      "text": "ballad",
+      "ru": "баллада",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-single",
+      "text": "single",
+      "ru": "сингл; отдельный музыкальный релиз",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-duet",
+      "text": "duet",
+      "ru": "дуэт",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-accompanist",
+      "text": "accompanist",
+      "ru": "аккомпаниатор",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-audition",
+      "text": "audition",
+      "ru": "прослушивание; проба для отбора исполнителя",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-soloist",
+      "text": "soloist",
+      "ru": "солист",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-conductor",
+      "text": "conductor",
+      "ru": "дирижёр",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-orchestra",
+      "text": "orchestra",
+      "ru": "оркестр",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-choir",
+      "text": "choir",
+      "ru": "хор",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-gig",
+      "text": "gig",
+      "ru": "концерт; выступление (разг.)",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-encore",
+      "text": "encore",
+      "ru": "дополнительный номер на бис",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-applause",
+      "text": "applause",
+      "ru": "аплодисменты",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-backstage",
+      "text": "backstage",
+      "ru": "за кулисами",
+      "pos": "adverb"
+    },
+    {
+      "id": "music26-headliner",
+      "text": "headliner",
+      "ru": "главный исполнитель концерта или фестиваля",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-stage",
+      "text": "stage",
+      "ru": "сцена для выступлений",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-acoustic",
+      "text": "acoustic",
+      "ru": "акустический; без электронного усиления (о звучании)",
+      "pos": "adjective"
+    },
+    {
+      "id": "music26-instrumental",
+      "text": "instrumental",
+      "ru": "инструментальный; без пения",
+      "pos": "adjective"
+    },
+    {
+      "id": "music26-catchy",
+      "text": "catchy",
+      "ru": "легко запоминающийся (о мелодии)",
+      "pos": "adjective"
+    },
+    {
+      "id": "music26-tempo",
+      "text": "tempo",
+      "ru": "темп музыки",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-harmony",
+      "text": "harmony",
+      "ru": "гармония; сочетание одновременно звучащих нот",
+      "pos": "noun"
+    },
+    {
+      "id": "music26-vocalist",
+      "text": "vocalist",
+      "ru": "вокалист",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "music-and-concerts",
+      "level": "B1",
+      "title": "Музыка и концерты",
+      "modules": [
+        {
+          "id": "music-making",
+          "title": "Песни и репетиции",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "music-song",
+              "title": "Мелодия и слова песни",
+              "words": [
+                {
+                  "id": "music-song-melody",
+                  "sense": "music26-melody"
+                },
+                {
+                  "id": "music-song-chorus",
+                  "sense": "music26-chorus"
+                },
+                {
+                  "id": "music-song-lyrics",
+                  "sense": "music26-lyrics"
+                },
+                {
+                  "id": "music-song-ballad",
+                  "sense": "music26-ballad"
+                },
+                {
+                  "id": "music-song-single",
+                  "sense": "music26-single"
+                },
+                {
+                  "id": "music-song-duet",
+                  "sense": "music26-duet"
+                }
+              ]
+            },
+            {
+              "id": "music-rehearsal",
+              "title": "Подготовка выступления",
+              "words": [
+                {
+                  "id": "music-rehearsal-accompanist",
+                  "sense": "music26-accompanist"
+                },
+                {
+                  "id": "music-rehearsal-audition",
+                  "sense": "music26-audition"
+                },
+                {
+                  "id": "music-rehearsal-soloist",
+                  "sense": "music26-soloist"
+                },
+                {
+                  "id": "music-rehearsal-conductor",
+                  "sense": "music26-conductor"
+                },
+                {
+                  "id": "music-rehearsal-orchestra",
+                  "sense": "music26-orchestra"
+                },
+                {
+                  "id": "music-rehearsal-choir",
+                  "sense": "music26-choir"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "music-live",
+          "title": "Концерты и впечатления",
+          "bookChapters": [
+            19
+          ],
+          "puzzles": [
+            {
+              "id": "music-concert",
+              "title": "На концерте",
+              "words": [
+                {
+                  "id": "music-concert-gig",
+                  "sense": "music26-gig"
+                },
+                {
+                  "id": "music-concert-encore",
+                  "sense": "music26-encore"
+                },
+                {
+                  "id": "music-concert-applause",
+                  "sense": "music26-applause"
+                },
+                {
+                  "id": "music-concert-backstage",
+                  "sense": "music26-backstage"
+                },
+                {
+                  "id": "music-concert-headliner",
+                  "sense": "music26-headliner"
+                },
+                {
+                  "id": "music-concert-stage",
+                  "sense": "music26-stage"
+                }
+              ]
+            },
+            {
+              "id": "music-sound",
+              "title": "Описать звучание",
+              "words": [
+                {
+                  "id": "music-sound-acoustic",
+                  "sense": "music26-acoustic"
+                },
+                {
+                  "id": "music-sound-instrumental",
+                  "sense": "music26-instrumental"
+                },
+                {
+                  "id": "music-sound-catchy",
+                  "sense": "music26-catchy"
+                },
+                {
+                  "id": "music-sound-tempo",
+                  "sense": "music26-tempo"
+                },
+                {
+                  "id": "music-sound-harmony",
+                  "sense": "music26-harmony"
+                },
+                {
+                  "id": "music-sound-vocalist",
+                  "sense": "music26-vocalist"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
