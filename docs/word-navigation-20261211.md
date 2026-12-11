@@ -126,3 +126,21 @@ git diff --check
 ```
 
 All passed: 7/7 focused tests, lint without warnings/errors, TypeScript, sequential web/Android builds and unchanged budgets. Main JS **399.12/395.51 KiB / 400**; CSS **120.01 KiB / 160**. Logs: `/tmp/burlive-word-navigation-20261211/admin-{tests,lint,types,build-web,size-web,build-android,size-android}.log`. No browser testing, integration, push or deployment.
+
+## Authorized integration verification
+
+Parent authorized integration and push after the queued fixes; all were present through `69cf54b`. Merged into the clean shared `feat/original-engine-courses-20261113` as `ecc1e3cf3fb8d55d4f17ca67d51894d5ea380dec`, preserving concurrent vocabulary commit `bff6079f3b78b7fae742ef427ae21fc6086ae0c6` without conflicts. Earlier no-integration/push statements describe their respective checkpoints, not this final authorization.
+
+Exact checks on the combined tree:
+
+```sh
+npx vitest run src/screens/AdminScreen.navigation.test.tsx src/screens/WordDetailScreen.navigation.test.tsx src/store/gameStore.wordNavigation.test.tsx src/components/WordNavigation.media.test.tsx src/screens/DictionaryScreen.return.test.tsx --maxWorkers=1
+npx eslint src/App.tsx src/store/gameStore.ts src/types.ts src/screens/AdminScreen.tsx src/screens/WordDetailScreen.tsx src/components/PronunciationControl.tsx src/components/contribution/AudioRecorderField.tsx src/components/contribution/SuggestPronunciation.tsx
+npm run build:web
+npm run size:check
+npm run build:android
+npm run size:check
+git diff --check
+```
+
+All passed: 36/36 tests in five files; lint zero errors and the two existing App/WordDetail warnings. Both sequential profile builds include `tsc -b` and passed. Web/Android JS **399.12/395.51 KiB / 400**; CSS **120.01 KiB / 160**, with budgets unchanged. Logs: `/tmp/burlive-word-navigation-20261211/integration-{tests,lint,build-web,size-web,build-android,size-android}.log`. No browser testing, full suite, deployment, or live publication. Documentation-only final record follows the verified merge; push outcome is reported separately after remote verification.
