@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "health26-symptom",
+      "text": "symptom",
+      "ru": "симптом",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-ache",
+      "text": "ache",
+      "ru": "ноющая боль",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-sneeze",
+      "text": "sneeze",
+      "ru": "чихать",
+      "pos": "verb"
+    },
+    {
+      "id": "health26-nausea",
+      "text": "nausea",
+      "ru": "тошнота",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-rash",
+      "text": "rash",
+      "ru": "сыпь",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-cold",
+      "text": "cold",
+      "ru": "простуда",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-sore",
+      "text": "sore",
+      "ru": "болезненный; болящий",
+      "pos": "adjective"
+    },
+    {
+      "id": "health26-dizzy",
+      "text": "dizzy",
+      "ru": "испытывающий головокружение",
+      "pos": "adjective"
+    },
+    {
+      "id": "health26-swollen",
+      "text": "swollen",
+      "ru": "опухший; отёкший",
+      "pos": "adjective"
+    },
+    {
+      "id": "health26-itchy",
+      "text": "itchy",
+      "ru": "зудящий",
+      "pos": "adjective"
+    },
+    {
+      "id": "health26-tired",
+      "text": "tired",
+      "ru": "уставший",
+      "pos": "adjective"
+    },
+    {
+      "id": "health26-painful",
+      "text": "painful",
+      "ru": "причиняющий боль; болезненный",
+      "pos": "adjective"
+    },
+    {
+      "id": "health26-pharmacy",
+      "text": "pharmacy",
+      "ru": "аптека",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-patient",
+      "text": "patient",
+      "ru": "пациент; пациентка",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-prescription",
+      "text": "prescription",
+      "ru": "рецепт на лекарство",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-referral",
+      "text": "referral",
+      "ru": "направление к специалисту",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-checkup",
+      "text": "checkup",
+      "ru": "медицинский осмотр (амер.; брит. check-up)",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-recovery",
+      "text": "recovery",
+      "ru": "выздоровление; восстановление",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-thermometer",
+      "text": "thermometer",
+      "ru": "термометр; градусник",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-bandage",
+      "text": "bandage",
+      "ru": "бинт; повязка",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-bruise",
+      "text": "bruise",
+      "ru": "синяк; кровоподтёк",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-sprain",
+      "text": "sprain",
+      "ru": "растяжение связок сустава",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-leaflet",
+      "text": "leaflet",
+      "ru": "информационный листок; листок-вкладыш",
+      "pos": "noun"
+    },
+    {
+      "id": "health26-capsule",
+      "text": "capsule",
+      "ru": "капсула (лекарственная форма)",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "health-wellbeing",
+      "title": "Здоровье и самочувствие: симптомы и приём",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "health-description",
+          "title": "Самочувствие и рассказ о симптомах",
+          "bookChapters": [
+            12,
+            18
+          ],
+          "puzzles": [
+            {
+              "id": "health-symptoms",
+              "title": "Назвать симптомы",
+              "words": [
+                {
+                  "id": "health-symptoms-symptom",
+                  "sense": "health26-symptom"
+                },
+                {
+                  "id": "health-symptoms-ache",
+                  "sense": "health26-ache"
+                },
+                {
+                  "id": "health-symptoms-sneeze",
+                  "sense": "health26-sneeze"
+                },
+                {
+                  "id": "health-symptoms-nausea",
+                  "sense": "health26-nausea"
+                },
+                {
+                  "id": "health-symptoms-rash",
+                  "sense": "health26-rash"
+                },
+                {
+                  "id": "health-symptoms-cold",
+                  "sense": "health26-cold"
+                }
+              ]
+            },
+            {
+              "id": "health-feelings",
+              "title": "Описать самочувствие",
+              "words": [
+                {
+                  "id": "health-feelings-sore",
+                  "sense": "health26-sore"
+                },
+                {
+                  "id": "health-feelings-dizzy",
+                  "sense": "health26-dizzy"
+                },
+                {
+                  "id": "health-feelings-swollen",
+                  "sense": "health26-swollen"
+                },
+                {
+                  "id": "health-feelings-itchy",
+                  "sense": "health26-itchy"
+                },
+                {
+                  "id": "health-feelings-tired",
+                  "sense": "health26-tired"
+                },
+                {
+                  "id": "health-feelings-painful",
+                  "sense": "health26-painful"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "health-appointments",
+          "title": "Запись, осмотр и восстановление",
+          "bookChapters": [
+            12,
+            18
+          ],
+          "puzzles": [
+            {
+              "id": "health-visit",
+              "title": "Разобраться в записи и направлении",
+              "words": [
+                {
+                  "id": "health-visit-pharmacy",
+                  "sense": "health26-pharmacy"
+                },
+                {
+                  "id": "health-visit-patient",
+                  "sense": "health26-patient"
+                },
+                {
+                  "id": "health-visit-prescription",
+                  "sense": "health26-prescription"
+                },
+                {
+                  "id": "health-visit-referral",
+                  "sense": "health26-referral"
+                },
+                {
+                  "id": "health-visit-checkup",
+                  "sense": "health26-checkup"
+                },
+                {
+                  "id": "health-visit-recovery",
+                  "sense": "health26-recovery"
+                }
+              ]
+            },
+            {
+              "id": "health-care",
+              "title": "Понять слова в кабинете и аптеке",
+              "words": [
+                {
+                  "id": "health-care-thermometer",
+                  "sense": "health26-thermometer"
+                },
+                {
+                  "id": "health-care-bandage",
+                  "sense": "health26-bandage"
+                },
+                {
+                  "id": "health-care-bruise",
+                  "sense": "health26-bruise"
+                },
+                {
+                  "id": "health-care-sprain",
+                  "sense": "health26-sprain"
+                },
+                {
+                  "id": "health-care-leaflet",
+                  "sense": "health26-leaflet"
+                },
+                {
+                  "id": "health-care-capsule",
+                  "sense": "health26-capsule"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
