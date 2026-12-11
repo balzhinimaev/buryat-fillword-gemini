@@ -20,7 +20,7 @@
 
 ## Limits / delivery
 
-No browser/visual QA, full-suite rerun, Android APK/device check, deployment, integration or push. DOM tests verify focus and scroll calls/order, not physical viewport geometry. Isolated sibling worktree `dictionary-return-20261211`, branch `feat/dictionary-return-20261211`, based on `d8e7630`. Shared frontend remains untouched; parent controls integration/push timing.
+No browser/visual QA, full-suite rerun, Android APK/device check or deployment. DOM tests verify focus and scroll calls/order, not physical viewport geometry. Isolated sibling worktree `dictionary-return-20261211`, branch `feat/dictionary-return-20261211`, originally based on `d8e7630`, rebased onto `542ded5` for final delivery. Parent authorized integration and push after verification.
 
 ## Parent acceptance follow-up
 
@@ -34,3 +34,10 @@ No browser/visual QA, full-suite rerun, Android APK/device check, deployment, in
 - Added English and Czech all-at-once catalogue regressions: empty categories, >50-row detail return, retained expansion, and exactly one word request per mount. Existing Buryat fixtures paginate by offset/limit and cover return after page failure/retry. These are service-boundary DOM mocks, not live API or browser checks.
 - Bounded visible limits to integer 50–10,000; learned-only remains enabled only by numeric `1`. Added malformed negative/fractional limit and invalid learned-flag coverage.
 - Focused suite: **15 tests passed**, including both existing request regressions. Changed-file ESLint, `npx tsc -b`, and `git diff --check` passed. Heavy web/Android builds remain paused at parent's request; previous measurements are not measurements of this revision.
+
+
+## Final rebased verification
+
+- Rebased without conflicts onto shared `542ded5d13432a9e4e7bbd01576cc0c7e72b16a3`. `git range-diff d8e7630..991b280 542ded5..9baa47b` confirms all three dictionary patches unchanged. Upstream changes affect BookHome and its tests only; the passing 15 focused dictionary tests and changed-file ESLint were not redundantly rerun.
+- Sequential `npm run build:web && npm run size:check`, then `npm run build:android && npm run size:check`: both passed, including TypeScript in both profiles. Final main JS: **399.25 KiB web / 395.65 KiB Android**; CSS **119.94 KiB** in both. Unchanged default limits: **400 KiB JS / 160 KiB CSS**, no overrides. Existing build warnings remain.
+- `git diff --check` passed; isolated and shared worktrees were clean before integration. Delivery uses a fast-forward to `feat/original-engine-courses-20261113`, preserving the prior return/practice commits; remote SHA is verified after push.
