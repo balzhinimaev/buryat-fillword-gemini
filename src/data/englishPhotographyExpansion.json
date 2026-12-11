@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "photo26-camera",
+      "text": "camera",
+      "ru": "фотоаппарат; камера",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-lens",
+      "text": "lens",
+      "ru": "объектив; линза",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-tripod",
+      "text": "tripod",
+      "ru": "штатив; тренога",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-shutter",
+      "text": "shutter",
+      "ru": "затвор камеры",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-aperture",
+      "text": "aperture",
+      "ru": "диафрагма; отверстие объектива",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-flash",
+      "text": "flash",
+      "ru": "фотовспышка",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-exposure",
+      "text": "exposure",
+      "ru": "экспозиция (в фотографии)",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-focus",
+      "text": "focus",
+      "ru": "фокус; резкость изображения",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-foreground",
+      "text": "foreground",
+      "ru": "передний план",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-snapshot",
+      "text": "snapshot",
+      "ru": "любительский снимок",
+      "pos": "noun"
+    },
+    {
+      "id": "photo26-blurry",
+      "text": "blurry",
+      "ru": "размытый; нечёткий",
+      "pos": "adjective"
+    },
+    {
+      "id": "photo26-silhouette",
+      "text": "silhouette",
+      "ru": "силуэт",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "photography-camera",
+      "level": "B1",
+      "title": "Фотография: камера, резкость и свет",
+      "modules": [
+        {
+          "id": "photo-technique",
+          "title": "Подготовить камеру и обсудить снимок",
+          "bookChapters": [
+            14,
+            24
+          ],
+          "puzzles": [
+            {
+              "id": "photo-equipment",
+              "title": "Подготовить камеру к съёмке",
+              "words": [
+                {
+                  "id": "photo-equipment-camera",
+                  "sense": "photo26-camera"
+                },
+                {
+                  "id": "photo-equipment-lens",
+                  "sense": "photo26-lens"
+                },
+                {
+                  "id": "photo-equipment-tripod",
+                  "sense": "photo26-tripod"
+                },
+                {
+                  "id": "photo-equipment-shutter",
+                  "sense": "photo26-shutter"
+                },
+                {
+                  "id": "photo-equipment-aperture",
+                  "sense": "photo26-aperture"
+                },
+                {
+                  "id": "photo-equipment-flash",
+                  "sense": "photo26-flash"
+                }
+              ]
+            },
+            {
+              "id": "photo-result",
+              "title": "Обсудить резкость и свет",
+              "words": [
+                {
+                  "id": "photo-result-exposure",
+                  "sense": "photo26-exposure"
+                },
+                {
+                  "id": "photo-result-focus",
+                  "sense": "photo26-focus"
+                },
+                {
+                  "id": "photo-result-foreground",
+                  "sense": "photo26-foreground"
+                },
+                {
+                  "id": "photo-result-snapshot",
+                  "sense": "photo26-snapshot"
+                },
+                {
+                  "id": "photo-result-blurry",
+                  "sense": "photo26-blurry"
+                },
+                {
+                  "id": "photo-result-silhouette",
+                  "sense": "photo26-silhouette"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
