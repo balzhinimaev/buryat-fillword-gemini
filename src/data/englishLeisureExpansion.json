@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "leisure26-outing",
+      "text": "outing",
+      "ru": "совместная прогулка; короткая поездка ради отдыха",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-picnic",
+      "text": "picnic",
+      "ru": "пикник",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-hike",
+      "text": "hike",
+      "ru": "пеший поход",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-stroll",
+      "text": "stroll",
+      "ru": "неторопливая прогулка",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-barbecue",
+      "text": "barbecue",
+      "ru": "барбекю; пикник с приготовлением еды на решётке",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-leisure",
+      "text": "leisure",
+      "ru": "досуг; свободное от обязанностей время",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-venue",
+      "text": "venue",
+      "ru": "место проведения мероприятия",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-exhibition",
+      "text": "exhibition",
+      "ru": "выставка",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-festival",
+      "text": "festival",
+      "ru": "фестиваль",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-performance",
+      "text": "performance",
+      "ru": "представление; выступление",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-rehearsal",
+      "text": "rehearsal",
+      "ru": "репетиция",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-interval",
+      "text": "interval",
+      "ru": "антракт (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-invitation",
+      "text": "invitation",
+      "ru": "приглашение",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-reunion",
+      "text": "reunion",
+      "ru": "встреча после долгой разлуки",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-gathering",
+      "text": "gathering",
+      "ru": "собрание; встреча компании",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-companion",
+      "text": "companion",
+      "ru": "спутник; товарищ по совместному занятию",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-host",
+      "text": "host",
+      "ru": "хозяин приёма; принимающая сторона",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-acquaintance",
+      "text": "acquaintance",
+      "ru": "знакомый; знакомая",
+      "pos": "noun"
+    },
+    {
+      "id": "leisure26-accept",
+      "text": "accept",
+      "ru": "принимать приглашение или предложение",
+      "pos": "verb"
+    },
+    {
+      "id": "leisure26-decline",
+      "text": "decline",
+      "ru": "отклонять приглашение или предложение",
+      "pos": "verb"
+    },
+    {
+      "id": "leisure26-postpone",
+      "text": "postpone",
+      "ru": "откладывать; переносить на более позднее время",
+      "pos": "verb"
+    },
+    {
+      "id": "leisure26-cancel",
+      "text": "cancel",
+      "ru": "отменять",
+      "pos": "verb"
+    },
+    {
+      "id": "leisure26-join",
+      "text": "join",
+      "ru": "присоединяться к человеку или группе",
+      "pos": "verb"
+    },
+    {
+      "id": "leisure26-unwind",
+      "text": "unwind",
+      "ru": "расслабляться после напряжения",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "leisure-meetups",
+      "title": "Досуг и встречи: приглашения и планы",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "leisure-choices",
+          "title": "Отдых и культурные события",
+          "bookChapters": [
+            13,
+            27
+          ],
+          "puzzles": [
+            {
+              "id": "leisure-outdoors",
+              "title": "Выбрать отдых на свежем воздухе",
+              "words": [
+                {
+                  "id": "leisure-outdoors-outing",
+                  "sense": "leisure26-outing"
+                },
+                {
+                  "id": "leisure-outdoors-picnic",
+                  "sense": "leisure26-picnic"
+                },
+                {
+                  "id": "leisure-outdoors-hike",
+                  "sense": "leisure26-hike"
+                },
+                {
+                  "id": "leisure-outdoors-stroll",
+                  "sense": "leisure26-stroll"
+                },
+                {
+                  "id": "leisure-outdoors-barbecue",
+                  "sense": "leisure26-barbecue"
+                },
+                {
+                  "id": "leisure-outdoors-leisure",
+                  "sense": "leisure26-leisure"
+                }
+              ]
+            },
+            {
+              "id": "leisure-events",
+              "title": "Выбрать культурное событие",
+              "words": [
+                {
+                  "id": "leisure-events-venue",
+                  "sense": "leisure26-venue"
+                },
+                {
+                  "id": "leisure-events-exhibition",
+                  "sense": "leisure26-exhibition"
+                },
+                {
+                  "id": "leisure-events-festival",
+                  "sense": "leisure26-festival"
+                },
+                {
+                  "id": "leisure-events-performance",
+                  "sense": "leisure26-performance"
+                },
+                {
+                  "id": "leisure-events-rehearsal",
+                  "sense": "leisure26-rehearsal"
+                },
+                {
+                  "id": "leisure-events-interval",
+                  "sense": "leisure26-interval"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leisure-arrangements",
+          "title": "Компания и изменение планов",
+          "bookChapters": [
+            13,
+            27
+          ],
+          "puzzles": [
+            {
+              "id": "leisure-company",
+              "title": "Собрать компанию",
+              "words": [
+                {
+                  "id": "leisure-company-invitation",
+                  "sense": "leisure26-invitation"
+                },
+                {
+                  "id": "leisure-company-reunion",
+                  "sense": "leisure26-reunion"
+                },
+                {
+                  "id": "leisure-company-gathering",
+                  "sense": "leisure26-gathering"
+                },
+                {
+                  "id": "leisure-company-companion",
+                  "sense": "leisure26-companion"
+                },
+                {
+                  "id": "leisure-company-host",
+                  "sense": "leisure26-host"
+                },
+                {
+                  "id": "leisure-company-acquaintance",
+                  "sense": "leisure26-acquaintance"
+                }
+              ]
+            },
+            {
+              "id": "leisure-decisions",
+              "title": "Ответить на приглашение и изменить планы",
+              "words": [
+                {
+                  "id": "leisure-decisions-accept",
+                  "sense": "leisure26-accept"
+                },
+                {
+                  "id": "leisure-decisions-decline",
+                  "sense": "leisure26-decline"
+                },
+                {
+                  "id": "leisure-decisions-postpone",
+                  "sense": "leisure26-postpone"
+                },
+                {
+                  "id": "leisure-decisions-cancel",
+                  "sense": "leisure26-cancel"
+                },
+                {
+                  "id": "leisure-decisions-join",
+                  "sense": "leisure26-join"
+                },
+                {
+                  "id": "leisure-decisions-unwind",
+                  "sense": "leisure26-unwind"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,11 +11,11 @@ const guides: { level: StudyLevel; title: string; outcome: string; references: s
   { level: 'A1', title: 'Первые шаги', outcome: 'Научитесь читать, представляться, задавать простые вопросы и говорить о своём дне.',
     references: ['sounds', 'pronouns', 'articles', 'tenses', 'irregular', 'modals', 'prepositions', 'polite-phrases'] },
   { level: 'A2', title: 'Повседневное общение', outcome: 'Расскажите о прошлом, договоритесь о планах, сравните варианты и дайте совет.',
-    references: ['articles', 'quantity', 'comparison', 'tenses', 'irregular', 'modals', 'shopping-phrases', 'travel-departure', 'restaurant-order', 'restaurant-requests', 'household-routine', 'household-sharing'] },
+    references: ['articles', 'quantity', 'comparison', 'tenses', 'irregular', 'modals', 'shopping-phrases', 'travel-departure', 'restaurant-order', 'restaurant-requests', 'household-routine', 'household-sharing', 'leisure-invitations'] },
   { level: 'B1', title: 'Самостоятельная речь', outcome: 'Связывайте мысли, пересказывайте чужие слова и объясняйте свою точку зрения.',
-    references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check', 'digital-phrasal-verbs', 'study-collocations', 'shopping-value', 'travel-backup', 'study-deadlines', 'team-workload'] },
+    references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check', 'digital-phrasal-verbs', 'study-collocations', 'shopping-value', 'travel-backup', 'study-deadlines', 'team-workload', 'leisure-invitations', 'leisure-plans'] },
   { level: 'B2', title: 'Точность в разговоре', outcome: 'Выражайте степень уверенности, обсуждайте условия и расставляйте смысловые акценты.',
-    references: ['conditionals', 'modals', 'verb-patterns', 'self-check', 'conversation-idioms'] },
+    references: ['conditionals', 'modals', 'verb-patterns', 'self-check', 'conversation-idioms', 'leisure-plans'] },
 ];
 
 export const levelGuides = guides.map(guide => {
