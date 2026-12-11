@@ -96,10 +96,34 @@ it('typing cancels pending restoration while async pages finish', async () => {
   let resolve!: (value: api.ApiWordsResponse) => void;
   vi.mocked(api.getWords).mockReturnValueOnce(new Promise(done => { resolve = done; }));
   fireEvent.click(screen.getByRole('button', { name: 'Return' }));
-  const input = screen.getByRole('textbox'); input.focus();
+  const input = screen.getByRole('textbox'); act(() => input.focus());
   fireEvent.change(input, { target: { value: 'word3' } });
   await act(async () => resolve({ words, total: 101 })); await flushFrames();
   expect(input).toHaveFocus(); expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+});
+it('search focus without typing cancels return while the saved second page is pending', async () => {
+  render(<Harness />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Показать ещё' }));
+  fireEvent.click(await screen.findByRole('button', { name: /^word75 translation75/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Подробнее' }));
+  let resolve!: (value: api.ApiWordsResponse) => void;
+  vi.mocked(api.getWords)
+    .mockResolvedValueOnce({ words: words.slice(0, 50), total: 101 })
+    .mockReturnValueOnce(new Promise(done => { resolve = done; }));
+  fireEvent.click(screen.getByRole('button', { name: 'Return' }));
+  await waitFor(() => expect(resolve).toBeDefined());
+  const input = screen.getByRole('textbox');
+  act(() => input.focus()); // Focus transition shared by click and Tab; no input change.
+  expect(input).toHaveValue('');
+  await act(async () => resolve({ words: words.slice(50, 100), total: 101 }));
+  await screen.findByText('word75'); await flushFrames();
+  expect(input).toHaveFocus();
+  expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+  const saved = JSON.parse(localStorage.getItem(progressKey(courseStorageKey('library-view:v1:dictionary')))!);
+  expect(saved).toMatchObject({ anchor: '', query: '', expanded: 'w75', limit: 100 });
+  cleanup(); render(<Harness />);
+  await screen.findByText('word75'); await flushFrames();
+  expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
 });
 it('isolates owners and courses and discards late requests from the previous scope', async () => {
   let resolve!: (value: api.ApiWordsResponse) => void;

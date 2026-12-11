@@ -41,3 +41,10 @@ No browser/visual QA, full-suite rerun, Android APK/device check or deployment. 
 - Rebased without conflicts onto shared `542ded5d13432a9e4e7bbd01576cc0c7e72b16a3`. `git range-diff d8e7630..991b280 542ded5..9baa47b` confirms all three dictionary patches unchanged. Upstream changes affect BookHome and its tests only; the passing 15 focused dictionary tests and changed-file ESLint were not redundantly rerun.
 - Sequential `npm run build:web && npm run size:check`, then `npm run build:android && npm run size:check`: both passed, including TypeScript in both profiles. Final main JS: **399.25 KiB web / 395.65 KiB Android**; CSS **119.94 KiB** in both. Unchanged default limits: **400 KiB JS / 160 KiB CSS**, no overrides. Existing build warnings remain.
 - `git diff --check` passed; isolated and shared worktrees were clean before integration. Delivery uses a fast-forward to `feat/original-engine-courses-20261113`, preserving the prior return/practice commits; remote SHA is verified after push.
+
+## Search-focus review fix
+
+- Search focus now cancels and persistently clears pending detail return even without typing, retaining query, category, learned filter, expansion and visible count. Automatic fallback consumes its pending anchor before focusing search, avoiding a competing preference update.
+- Added a real detail unmount/remount regression with page two deferred: focus search without changing its value, resolve pagination, and assert no focus/scroll theft or restoration on a later mount.
+- Focused command above: **16 tests passed**, including existing request, retry and fallback cases. Changed-file ESLint (`npx eslint src/screens/DictionaryScreen.tsx src/screens/DictionaryScreen.return.test.tsx`) and `git diff --check` passed.
+- Sequential web and Android builds plus size checks passed, including TypeScript in both. Main JS **399.25 / 395.65 KiB**, CSS **119.94 KiB**; unchanged **400 / 160 KiB** limits. No browser QA, deployment, content/API edits or new dependencies.

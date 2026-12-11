@@ -337,9 +337,9 @@ const DictionaryView: React.FC<DictionaryScreenProps> = ({ store }) => {
         if (!pending.current) return;
         const target = !missingCategory && rows.current.get(pending.current);
         const element = target || searchRef.current;
+        pending.current = '';
         element?.focus({ preventScroll: true });
         element?.scrollIntoView({ block: 'center', behavior: 'instant' });
-        pending.current = '';
         updateView({ anchor: '', ...(missingCategory ? { category: '', expanded: '' } : {}) });
       });
     });
@@ -366,6 +366,7 @@ const DictionaryView: React.FC<DictionaryScreenProps> = ({ store }) => {
           <div className="relative mb-3">
             <Search size={19} aria-hidden className="ui-dimmed absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input ref={searchRef} type="text" aria-label="Поиск по слову или переводу" placeholder="Слово или перевод" value={searchQuery}
+              onFocus={() => { if (pending.current) { pending.current = ''; updateView({ anchor: '' }); } }}
               onChange={event => { changeFilters({ query: event.target.value }); }}
               className="w-full min-h-12 pl-10 pr-12 rounded-xl" />
             {searchQuery && <button type="button" aria-label="Очистить поиск" onClick={() => { changeFilters({ query: '' }); searchRef.current?.focus(); }}
