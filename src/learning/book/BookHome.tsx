@@ -18,11 +18,13 @@ import { BookTable } from './BookTable';
 import { chapterPassed, chapterMistakes, useBookProgress } from './bookProgress';
 import { searchText, type BookChapter } from './model';
 import { useLibraryView } from '../../hooks/useLibraryView';
+import { useLibraryShelf, libraryCollection } from '../../hooks/useLibraryShelf';
+import { LibraryCollectionPicker } from '../../components/LibraryCollectionPicker';
 import { matchesTerms, normaliseSearch, searchExcerpt, searchTerms } from '../../utils/librarySearch';
 
 const index = new Map(book.chapters.map(ch => [ch.id, normaliseSearch(searchText(ch))]));
 const chapterNumber = (ch: BookChapter) => ch.id.slice(3);
-const libraryDefaults = { tab: 'chapters', query: '', filter: 'all', limit: 12, anchor: '' };
+const libraryDefaults = { tab: 'chapters', query: '', filter: 'all', collection: 'all', limit: 12, anchor: '' };
 
 export function BookHome({ store }: { store: GameStore }) {
   const { progress, update } = useBookProgress();
@@ -31,6 +33,8 @@ export function BookHome({ store }: { store: GameStore }) {
   const scope = chaptersFor(level);
   const { lastChapter, resume } = readingStart(progress, level);
   const [view, updateView] = useLibraryView('book', libraryDefaults);
+  const shelf = useLibraryShelf('book-topics');
+  const collection = libraryCollection(view.collection);
   const tab = ['chapters', 'topics', 'reference', 'words', 'practice'].includes(view.tab) ? view.tab : 'chapters';
   const [practiceSelection, setPracticeSelection] = useState({ chapter: resume.id, set: resume.id + '-practice' });
   const practiceChapter = scope.find(ch => ch.id === practiceSelection.chapter) ?? resume;
@@ -53,9 +57,11 @@ export function BookHome({ store }: { store: GameStore }) {
   const topicResults = chapters.flatMap(ch => ch.sections.flatMap(section => {
     const text = [section.title, section.body, ...section.examples.flat(), ...(section.table?.rows.flat() ?? [])].join(' ');
     return matchesTerms(ch.title + ' ' + text, terms) ? [{ chapter: ch, section, text }] : [];
-  }));
+  })).filter(item => collection === 'all' || shelf[collection].includes(item.section.id));
+  if (collection === 'recent') topicResults.sort((a, b) => shelf.recent.indexOf(a.section.id) - shelf.recent.indexOf(b.section.id));
   const topicLimit = Math.max(12, view.limit);
   const openTopic = (chapter: BookChapter, section: string) => {
+    shelf.remember(section);
     updateView({ anchor: section });
     update(current => ({ ...current, chapters: { ...current.chapters, [chapter.id]: { ...current.chapters[chapter.id], section } } }));
     store.navigateToBookChapter(chapter.id);
@@ -153,17 +159,25 @@ export function BookHome({ store }: { store: GameStore }) {
     {(tab === 'topics' || terms.length > 0) && <section className="book-topics" aria-labelledby="book-topics-title">
       <div className="book-section-heading"><div><p className="book-eyebrow">Сразу к нужному материалу{level && ' · ' + level}</p><h2 id="book-topics-title">{terms.length ? 'Найденные темы' : 'Темы и выражения'}</h2></div></div>
       <p className="book-muted book-small">Правила, фразы и диалоги — откройте нужную тему без пролистывания всей главы.</p>
+      <LibraryCollectionPicker label="Подборка тем" value={collection} onChange={collection => updateView({ collection, limit: 12, anchor: '' })} />
+      {collection !== 'all' && <p className="book-muted book-small">{collection === 'recent' ? 'Последние 24 темы, открытые из этого каталога. Сначала недавние; открытие не означает прохождение.' : 'Отдельные темы, отложенные для текущего аккаунта на этом устройстве. Закладки глав остаются в разделе «Главы».'}</p>}
       <p className="book-topic-count" role="status">Тем: {topicResults.length} · показано {Math.min(topicLimit, topicResults.length)}</p>
-      <div className="book-topic-list">{topicResults.slice(0, topicLimit).map(({ chapter, section, text }) => <button type="button" className="book-topic-card" id={'book-topic-' + section.id} key={section.id} aria-label={'Открыть тему: ' + section.title} aria-describedby={'book-topic-context-' + section.id} onClick={() => openTopic(chapter, section.id)}>
+      <div className="book-topic-list">{topicResults.slice(0, topicLimit).map(({ chapter, section, text }, index) => <div className="book-topic-item" key={section.id}><button type="button" className="book-topic-card" id={'book-topic-' + section.id} aria-label={'Открыть тему: ' + section.title} aria-describedby={'book-topic-context-' + section.id} onClick={() => openTopic(chapter, section.id)}>
         <span className="book-topic-context" id={'book-topic-context-' + section.id}><span className="book-level">{chapter.level === 'Старт' ? 'A1' : chapter.level}</span>Глава {chapterNumber(chapter)} · {chapter.title}</span>
         <strong>{section.title}</strong><span className="book-topic-excerpt">{searchExcerpt(terms.length ? text : section.body, query)}</span>
         <span className="book-topic-action">Открыть тему<ArrowUpRight size={16} aria-hidden="true" /></span>
-      </button>)}</div>
+      </button><button type="button" className="book-topic-save" aria-label={(shelf.saved.includes(section.id) ? 'Убрать из отложенных: ' : 'Отложить тему: ') + section.title} aria-pressed={shelf.saved.includes(section.id)} onClick={() => {
+        shelf.toggleSaved(section.id);
+        if (collection === 'saved') {
+          const next = topicResults[index + 1] ?? topicResults[index - 1];
+          requestAnimationFrame(() => { (document.getElementById('book-topic-' + next?.section.id) ?? searchInput.current)?.focus(); });
+        }
+      }}><Bookmark size={16} fill={shelf.saved.includes(section.id) ? 'currentColor' : 'none'} aria-hidden="true" />{shelf.saved.includes(section.id) ? 'Отложено' : 'На потом'}</button></div>)}</div>
       {topicResults.length > topicLimit && <button type="button" className="book-button book-topics-more" onClick={() => {
         updateView({ limit: topicLimit + 12 });
         requestAnimationFrame(() => document.getElementById('book-topic-' + topicResults[topicLimit].section.id)?.focus());
       }}>Показать ещё {Math.min(12, topicResults.length - topicLimit)} тем</button>}
-      {!topicResults.length && <div className="book-empty"><p>Подходящих тем нет. Попробуйте другое слово или выберите все уровни.</p><button type="button" className="book-button" onClick={() => { updateView({ query: '', filter: 'all', limit: 12, anchor: '' }); searchInput.current?.focus(); }}>Сбросить поиск</button>{level && <button type="button" className="book-button" onClick={() => selectLevel(undefined)}>Искать на всех уровнях</button>}</div>}
+      {!topicResults.length && <div className="book-empty"><p>{collection === 'saved' && !shelf.saved.length ? 'Отложенных тем пока нет. Нажмите «На потом» у нужной темы — она появится здесь.' : collection === 'recent' && !shelf.recent.length ? 'Откройте тему из каталога — здесь появится быстрый доступ к ней.' : 'Подходящих тем нет. Попробуйте другое слово или выберите все уровни.'}</p><button type="button" className="book-button" onClick={() => { updateView({ query: '', filter: 'all', collection: 'all', limit: 12, anchor: '' }); searchInput.current?.focus(); }}>{collection === 'all' ? 'Сбросить поиск' : 'Показать все темы'}</button>{level && <button type="button" className="book-button" onClick={() => selectLevel(undefined)}>Искать на всех уровнях</button>}</div>}
     </section>}
     {tab === 'chapters' && !terms.length && <section className="book-progress-panel" data-scoped={!hasB2 || undefined} aria-label={level ? 'Ваш прогресс · ' + level : 'Ваш прогресс'}>
       <button type="button" className="book-progress-label" onClick={() => store.navigate('courseGoal')}>

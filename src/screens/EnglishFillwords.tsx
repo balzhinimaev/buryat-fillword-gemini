@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Grid3X3, Layers3, Search, Star, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ChevronRight, Grid3X3, Layers3, Search, Star, X } from 'lucide-react';
 import { COURSE_CATALOG } from '../courses/catalog';
 import type { CourseLesson } from '../courses/model';
 import { fillwordChapters } from '../courses/englishFillwords';
 import { useBackButton } from '../hooks/useTelegram';
 import { useLibraryView } from '../hooks/useLibraryView';
+import { useLibraryShelf, libraryCollection } from '../hooks/useLibraryShelf';
+import { LibraryCollectionPicker } from '../components/LibraryCollectionPicker';
 import { progressOwner, PROGRESS_OWNER_EVENT } from '../services/progressStorage';
 import { api, type CampaignOverviewResponse } from '../services/api';
 import type { GameStore } from '../store/gameStore';
@@ -13,7 +15,7 @@ import './englishFillwords.css';
 
 const levels = ['A1', 'A2', 'B1', 'B2'] as const;
 const levelTitles = ['Первые шаги', 'На каждый день', 'Уверенное общение', 'Сложные темы'];
-const defaults = { query: '', level: 'all', status: 'all', limit: 24, expanded: '', anchor: '' };
+const defaults = { query: '', level: 'all', status: 'all', collection: 'all', limit: 24, expanded: '', anchor: '' };
 const plurals = new Intl.PluralRules('ru');
 function amount(n: number, one: string, few: string, many: string) {
   const form = plurals.select(n);
@@ -36,6 +38,8 @@ export default function EnglishFillwords({ store, canEdit }: { store: GameStore;
   const module = chapter && state.currentScreen === 'fillwordTopics' && chapter.modules.find(item => item.id === state.fillwordModuleId);
   const scope = module ? `module:${chapter && chapter.id}:${module.id}` : chapter ? 'chapter:' + chapter.id : 'root';
   const [view, updateView] = useLibraryView('fillwords:' + scope, defaults);
+  const shelf = useLibraryShelf('fillwords');
+  const collection = libraryCollection(view.collection);
   const levelFilter = levels.find(item => item === view.level);
   const status = ['unplayed', 'starred'].includes(view.status) ? view.status : 'all';
   const title = module ? module.title : chapter ? chapter.title : 'Филлворды по главам';
@@ -60,11 +64,13 @@ export default function EnglishFillwords({ store, canEdit }: { store: GameStore;
   }, [chapters, owner, state.currentScreen]);
   const progress = new Map(overview?.modules?.flatMap(group => group.levels.map(item => [item.slug, item.earnedStars ?? 0] as const)));
   const terms = searchTerms(view.query);
-  const searching = terms.length > 0 || status !== 'all';
+  const searching = terms.length > 0 || status !== 'all' || collection !== 'all';
   const waiting = status !== 'all' && !overview && !unavailable;
   const scopedEntries = entries.filter(entry => module ? entry.module.id === module.id : chapter ? entry.chapter.id === chapter.id : !levelFilter || entry.chapter.level === levelFilter);
   const results = scopedEntries.filter(entry => terms.every(term => entry.text.includes(term)))
+    .filter(entry => collection === 'all' || shelf[collection].includes(entry.puzzle.id))
     .filter(entry => !overview || status === 'all' || (status === 'starred' ? (progress.get(entry.puzzle.id) ?? 0) > 0 : !progress.get(entry.puzzle.id)));
+  if (collection === 'recent') results.sort((a, b) => shelf.recent.indexOf(a.puzzle.id) - shelf.recent.indexOf(b.puzzle.id));
   const limit = Math.max(24, view.limit);
   useEffect(() => {
     if (waiting) return;
@@ -77,12 +83,22 @@ export default function EnglishFillwords({ store, canEdit }: { store: GameStore;
   const card = (id: string, name: string, detail: string, slugs: string[], open: () => void, isPuzzle = false, context?: string) => {
     const stars = slugs.reduce((sum, slug) => sum + (progress.get(slug) ?? 0), 0);
     const Icon = isPuzzle || module ? Grid3X3 : chapter ? Layers3 : BookOpen;
-    return <button type="button" className="fillword-choice" id={'fillword-card-' + id} key={id} onClick={() => { updateView({ anchor: id }); open(); }}>
+    const choice = <button type="button" className="fillword-choice" id={'fillword-card-' + id} key={id} onClick={() => { if (isPuzzle) shelf.remember(id); updateView({ anchor: id }); open(); }}>
       <Icon className="fillword-choice-icon" size={21} aria-hidden="true" />
       <span className="fillword-choice-text"><strong>{name}</strong>{context && <small className="fillword-context">{context}</small>}<small>{detail}</small>
         {overview && <span className="fillword-stars"><Star size={13} aria-hidden="true" />{stars} / {slugs.length * 3}<span className="sr-only"> звёзд</span></span>}
       </span><ChevronRight size={18} aria-hidden="true" />
     </button>;
+    if (!isPuzzle) return choice;
+    const saved = shelf.saved.includes(id);
+    return <div key={id} className="fillword-shelf-card">{choice}<button type="button" className="fillword-save" aria-label={(saved ? 'Убрать из отложенных: ' : 'Отложить филлворд: ') + name} aria-pressed={saved} onClick={() => {
+      shelf.toggleSaved(id);
+      if (saved && collection === 'saved') {
+        const index = results.findIndex(entry => entry.puzzle.id === id);
+        const next = results[index + 1] ?? results[index - 1];
+        requestAnimationFrame(() => { (document.getElementById('fillword-card-' + next?.puzzle.id) ?? searchRef.current)?.focus(); });
+      }
+    }}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" /><span>{saved ? 'Отложено' : 'На потом'}</span></button></div>;
   };
   const reset = () => { updateView({ ...defaults }); searchRef.current?.focus(); };
   const reveal = (id: string, patch: Partial<typeof defaults>) => {
@@ -101,20 +117,22 @@ export default function EnglishFillwords({ store, canEdit }: { store: GameStore;
         {view.query && <button type="button" aria-label="Очистить поиск" onClick={() => { updateView({ query: '', limit: 24, anchor: '' }); searchRef.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}
       </div>
       {!chapter && <div className="fillword-levels" role="group" aria-label="Уровень английского">{['all', ...levels].map(item => <button type="button" key={item} aria-pressed={item === (levelFilter ?? 'all')} onClick={() => updateView({ level: item, limit: 24, anchor: '' })}>{item === 'all' ? 'Все уровни' : item}</button>)}</div>}
+      <LibraryCollectionPicker label="Подборка филлвордов" value={collection} onChange={collection => updateView({ collection, limit: 24, anchor: '' })} />
       <div className="fillword-filter-row"><label>Прогресс<select aria-label="Прогресс филлвордов" value={unavailable ? 'all' : status} disabled={!overview} onChange={event => updateView({ status: event.target.value, limit: 24, anchor: '' })}><option value="all">Все задания</option><option value="unplayed">Без звёзд</option><option value="starred">Со звёздами</option></select></label>
         {(searching || levelFilter) && <button type="button" className="fillword-reset" onClick={reset}>Сбросить фильтры</button>}
       </div>
     </div>
-    {unavailable && <p role="status" className="fillword-notice">Не удалось загрузить звёзды. Показаны все задания; поиск и игры доступны.</p>}
+    {unavailable && <p role="status" className="fillword-notice">Не удалось загрузить звёзды. Фильтр по прогрессу недоступен; поиск, подборки и игры работают.</p>}
     {searching ? <section aria-label="Результаты поиска филлвордов">
       <h2 aria-live="polite" aria-atomic="true">{waiting ? 'Загружаем прогресс…' : 'Найдено: ' + amount(results.length, 'филлворд', 'филлворда', 'филлвордов')}</h2>
+      {collection !== 'all' && <p className="fillword-collection-note">{collection === 'recent' ? 'Последние 24 открытых филлворда, сначала недавние. Открытие не означает прохождение.' : 'Отложенные задания для текущего аккаунта на этом устройстве.'}</p>}
       {!waiting && (results.length ? <>
         <div className="fillword-choices">{results.slice(0, limit).map(entry => card(entry.puzzle.id, entry.puzzle.title, puzzleDetail(entry.puzzle), [entry.puzzle.id], () => selectCategory(entry.puzzle.id), true,
           `${entry.chapter.level} · ${entry.chapter.title} / ${entry.module.title}`))}</div>
         {results.length > limit && <button type="button" className="fillword-more" onClick={() => reveal(results[limit].puzzle.id, { limit: limit + 24 })}>Показать ещё {Math.min(24, results.length - limit)} · осталось {results.length - limit}</button>}
-      </> : <div className="fillword-empty"><Search size={28} aria-hidden="true" /><h3>Подходящих филлвордов нет</h3><p>Попробуйте другое слово, перевод или снимите фильтры.</p><button type="button" className="fillword-more" onClick={reset}>Показать все задания</button></div>)}
+      </> : <div className="fillword-empty"><Search size={28} aria-hidden="true" /><h3>Подходящих филлвордов нет</h3><p>{collection === 'saved' && !shelf.saved.length ? 'Нажмите «На потом» у задания в поиске или внутри модуля — оно появится здесь.' : collection === 'recent' && !shelf.recent.length ? 'Откройте филлворд из каталога — здесь появится быстрый доступ к нему.' : 'Попробуйте другое слово, перевод или снимите фильтры.'}</p><button type="button" className="fillword-more" onClick={reset}>Показать все задания</button></div>)}
     </section> : module ? <section aria-label="Филлворды модуля"><h2>Выберите филлворд</h2><div className="fillword-choices">
-      {module.puzzles.map(item => card(item.id, item.title, puzzleDetail(item), [item.id], () => selectCategory(item.id)))}
+      {module.puzzles.map(item => card(item.id, item.title, puzzleDetail(item), [item.id], () => selectCategory(item.id), true))}
     </div></section> : chapter ? <section aria-label="Модули главы"><h2>Выберите модуль</h2><div className="fillword-choices">
       {chapter.modules.map(item => card(item.id, item.title, item.puzzles.map(p => p.title).join(' · '), item.puzzles.map(p => p.id), () => openFillwordChapter(chapter.id, item.id)))}
     </div></section> : <>

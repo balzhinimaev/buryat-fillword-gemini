@@ -44,7 +44,7 @@ it('opens a chapter, a module and a specific puzzle, then retraces the same path
   expect(screen.getByRole('heading', {name:'Город'})).toBeInTheDocument();
   click(/^Транспорт /);
   expect(screen.getByRole('heading', {name:'Транспорт'})).toBeInTheDocument();
-  expect(screen.getByRole('button', {name:/Купить билет на поезд/})).toBeInTheDocument();
+  expect(screen.getByRole('button', {name:/^Купить билет на поезд/})).toBeInTheDocument();
   click(/^На автобусной остановке/);
   click('Игра bus-stop');
   expect(screen.getByRole('heading', {name:'Транспорт'})).toBeInTheDocument();

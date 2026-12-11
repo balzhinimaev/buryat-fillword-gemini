@@ -1,0 +1,4 @@
+.library-collections { display: flex; flex-wrap: wrap; gap: .4rem; }
+.library-collections button { min-height: 44px; padding: .5rem .85rem; border: 1px solid var(--book-border, var(--app-border)); border-radius: .65rem; color: var(--book-muted, var(--app-secondary)); font-size: .85rem; font-weight: 600; }
+.library-collections button[aria-pressed=true] { border-color: var(--book-accent, var(--app-accent)); color: var(--book-accent, var(--app-accent)); background: color-mix(in srgb, var(--book-accent, var(--app-accent)) 9%, transparent); }
+.library-collections button:focus-visible { outline: 2px solid var(--book-accent, var(--app-accent)); outline-offset: 3px; }
