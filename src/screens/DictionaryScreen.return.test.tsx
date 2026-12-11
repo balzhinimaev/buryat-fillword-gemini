@@ -186,3 +186,31 @@ it('retains the saved category while categories load and when their request fail
   expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({ category: 'nature', anchor: '', expanded: 'w1' });
   expect(api.getWords).toHaveBeenCalledTimes(1);
 });
+
+
+it.each(['en-ru', 'cs-ru'] as const)('restores an all-at-once %s catalogue without categories or extra page requests', async course => {
+  setRuntimeCourse(course);
+  vi.mocked(api.getCategories).mockResolvedValue([]);
+  vi.mocked(api.getWords).mockResolvedValue({ words, total: words.length });
+  render(<Harness />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Показать ещё' }));
+  await detailAndReturn(75);
+  const row = await screen.findByRole('button', { name: /^word75 translation75/ });
+  await flushFrames();
+  expect(row).toHaveFocus();
+  expect(row).toHaveAttribute('aria-expanded', 'true');
+  expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+  expect(screen.getByText('word99')).toBeInTheDocument();
+  expect(screen.queryByText('word100')).not.toBeInTheDocument();
+  expect(api.getWords).toHaveBeenCalledTimes(2);
+  expect(vi.mocked(api.getWords).mock.calls.every(([params]) => params?.offset === 0)).toBe(true);
+});
+
+it('bounds malformed saved limits and enables the learned filter only for explicit 1', async () => {
+  localStorage.setItem(progressKey(courseStorageKey('library-view:v1:dictionary')), JSON.stringify({ limit: -12.5, learned: 2 }));
+  render(<Harness />);
+  await screen.findByText('word49');
+  expect(screen.queryByText('word50')).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Выученные' })).toHaveAttribute('aria-pressed', 'false');
+  expect(api.getWords).toHaveBeenCalledTimes(1);
+});

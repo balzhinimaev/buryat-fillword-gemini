@@ -28,3 +28,9 @@ No browser/visual QA, full-suite rerun, Android APK/device check, deployment, in
 - Expanded-row changes now cancel and persistently clear pending return in the same view patch. Added explicit one-shot revisit, row-change cancellation, and pending/failed category regressions.
 - Follow-up focused suite: **12 tests passed** (including both existing request tests). Changed-file ESLint and TypeScript passed.
 - Web/Android figures above describe the initial commit, not this follow-up. Both build reruns await parent coordination to avoid overlapping shared-host load; budgets remain unchanged.
+
+## Course-loading audit follow-up
+
+- Added English and Czech all-at-once catalogue regressions: empty categories, >50-row detail return, retained expansion, and exactly one word request per mount. Existing Buryat fixtures paginate by offset/limit and cover return after page failure/retry. These are service-boundary DOM mocks, not live API or browser checks.
+- Bounded visible limits to integer 50–10,000; learned-only remains enabled only by numeric `1`. Added malformed negative/fractional limit and invalid learned-flag coverage.
+- Focused suite: **15 tests passed**, including both existing request regressions. Changed-file ESLint, `npx tsc -b`, and `git diff --check` passed. Heavy web/Android builds remain paused at parent's request; previous measurements are not measurements of this revision.

@@ -180,7 +180,7 @@ const DictionaryView: React.FC<DictionaryScreenProps> = ({ store }) => {
   const selectedCategory = view.category || null;
   const showLearnedOnly = view.learned === 1;
   const expandedWordId = view.expanded;
-  const visibleLimit = Math.max(WORDS_PER_PAGE, Math.floor(view.limit));
+  const visibleLimit = Math.max(WORDS_PER_PAGE, Math.min(10_000, Math.floor(view.limit)));
   const pending = useRef(view.anchor);
   const rows = useRef(new Map<string, HTMLButtonElement>());
   const changeFilters = (patch: Partial<typeof view>) => {
