@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "postal26-postage",
+      "text": "postage",
+      "ru": "почтовые расходы",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-envelope",
+      "text": "envelope",
+      "ru": "конверт",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-sender",
+      "text": "sender",
+      "ru": "отправитель",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-recipient",
+      "text": "recipient",
+      "ru": "получатель",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-mailbox",
+      "text": "mailbox",
+      "ru": "почтовый ящик",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-signature",
+      "text": "signature",
+      "ru": "подпись",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-seal",
+      "text": "seal",
+      "ru": "запечатывать",
+      "pos": "verb"
+    },
+    {
+      "id": "postal26-enclose",
+      "text": "enclose",
+      "ru": "вкладывать в письмо или посылку",
+      "pos": "verb"
+    },
+    {
+      "id": "postal26-attach",
+      "text": "attach",
+      "ru": "прикреплять",
+      "pos": "verb"
+    },
+    {
+      "id": "postal26-padded",
+      "text": "padded",
+      "ru": "с мягкой защитной прокладкой",
+      "pos": "adjective"
+    },
+    {
+      "id": "postal26-prepaid",
+      "text": "prepaid",
+      "ru": "предварительно оплаченный",
+      "pos": "adjective"
+    },
+    {
+      "id": "postal26-postmark",
+      "text": "postmark",
+      "ru": "почтовый штемпель",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-shipment",
+      "text": "shipment",
+      "ru": "отправление с товарами",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-depot",
+      "text": "depot",
+      "ru": "склад отправлений",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-redirect",
+      "text": "redirect",
+      "ru": "перенаправлять по другому адресу",
+      "pos": "verb"
+    },
+    {
+      "id": "postal26-notify",
+      "text": "notify",
+      "ru": "уведомлять",
+      "pos": "verb"
+    },
+    {
+      "id": "postal26-collection",
+      "text": "collection",
+      "ru": "получение отправления в пункте выдачи",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-undelivered",
+      "text": "undelivered",
+      "ru": "недоставленный",
+      "pos": "adjective"
+    },
+    {
+      "id": "postal26-fragile",
+      "text": "fragile",
+      "ru": "хрупкий",
+      "pos": "adjective"
+    },
+    {
+      "id": "postal26-dent",
+      "text": "dent",
+      "ru": "вмятина",
+      "pos": "noun"
+    },
+    {
+      "id": "postal26-torn",
+      "text": "torn",
+      "ru": "порванный",
+      "pos": "adjective"
+    },
+    {
+      "id": "postal26-intact",
+      "text": "intact",
+      "ru": "целый; неповреждённый",
+      "pos": "adjective"
+    },
+    {
+      "id": "postal26-unwrap",
+      "text": "unwrap",
+      "ru": "разворачивать упаковку",
+      "pos": "verb"
+    },
+    {
+      "id": "postal26-padding",
+      "text": "padding",
+      "ru": "защитная мягкая прокладка",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "postal-deliveries",
+      "level": "B1",
+      "title": "Почта и доставка",
+      "modules": [
+        {
+          "id": "postal-sending",
+          "title": "Отправка писем и посылок",
+          "bookChapters": [
+            10
+          ],
+          "puzzles": [
+            {
+              "id": "postal-addressing",
+              "title": "Подписать конверт",
+              "words": [
+                {
+                  "id": "postal-addressing-postage",
+                  "sense": "postal26-postage"
+                },
+                {
+                  "id": "postal-addressing-envelope",
+                  "sense": "postal26-envelope"
+                },
+                {
+                  "id": "postal-addressing-sender",
+                  "sense": "postal26-sender"
+                },
+                {
+                  "id": "postal-addressing-recipient",
+                  "sense": "postal26-recipient"
+                },
+                {
+                  "id": "postal-addressing-mailbox",
+                  "sense": "postal26-mailbox"
+                },
+                {
+                  "id": "postal-addressing-signature",
+                  "sense": "postal26-signature"
+                }
+              ]
+            },
+            {
+              "id": "postal-packing",
+              "title": "Подготовить письмо к отправке",
+              "words": [
+                {
+                  "id": "postal-packing-seal",
+                  "sense": "postal26-seal"
+                },
+                {
+                  "id": "postal-packing-enclose",
+                  "sense": "postal26-enclose"
+                },
+                {
+                  "id": "postal-packing-attach",
+                  "sense": "postal26-attach"
+                },
+                {
+                  "id": "postal-packing-padded",
+                  "sense": "postal26-padded"
+                },
+                {
+                  "id": "postal-packing-prepaid",
+                  "sense": "postal26-prepaid"
+                },
+                {
+                  "id": "postal-packing-postmark",
+                  "sense": "postal26-postmark"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "postal-receiving",
+          "title": "Отслеживание и получение",
+          "bookChapters": [
+            18
+          ],
+          "puzzles": [
+            {
+              "id": "postal-tracking",
+              "title": "Узнать статус отправления",
+              "words": [
+                {
+                  "id": "postal-tracking-shipment",
+                  "sense": "postal26-shipment"
+                },
+                {
+                  "id": "postal-tracking-depot",
+                  "sense": "postal26-depot"
+                },
+                {
+                  "id": "postal-tracking-redirect",
+                  "sense": "postal26-redirect"
+                },
+                {
+                  "id": "postal-tracking-notify",
+                  "sense": "postal26-notify"
+                },
+                {
+                  "id": "postal-tracking-collection",
+                  "sense": "postal26-collection"
+                },
+                {
+                  "id": "postal-tracking-undelivered",
+                  "sense": "postal26-undelivered"
+                }
+              ]
+            },
+            {
+              "id": "postal-condition",
+              "title": "Осмотреть полученную посылку",
+              "words": [
+                {
+                  "id": "postal-condition-fragile",
+                  "sense": "postal26-fragile"
+                },
+                {
+                  "id": "postal-condition-dent",
+                  "sense": "postal26-dent"
+                },
+                {
+                  "id": "postal-condition-torn",
+                  "sense": "postal26-torn"
+                },
+                {
+                  "id": "postal-condition-intact",
+                  "sense": "postal26-intact"
+                },
+                {
+                  "id": "postal-condition-unwrap",
+                  "sense": "postal26-unwrap"
+                },
+                {
+                  "id": "postal-condition-padding",
+                  "sense": "postal26-padding"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
