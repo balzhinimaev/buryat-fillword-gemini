@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "sports26-coach",
+      "text": "coach",
+      "ru": "спортивный тренер",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-athlete",
+      "text": "athlete",
+      "ru": "спортсмен; спортсменка",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-referee",
+      "text": "referee",
+      "ru": "судья на спортивном матче",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-teammate",
+      "text": "teammate",
+      "ru": "товарищ по команде",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-opponent",
+      "text": "opponent",
+      "ru": "соперник в соревновании",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-spectator",
+      "text": "spectator",
+      "ru": "зритель на спортивном событии",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-stamina",
+      "text": "stamina",
+      "ru": "выносливость",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-sprint",
+      "text": "sprint",
+      "ru": "бежать на короткую дистанцию с максимальной скоростью",
+      "pos": "verb"
+    },
+    {
+      "id": "sports26-jog",
+      "text": "jog",
+      "ru": "бегать трусцой",
+      "pos": "verb"
+    },
+    {
+      "id": "sports26-stretch",
+      "text": "stretch",
+      "ru": "растягивать мышцы; делать растяжку",
+      "pos": "verb"
+    },
+    {
+      "id": "sports26-compete",
+      "text": "compete",
+      "ru": "соревноваться",
+      "pos": "verb"
+    },
+    {
+      "id": "sports26-qualify",
+      "text": "qualify",
+      "ru": "пройти отбор на соревнование",
+      "pos": "verb"
+    },
+    {
+      "id": "sports26-stadium",
+      "text": "stadium",
+      "ru": "стадион",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-pitch",
+      "text": "pitch",
+      "ru": "поле для спортивной игры (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-court",
+      "text": "court",
+      "ru": "площадка для тенниса, баскетбола и подобных игр",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-track",
+      "text": "track",
+      "ru": "беговая дорожка",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-racket",
+      "text": "racket",
+      "ru": "ракетка",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-jersey",
+      "text": "jersey",
+      "ru": "спортивная майка или футболка команды",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-victory",
+      "text": "victory",
+      "ru": "победа",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-defeat",
+      "text": "defeat",
+      "ru": "поражение",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-draw",
+      "text": "draw",
+      "ru": "ничья",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-medal",
+      "text": "medal",
+      "ru": "медаль",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-tournament",
+      "text": "tournament",
+      "ru": "турнир",
+      "pos": "noun"
+    },
+    {
+      "id": "sports26-score",
+      "text": "score",
+      "ru": "счёт в спортивной игре",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "sports-teamwork",
+      "title": "Спорт и командная игра",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "sports-training",
+          "title": "Тренироваться и участвовать",
+          "bookChapters": [
+            15
+          ],
+          "puzzles": [
+            {
+              "id": "sports-people",
+              "title": "Участники матча",
+              "words": [
+                {
+                  "id": "sports-people-coach",
+                  "sense": "sports26-coach"
+                },
+                {
+                  "id": "sports-people-athlete",
+                  "sense": "sports26-athlete"
+                },
+                {
+                  "id": "sports-people-referee",
+                  "sense": "sports26-referee"
+                },
+                {
+                  "id": "sports-people-teammate",
+                  "sense": "sports26-teammate"
+                },
+                {
+                  "id": "sports-people-opponent",
+                  "sense": "sports26-opponent"
+                },
+                {
+                  "id": "sports-people-spectator",
+                  "sense": "sports26-spectator"
+                }
+              ]
+            },
+            {
+              "id": "sports-preparation",
+              "title": "Подготовка к соревнованию",
+              "words": [
+                {
+                  "id": "sports-preparation-stamina",
+                  "sense": "sports26-stamina"
+                },
+                {
+                  "id": "sports-preparation-sprint",
+                  "sense": "sports26-sprint"
+                },
+                {
+                  "id": "sports-preparation-jog",
+                  "sense": "sports26-jog"
+                },
+                {
+                  "id": "sports-preparation-stretch",
+                  "sense": "sports26-stretch"
+                },
+                {
+                  "id": "sports-preparation-compete",
+                  "sense": "sports26-compete"
+                },
+                {
+                  "id": "sports-preparation-qualify",
+                  "sense": "sports26-qualify"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sports-match",
+          "title": "Матч, результат и прогресс",
+          "bookChapters": [
+            17
+          ],
+          "puzzles": [
+            {
+              "id": "sports-places-equipment",
+              "title": "Площадки и спортивные вещи",
+              "words": [
+                {
+                  "id": "sports-places-equipment-stadium",
+                  "sense": "sports26-stadium"
+                },
+                {
+                  "id": "sports-places-equipment-pitch",
+                  "sense": "sports26-pitch"
+                },
+                {
+                  "id": "sports-places-equipment-court",
+                  "sense": "sports26-court"
+                },
+                {
+                  "id": "sports-places-equipment-track",
+                  "sense": "sports26-track"
+                },
+                {
+                  "id": "sports-places-equipment-racket",
+                  "sense": "sports26-racket"
+                },
+                {
+                  "id": "sports-places-equipment-jersey",
+                  "sense": "sports26-jersey"
+                }
+              ]
+            },
+            {
+              "id": "sports-results",
+              "title": "Результаты соревнования",
+              "words": [
+                {
+                  "id": "sports-results-victory",
+                  "sense": "sports26-victory"
+                },
+                {
+                  "id": "sports-results-defeat",
+                  "sense": "sports26-defeat"
+                },
+                {
+                  "id": "sports-results-draw",
+                  "sense": "sports26-draw"
+                },
+                {
+                  "id": "sports-results-medal",
+                  "sense": "sports26-medal"
+                },
+                {
+                  "id": "sports-results-tournament",
+                  "sense": "sports26-tournament"
+                },
+                {
+                  "id": "sports-results-score",
+                  "sense": "sports26-score"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
