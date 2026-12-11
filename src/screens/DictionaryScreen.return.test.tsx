@@ -149,3 +149,40 @@ it('cancels old course word and category responses, and a queued restoration fra
   cleanup(); await flushFrames();
   expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
 });
+
+it('consumes return focus once while retaining browsing preferences on a later visit', async () => {
+  const mounted = render(<Harness />);
+  await detailAndReturn(1); await screen.findByText('word1'); await flushFrames();
+  expect(screen.getByRole('button', { name: /^word1 translation1$/ })).toHaveFocus();
+  mounted.unmount();
+  vi.mocked(Element.prototype.scrollIntoView).mockClear();
+  render(<Harness />); await screen.findByText('word1'); await flushFrames();
+  expect(screen.getByRole('button', { name: /^word1 translation1$/ })).toHaveAttribute('aria-expanded', 'true');
+  expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+});
+
+it('cancels a queued return when the user changes the expanded row', async () => {
+  render(<Harness />);
+  await detailAndReturn(1); await screen.findByText('word1');
+  fireEvent.click(screen.getByRole('button', { name: /^word2 translation2$/ }));
+  await flushFrames();
+  expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+  expect(screen.getByRole('button', { name: /^word2 translation2$/ })).toHaveAttribute('aria-expanded', 'true');
+  const saved = JSON.parse(localStorage.getItem(progressKey(courseStorageKey('library-view:v1:dictionary')))!);
+  expect(saved).toMatchObject({ anchor: '', expanded: 'w2' });
+});
+
+it('retains the saved category while categories load and when their request fails', async () => {
+  const key = progressKey(courseStorageKey('library-view:v1:dictionary'));
+  localStorage.setItem(key, JSON.stringify({ category: 'nature', anchor: 'w1', expanded: 'w1', limit: 50 }));
+  let reject!: (reason: Error) => void;
+  vi.mocked(api.getCategories).mockReturnValueOnce(new Promise((_, fail) => { reject = fail; }));
+  render(<Harness />); await screen.findByText('word1'); await flushFrames();
+  expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({ category: 'nature', anchor: 'w1' });
+  expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+  await act(async () => reject(new Error('offline')));
+  await flushFrames();
+  expect(screen.getByRole('button', { name: /^word1 translation1$/ })).toHaveFocus();
+  expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({ category: 'nature', anchor: '', expanded: 'w1' });
+  expect(api.getWords).toHaveBeenCalledTimes(1);
+});

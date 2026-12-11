@@ -194,7 +194,7 @@ const DictionaryView: React.FC<DictionaryScreenProps> = ({ store }) => {
   const hasFilters = filtering || selectedCategory !== null;
 
   // API data
-  const [categories, setApiCategories] = useState<ApiCategory[] | null>(null);
+  const [categories, setApiCategories] = useState<ApiCategory[] | null | undefined>(null);
   const apiCategories = categories ?? EMPTY_CATEGORIES;
   const { state: authState } = useAuth();
   const canRecordAudio = authState.user?.role === 'moderator' || authState.user?.role === 'admin';
@@ -213,7 +213,7 @@ const DictionaryView: React.FC<DictionaryScreenProps> = ({ store }) => {
     let current = true;
     getCategories()
       .then(cats => { if (current) setApiCategories(cats.filter(c => c.isActive)); })
-      .catch(() => { if (current) setApiCategories([]); });
+      .catch(() => { if (current) setApiCategories(undefined); });
     return () => { current = false; };
   }, []);
 
@@ -330,7 +330,7 @@ const DictionaryView: React.FC<DictionaryScreenProps> = ({ store }) => {
   // absent anchor with extra pages. Two frames run after App's screen reset.
   useEffect(() => {
     if (!pending.current || categories === null) return;
-    const missingCategory = selectedCategory && !categories.some(cat => cat._id === selectedCategory);
+    const missingCategory = selectedCategory && categories && !categories.some(cat => cat._id === selectedCategory);
     if (!missingCategory && (loading || loadingMore || error || activePage?.moreError)) return;
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
@@ -521,7 +521,7 @@ const DictionaryView: React.FC<DictionaryScreenProps> = ({ store }) => {
                       <div className="flex items-center gap-3">
                         <button type="button" aria-expanded={isExpanded}
                           ref={element => { if (element) rows.current.set(word._id, element); else rows.current.delete(word._id); }}
-                          onClick={() => updateView({ expanded: expandedWordId === word._id ? '' : word._id })}
+                          onClick={() => { pending.current = ''; updateView({ anchor: '', expanded: expandedWordId === word._id ? '' : word._id }); }}
                           className="flex items-center gap-3 text-left min-h-11 min-w-0 flex-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
                           <span className="ui-soft ui-accent-text w-10 h-10 grid place-items-center rounded-xl shrink-0 font-bold" aria-hidden>{isLearned ? <Check size={18} /> : word.bur.charAt(0)}</span>
                           <span className="min-w-0 flex-1 break-words">
