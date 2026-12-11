@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "museum26-curator",
+      "text": "curator",
+      "ru": "куратор музейной коллекции",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-exhibit",
+      "text": "exhibit",
+      "ru": "экспонат",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-admission",
+      "text": "admission",
+      "ru": "плата за вход",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-cloakroom",
+      "text": "cloakroom",
+      "ru": "гардероб для верхней одежды и вещей",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-replica",
+      "text": "replica",
+      "ru": "точная копия предмета",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-artefact",
+      "text": "artefact",
+      "ru": "предмет, созданный человеком; исторический артефакт",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-sculpture",
+      "text": "sculpture",
+      "ru": "скульптура",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-plinth",
+      "text": "plinth",
+      "ru": "постамент; основание статуи",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-canvas",
+      "text": "canvas",
+      "ru": "холст для живописи",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-pottery",
+      "text": "pottery",
+      "ru": "керамические изделия",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-engraving",
+      "text": "engraving",
+      "ru": "гравюра; оттиск с гравированной поверхности",
+      "pos": "noun"
+    },
+    {
+      "id": "museum26-restoration",
+      "text": "restoration",
+      "ru": "реставрация; восстановление прежнего состояния",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "museum-art",
+      "level": "B1",
+      "title": "Музей и искусство",
+      "modules": [
+        {
+          "id": "museum-discovery",
+          "title": "Экспонаты, материалы и история",
+          "bookChapters": [
+            18,
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "museum-collection",
+              "title": "Познакомиться с музейной коллекцией",
+              "words": [
+                {
+                  "id": "museum-collection-curator",
+                  "sense": "museum26-curator"
+                },
+                {
+                  "id": "museum-collection-exhibit",
+                  "sense": "museum26-exhibit"
+                },
+                {
+                  "id": "museum-collection-admission",
+                  "sense": "museum26-admission"
+                },
+                {
+                  "id": "museum-collection-cloakroom",
+                  "sense": "museum26-cloakroom"
+                },
+                {
+                  "id": "museum-collection-replica",
+                  "sense": "museum26-replica"
+                },
+                {
+                  "id": "museum-collection-artefact",
+                  "sense": "museum26-artefact"
+                }
+              ]
+            },
+            {
+              "id": "museum-artworks",
+              "title": "Рассмотреть произведения искусства",
+              "words": [
+                {
+                  "id": "museum-artworks-sculpture",
+                  "sense": "museum26-sculpture"
+                },
+                {
+                  "id": "museum-artworks-plinth",
+                  "sense": "museum26-plinth"
+                },
+                {
+                  "id": "museum-artworks-canvas",
+                  "sense": "museum26-canvas"
+                },
+                {
+                  "id": "museum-artworks-pottery",
+                  "sense": "museum26-pottery"
+                },
+                {
+                  "id": "museum-artworks-engraving",
+                  "sense": "museum26-engraving"
+                },
+                {
+                  "id": "museum-artworks-restoration",
+                  "sense": "museum26-restoration"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
