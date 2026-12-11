@@ -1,3 +1,5 @@
+import { activeCourseId } from '../courses/activeCourse';
+import { progressOwner } from '../services/progressStorage';
 import { supportsWordCommunity } from '../courses/access';
 import { getStoredTokens } from '../services/api';
 // src/screens/WordDetailScreen.tsx
@@ -184,7 +186,7 @@ InfoRow.displayName = 'InfoRow';
 
 // A word owns its drafts, dialogs, players and async state, including on direct renders.
 export const WordDetailScreen: React.FC<WordDetailScreenProps> = ({ store }) => (
-  <WordDetailContent key={store.state.selectedWordId} store={store} />
+  <WordDetailContent key={`${progressOwner()}:${activeCourseId()}:${store.state.selectedWordId}`} store={store} />
 );
 
 const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
@@ -193,6 +195,8 @@ const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
   const { state: authState } = useAuth();
   const wordId = state.selectedWordId;
   const startRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const focusedHeading = useRef(false);
   // Focus only on this word's mount, never on a later response or refresh.
   useEffect(() => { startRef.current?.focus({ preventScroll: true }); }, []);
   const currentUserId = authState.user?._id ?? null;
@@ -205,6 +209,18 @@ const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
   const [data, setData] = useState<ApiWordDetailResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!data || focusedHeading.current) return;
+    const frame = requestAnimationFrame(() => {
+      focusedHeading.current = true;
+      // Do not interrupt someone already using Back, retry or another control.
+      if (document.activeElement === startRef.current || document.activeElement === document.body) {
+        headingRef.current?.focus({ preventScroll: true });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [data]);
 
   // Голосование
   const [voteLoading, setVoteLoading] = useState<'upvote' | 'downvote' | null>(null);
@@ -423,7 +439,7 @@ const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
 
           {word ? (
             <div className="flex-1 min-w-0">
-              <h1 className="text-2xl font-bold truncate leading-tight">{capitalize(word.bur)}</h1>
+              <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold truncate leading-tight">{capitalize(word.bur)}</h1>
               <p className="text-sm text-white/60 truncate mt-0.5">{word.ru}</p>
             </div>
           ) : (

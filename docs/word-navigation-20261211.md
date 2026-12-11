@@ -85,3 +85,24 @@ git diff --check
 ```
 
 All passed. Tests: 15/15. Lint: zero errors, one existing allComments exhaustive-deps warning. Sequential web/Android JS: **399.12/395.51 KiB / 400**; CSS: **120.01 KiB / 160**. Budgets unchanged. Logs: `/tmp/burlive-word-navigation-20261211/back-{tests,lint,types,build-web,size-web,build-android,size-android}.log`. No integration, push, deployment or browser testing.
+
+## Final acceptance audit
+
+- Made the detail subtree key explicitly owner/course/word, preserving the existing AuthWrapper owner remount and course restart boundaries.
+- Added loaded-heading focus via cancellable RAF, once per mounted detail. Existing loading/error root focus remains; heading focus is skipped if the user has already moved to a control. Later refreshes never reclaim focus.
+- Added explicit B pending → Back A → late B success/error regressions, pending A vote targeting/refresh isolation on B, and heading focus/cancellation coverage. Existing comment-refresh, multi-hop native Back and media teardown tests remain passing. Isolation is provided by React subtree remounts; requests are not network-aborted, and mutations already submitted still complete for the original word.
+
+Exact final commands:
+
+```sh
+npx vitest run src/screens/WordDetailScreen.navigation.test.tsx src/store/gameStore.wordNavigation.test.tsx src/components/WordNavigation.media.test.tsx --maxWorkers=1
+npx eslint src/screens/WordDetailScreen.tsx src/screens/WordDetailScreen.navigation.test.tsx
+npx tsc -b
+npm run build:web
+npm run size:check
+npm run build:android
+npm run size:check
+git diff --check
+```
+
+All passed: 20/20 focused tests, TypeScript, sequential web/Android builds and unchanged budgets. Lint: zero errors and the existing allComments warning. Main JS **399.12/395.51 KiB / 400**; CSS **120.01 KiB / 160**. Logs: `/tmp/burlive-word-navigation-20261211/acceptance-{tests,lint,types,build-web,size-web,build-android,size-android}.log`. The initial focus test matched both heading levels; corrected to select h1 before the final passing run. No browser testing, deployment, integration or push.

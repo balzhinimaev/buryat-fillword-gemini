@@ -135,3 +135,66 @@ it.each(['loading', 'error'])('supports Telegram native Back while word detail i
   expect(visible).toBe(false);
   expect(handlers.size).toBe(0);
 });
+
+
+it.each(['success', 'error'])('ignores a pending B %s after Back remounts A', async outcome => {
+  let resolveB!: (value: api.ApiWordDetailResponse) => void;
+  let rejectB!: (reason: Error) => void;
+  vi.spyOn(api, 'getWordDetail').mockImplementation(id => id === 'B'
+    ? new Promise((resolve, reject) => { resolveB = resolve; rejectB = reject; })
+    : Promise.resolve(detail(id)));
+  render(<Harness />);
+  act(() => store.navigateToWord('A'));
+  await screen.findAllByText('translationA');
+  act(() => store.navigateToWord('B'));
+  nativeBack();
+  await screen.findAllByText('translationA');
+  await act(async () => {
+    if (outcome === 'success') resolveB(detail('B'));
+    else rejectB(new Error('late B failure'));
+  });
+  expect(screen.queryByText('late B failure')).not.toBeInTheDocument();
+  expect(screen.queryByText('translationB')).not.toBeInTheDocument();
+  expect(screen.getAllByText('translationA').length).toBeGreaterThan(0);
+});
+
+it('focuses the loaded heading once and cancels focus when leaving the word', async () => {
+  const frames = new Map<number, FrameRequestCallback>();
+  let next = 0;
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { frames.set(++next, callback); return next; });
+  vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+  vi.spyOn(api, 'getWordDetail').mockImplementation(async id => detail(id));
+  render(<Harness />);
+  act(() => store.navigateToWord('A'));
+  await screen.findAllByText('translationA');
+  act(() => { for (const [id, callback] of frames) { frames.delete(id); callback(0); } });
+  expect(screen.getByRole('heading', { name: 'Worda', level: 1 })).toHaveFocus();
+  act(() => store.navigateToWord('B'));
+  await screen.findAllByText('translationB');
+  nativeBack();
+  await screen.findAllByText('translationA');
+  act(() => { for (const [id, callback] of frames) { frames.delete(id); callback(0); } });
+  expect(screen.getByRole('heading', { name: 'Worda', level: 1 })).toHaveFocus();
+});
+
+
+it('keeps a pending vote targeted at A without changing B', async () => {
+  auth.authenticated = true;
+  vi.spyOn(api, 'getStoredTokens').mockReturnValue({ access_token: 'fixture', refresh_token: 'fixture' });
+  const fetch = vi.spyOn(api, 'getWordDetail').mockImplementation(async id => ({ ...detail(id), votesUp: 17 }));
+  let finish!: () => void;
+  const vote = vi.spyOn(api, 'voteWord').mockImplementation(() => new Promise(resolve => {
+    finish = () => resolve({} as Awaited<ReturnType<typeof api.voteWord>>);
+  }));
+  const a = 'aaaaaaaaaaaaaaaaaaaaaaaa'; const b = 'bbbbbbbbbbbbbbbbbbbbbbbb';
+  render(<Harness />);
+  act(() => store.navigateToWord(a));
+  fireEvent.click(await screen.findByRole('button', { name: '17' }));
+  expect(vote).toHaveBeenCalledWith({ wordId: a, type: 'upvote' });
+  act(() => store.navigateToWord(b));
+  await screen.findAllByText(`translation${b}`);
+  await act(async () => finish());
+  expect(fetch).toHaveBeenLastCalledWith(a);
+  expect(screen.queryByText(`translation${a}`)).not.toBeInTheDocument();
+  expect(screen.getAllByText(`translation${b}`).length).toBeGreaterThan(0);
+});
