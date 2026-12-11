@@ -11,3 +11,37 @@
 .fillword-choice-text strong { font-size: 1.04rem; line-height: 1.3; }
 .fillword-choice-text small { font-size: .83rem; color: var(--app-secondary); line-height: 1.45; }
 .fillword-stars { display: flex; align-items: center; gap: .35rem; margin-top: .2rem; font-size: .75rem; color: var(--app-accent); font-variant-numeric: tabular-nums; }
+.fillword-library h1 { margin-bottom: .65rem; }
+.fillword-intro { max-width: 39rem; color: var(--app-secondary); line-height: 1.6; font-size: .95rem; }
+.fillword-facts { margin-top: .65rem; color: var(--app-muted); font-size: .83rem; }
+.fillword-tools { margin: 1.25rem 0 1.6rem; padding: 1rem; border: 1px solid var(--app-border); border-radius: 1.1rem; background: var(--app-card); display: grid; gap: .8rem; }
+.fillword-search { display: flex; align-items: center; gap: .65rem; border: 1px solid var(--app-border); border-radius: .75rem; padding: 0 .75rem; color: var(--app-muted); }
+.fillword-search:focus-within { outline: 2px solid var(--app-accent); outline-offset: 2px; }
+.fillword-search > svg { flex-shrink: 0; }
+.fillword-search input { background: transparent; color: var(--app-text); min-width: 0; width: 100%; min-height: 48px; font-size: 16px; outline: none; }
+.fillword-search input::placeholder { color: var(--app-muted); opacity: 1; }
+.fillword-search button { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.fillword-levels { display: flex; flex-wrap: wrap; gap: .4rem; }
+.fillword-levels button { min-height: 44px; min-width: 44px; padding: .5rem .85rem; border-radius: .65rem; border: 1px solid var(--app-border); font-size: .85rem; font-weight: 650; color: var(--app-secondary); }
+.fillword-levels button[aria-pressed=true] { border-color: var(--app-accent); color: var(--app-accent); background: color-mix(in srgb, var(--app-accent) 9%, var(--app-card)); }
+.fillword-filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem .8rem; }
+.fillword-filter-row label { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; font-size: .8rem; color: var(--app-muted); }
+.fillword-filter-row select { min-height: 44px; max-width: 100%; padding: .4rem .6rem; border: 1px solid var(--app-border); border-radius: .6rem; background: var(--app-card); color: var(--app-text); font-size: .85rem; }
+.fillword-filter-row select:disabled { opacity: .6; }
+.fillword-reset { min-height: 44px; color: var(--app-accent); font-size: .8rem; }
+.fillword-group-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .8rem; margin-bottom: .6rem; }
+.fillword-group-title h2 { margin-bottom: 0; }
+.fillword-group-title h2 span { color: var(--app-secondary); font-weight: 500; font-size: .85rem; }
+.fillword-group-title > span { color: var(--app-muted); font-size: .8rem; }
+.fillword-choice { height: 100%; transition: border-color .15s, background-color .15s; scroll-margin-block: 1rem; }
+.fillword-choice-text strong, .fillword-choice-text small { overflow-wrap: anywhere; }
+.fillword-choice-text .fillword-context { font-size: .75rem; color: var(--app-accent); }
+.fillword-more { display: flex; justify-content: center; align-items: center; gap: .4rem; min-height: 44px; width: 100%; margin-top: .7rem; padding: .65rem; border: 1px solid var(--app-border); border-radius: .75rem; color: var(--app-accent); background: var(--app-card); font-size: .85rem; font-weight: 600; }
+.fillword-empty { padding: 1.75rem 1rem; text-align: center; border: 1px dashed var(--app-border); border-radius: 1rem; color: var(--app-muted); }
+.fillword-empty > svg { margin: 0 auto .8rem; }
+.fillword-empty h3 { font-weight: 650; color: var(--app-text); margin-bottom: .5rem; }
+.fillword-empty p, .fillword-notice { font-size: .9rem; line-height: 1.5; }
+.fillword-library button:focus-visible, .fillword-library select:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 3px; }
+@media (hover: hover) { .fillword-choice:hover, .fillword-more:hover { border-color: var(--app-accent); background: color-mix(in srgb, var(--app-accent) 5%, var(--app-card)); } }
+@media (max-width: 420px) { .fillword-tools { padding: .75rem; } .fillword-levels { gap: .3rem; } .fillword-levels button { padding-inline: .65rem; } }
+@media (prefers-reduced-motion: reduce) { .fillword-choice { transition: none; } }

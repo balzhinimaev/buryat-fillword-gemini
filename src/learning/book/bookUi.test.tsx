@@ -8,11 +8,23 @@ import { setRuntimeCourse } from '../../courses/activeCourse';
 import type { GameStore } from '../../store/gameStore';
 import type { BookQuestion } from './model';
 import { readBookProgress, saveBookProgress } from './bookProgress';
+import { fillwordChapters } from '../../courses/englishFillwords';
 const store = { navigateToBookChapter: vi.fn(), navigateToTextbookUnit: vi.fn(), replaceScreen: vi.fn(), goBack: vi.fn() } as unknown as GameStore;
 beforeEach(() => { localStorage.clear(); setRuntimeCourse('en-ru'); vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('compact book navigation', () => {
+  it('reveals all related game modules on demand instead of filling the reader with links', () => {
+    const related = (id: string) => fillwordChapters.flatMap(ch => ch.modules).filter(module => module.bookChapters.includes(Number(id.slice(3))));
+    const chapter = book.chapters.find(ch => related(ch.id).length > 6)!;
+    render(<BookChapter store={store} chapter={chapter} />);
+    const games = screen.getByRole('region', { name: 'Модули с филлвордами' });
+    expect(games.querySelectorAll('.book-button')).toHaveLength(6);
+    fireEvent.click(within(games).getByRole('button', { name: /^Все модули/ }));
+    expect(games.querySelectorAll('.book-button')).toHaveLength(related(chapter.id).length);
+    fireEvent.click(within(games).getByRole('button', { name: 'Свернуть список' }));
+    expect(games.querySelectorAll('.book-button')).toHaveLength(6);
+  });
   it('keeps search clearable and restores focus without changing saved progress', () => {
     saveBookProgress(p => ({ ...p, chapters: { 'en-01': { read: true, bookmark: true, best: .8 } } }));
     const before = readBookProgress(); render(<BookHome store={store} />);

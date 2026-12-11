@@ -1,72 +1,135 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Grid3X3, Layers3, Star } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Grid3X3, Layers3, Search, Star, X } from 'lucide-react';
 import { COURSE_CATALOG } from '../courses/catalog';
 import type { CourseLesson } from '../courses/model';
 import { fillwordChapters } from '../courses/englishFillwords';
 import { useBackButton } from '../hooks/useTelegram';
+import { useLibraryView } from '../hooks/useLibraryView';
+import { progressOwner, PROGRESS_OWNER_EVENT } from '../services/progressStorage';
 import { api, type CampaignOverviewResponse } from '../services/api';
 import type { GameStore } from '../store/gameStore';
+import { normaliseSearch, searchTerms } from '../utils/librarySearch';
 import './englishFillwords.css';
 
+const levels = ['A1', 'A2', 'B1', 'B2'] as const;
+const levelTitles = ['Первые шаги', 'На каждый день', 'Уверенное общение', 'Сложные темы'];
+const defaults = { query: '', level: 'all', status: 'all', limit: 24, expanded: '', anchor: '' };
 const plurals = new Intl.PluralRules('ru');
+function amount(n: number, one: string, few: string, many: string) {
+  const form = plurals.select(n);
+  return n + ' ' + (form === 'one' ? one : form === 'few' ? few : many);
+}
 function puzzleDetail(puzzle: CourseLesson) {
   const count = puzzle.words.reduce((sum, word) => sum + COURSE_CATALOG['en-ru'].tokenize(word.text).length, 0);
-  const numberWithUnit = (n: number, one: string, few: string, many: string) => {
-    const form = plurals.select(n);
-    return n + ' ' + (form === 'one' ? one : form === 'few' ? few : many);
-  };
-  return numberWithUnit(puzzle.words.length, 'слово', 'слова', 'слов') + ' · ' + numberWithUnit(count, 'буква', 'буквы', 'букв');
+  return amount(puzzle.words.length, 'слово', 'слова', 'слов') + ' · ' + amount(count, 'буква', 'буквы', 'букв');
 }
 
 export default function EnglishFillwords({ store, canEdit }: { store: GameStore; canEdit?: boolean }) {
   const { state, goBack, navigate, openFillwordChapter, selectCategory } = store;
   const [overview, setOverview] = useState<CampaignOverviewResponse>();
   const [unavailable, setUnavailable] = useState(false);
+  const [owner, setOwner] = useState(progressOwner);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const chapters = fillwordChapters;
   const chapter = state.currentScreen !== 'levels' && chapters.find(item => item.id === state.fillwordChapterId);
   const module = chapter && state.currentScreen === 'fillwordTopics' && chapter.modules.find(item => item.id === state.fillwordModuleId);
+  const scope = module ? `module:${chapter && chapter.id}:${module.id}` : chapter ? 'chapter:' + chapter.id : 'root';
+  const [view, updateView] = useLibraryView('fillwords:' + scope, defaults);
+  const levelFilter = levels.find(item => item === view.level);
+  const status = ['unplayed', 'starred'].includes(view.status) ? view.status : 'all';
   const title = module ? module.title : chapter ? chapter.title : 'Филлворды по главам';
+  const entries = useMemo(() => chapters.flatMap(ch => ch.modules.flatMap(mod => mod.puzzles.map(puzzle => ({
+    chapter: ch, module: mod, puzzle,
+    text: normaliseSearch([ch.title, mod.title, puzzle.title, ...puzzle.words.flatMap(word => [word.text, word.ru])].join(' ')),
+  })))), [chapters]);
   useBackButton(goBack);
   useEffect(() => {
-    let active = true;
-    api.getCampaignOverview().then(data => { if (active) setOverview(data); })
-      .catch(() => { if (active) setUnavailable(true); });
-    return () => { active = false; };
-  }, [chapters]);
+    const refreshOwner = () => {
+      const next = progressOwner();
+      if (next !== owner) { setOwner(next); setOverview(undefined); setUnavailable(false); }
+    };
+    window.addEventListener(PROGRESS_OWNER_EVENT, refreshOwner);
+    return () => window.removeEventListener(PROGRESS_OWNER_EVENT, refreshOwner);
+  }, [owner]);
   useEffect(() => {
-    titleRef.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [title]);
-  const progress = new Map(overview?.modules?.flatMap(group => group.levels.map(level => [level.slug, level.earnedStars ?? 0] as const)));
-  const card = (id: string, name: string, detail: string, slugs: string[], open: () => void) => {
+    let active = true;
+    api.getCampaignOverview().then(data => { if (active) { setOverview(data); setUnavailable(false); } })
+      .catch(() => { if (active) { setUnavailable(true); setOverview(undefined); } });
+    return () => { active = false; };
+  }, [chapters, owner, state.currentScreen]);
+  const progress = new Map(overview?.modules?.flatMap(group => group.levels.map(item => [item.slug, item.earnedStars ?? 0] as const)));
+  const terms = searchTerms(view.query);
+  const searching = terms.length > 0 || status !== 'all';
+  const waiting = status !== 'all' && !overview && !unavailable;
+  const scopedEntries = entries.filter(entry => module ? entry.module.id === module.id : chapter ? entry.chapter.id === chapter.id : !levelFilter || entry.chapter.level === levelFilter);
+  const results = scopedEntries.filter(entry => terms.every(term => entry.text.includes(term)))
+    .filter(entry => !overview || status === 'all' || (status === 'starred' ? (progress.get(entry.puzzle.id) ?? 0) > 0 : !progress.get(entry.puzzle.id)));
+  const limit = Math.max(24, view.limit);
+  useEffect(() => {
+    if (waiting) return;
+    const anchor = document.getElementById('fillword-card-' + view.anchor);
+    if (anchor) { anchor.focus({ preventScroll: true }); anchor.scrollIntoView?.({ block: 'center' }); }
+    else { titleRef.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    // Search changes should keep focus in the search field; only restore it on navigation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope, owner, waiting]);
+  const card = (id: string, name: string, detail: string, slugs: string[], open: () => void, isPuzzle = false, context?: string) => {
     const stars = slugs.reduce((sum, slug) => sum + (progress.get(slug) ?? 0), 0);
-    const Icon = module ? Grid3X3 : chapter ? Layers3 : BookOpen;
-    return <button type="button" className="fillword-choice" key={id} onClick={open}>
+    const Icon = isPuzzle || module ? Grid3X3 : chapter ? Layers3 : BookOpen;
+    return <button type="button" className="fillword-choice" id={'fillword-card-' + id} key={id} onClick={() => { updateView({ anchor: id }); open(); }}>
       <Icon className="fillword-choice-icon" size={21} aria-hidden="true" />
-      <span className="fillword-choice-text"><strong>{name}</strong><small>{detail}</small>
+      <span className="fillword-choice-text"><strong>{name}</strong>{context && <small className="fillword-context">{context}</small>}<small>{detail}</small>
         {overview && <span className="fillword-stars"><Star size={13} aria-hidden="true" />{stars} / {slugs.length * 3}<span className="sr-only"> звёзд</span></span>}
-      </span>
-      <ChevronRight size={18} aria-hidden="true" />
+      </span><ChevronRight size={18} aria-hidden="true" />
     </button>;
+  };
+  const reset = () => { updateView({ ...defaults }); searchRef.current?.focus(); };
+  const reveal = (id: string, patch: Partial<typeof defaults>) => {
+    updateView(patch);
+    requestAnimationFrame(() => document.getElementById('fillword-card-' + id)?.focus());
   };
   return <main className="fillword-library">
     <header><button type="button" className="fillword-back" onClick={goBack}><ArrowLeft size={18} aria-hidden="true" />Назад</button></header>
-    <p className="fillword-path">{chapter ? [chapter.level, module ? 'Глава «' + chapter.title + '»' : 'Глава', module && 'Модуль'].filter(Boolean).join(' / ') : 'Английский'}</p>
+    <p className="fillword-path">{chapter ? [chapter.level, module ? 'Глава «' + chapter.title + '»' : 'Глава', module && 'Модуль'].filter(Boolean).join(' / ') : 'Английский · A1–B2'}</p>
     <h1 ref={titleRef} tabIndex={-1}>{title}</h1>
+    <p className="fillword-intro">{chapter ? 'Выберите задание или найдите слово в этом разделе.' : 'Выберите уровень и тему — или найдите игру по слову и его переводу.'}</p>
+    {!chapter && <p className="fillword-facts">{amount(chapters.length, 'глава', 'главы', 'глав')} · {amount(entries.length, 'филлворд', 'филлворда', 'филлвордов')}</p>}
     {canEdit && !chapter && <button className="fillword-back" onClick={() => navigate('englishCatalogEditor')}>Редактировать каталог</button>}
-    {unavailable && <p role="status">Не удалось загрузить звёзды. Филлворды можно открыть.</p>}
-    {module ? <section aria-label="Филлворды модуля"><h2>Выберите филлворд</h2><div className="fillword-choices">
+    <div className="fillword-tools">
+      <div className="fillword-search"><Search size={19} aria-hidden="true" /><input ref={searchRef} type="search" aria-label="Поиск филлвордов по теме или слову" placeholder="Тема, слово или перевод…" value={view.query} onChange={event => updateView({ query: event.target.value, limit: 24, anchor: '' })} />
+        {view.query && <button type="button" aria-label="Очистить поиск" onClick={() => { updateView({ query: '', limit: 24, anchor: '' }); searchRef.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}
+      </div>
+      {!chapter && <div className="fillword-levels" role="group" aria-label="Уровень английского">{['all', ...levels].map(item => <button type="button" key={item} aria-pressed={item === (levelFilter ?? 'all')} onClick={() => updateView({ level: item, limit: 24, anchor: '' })}>{item === 'all' ? 'Все уровни' : item}</button>)}</div>}
+      <div className="fillword-filter-row"><label>Прогресс<select aria-label="Прогресс филлвордов" value={unavailable ? 'all' : status} disabled={!overview} onChange={event => updateView({ status: event.target.value, limit: 24, anchor: '' })}><option value="all">Все задания</option><option value="unplayed">Без звёзд</option><option value="starred">Со звёздами</option></select></label>
+        {(searching || levelFilter) && <button type="button" className="fillword-reset" onClick={reset}>Сбросить фильтры</button>}
+      </div>
+    </div>
+    {unavailable && <p role="status" className="fillword-notice">Не удалось загрузить звёзды. Показаны все задания; поиск и игры доступны.</p>}
+    {searching ? <section aria-label="Результаты поиска филлвордов">
+      <h2 aria-live="polite" aria-atomic="true">{waiting ? 'Загружаем прогресс…' : 'Найдено: ' + amount(results.length, 'филлворд', 'филлворда', 'филлвордов')}</h2>
+      {!waiting && (results.length ? <>
+        <div className="fillword-choices">{results.slice(0, limit).map(entry => card(entry.puzzle.id, entry.puzzle.title, puzzleDetail(entry.puzzle), [entry.puzzle.id], () => selectCategory(entry.puzzle.id), true,
+          `${entry.chapter.level} · ${entry.chapter.title} / ${entry.module.title}`))}</div>
+        {results.length > limit && <button type="button" className="fillword-more" onClick={() => reveal(results[limit].puzzle.id, { limit: limit + 24 })}>Показать ещё {Math.min(24, results.length - limit)} · осталось {results.length - limit}</button>}
+      </> : <div className="fillword-empty"><Search size={28} aria-hidden="true" /><h3>Подходящих филлвордов нет</h3><p>Попробуйте другое слово, перевод или снимите фильтры.</p><button type="button" className="fillword-more" onClick={reset}>Показать все задания</button></div>)}
+    </section> : module ? <section aria-label="Филлворды модуля"><h2>Выберите филлворд</h2><div className="fillword-choices">
       {module.puzzles.map(item => card(item.id, item.title, puzzleDetail(item), [item.id], () => selectCategory(item.id)))}
     </div></section> : chapter ? <section aria-label="Модули главы"><h2>Выберите модуль</h2><div className="fillword-choices">
-      {chapter.modules.map(item => card(item.id, item.title, item.puzzles.map(p => p.title).join(' · '),
-        item.puzzles.map(p => p.id), () => openFillwordChapter(chapter.id, item.id)))}
+      {chapter.modules.map(item => card(item.id, item.title, item.puzzles.map(p => p.title).join(' · '), item.puzzles.map(p => p.id), () => openFillwordChapter(chapter.id, item.id)))}
     </div></section> : <>
-      {(['A1', 'A2', 'B1', 'B2'] as const).map(level => <section key={level} aria-labelledby={'fillword-' + level}>
-        <h2 id={'fillword-' + level}>{level}</h2><div className="fillword-choices">
-          {chapters.filter(item => item.level === level).map(item => card(item.id, item.title, item.modules.map(m => m.title).join(' · '),
-            item.modules.flatMap(m => m.puzzles.map(p => p.id)), () => openFillwordChapter(item.id)))}
-        </div></section>)}
+      {levels.filter(item => !levelFilter || item === levelFilter).map(level => {
+        const group = chapters.filter(item => item.level === level);
+        const expanded = levelFilter || view.expanded.split(',').includes(level);
+        return <section key={level} aria-labelledby={'fillword-' + level}>
+          <div className="fillword-group-title"><h2 id={'fillword-' + level}>{level}<span aria-hidden="true"> · {levelTitles[levels.indexOf(level)]}</span></h2><span>{amount(group.length, 'глава', 'главы', 'глав')}</span></div>
+          <div className="fillword-choices">{(expanded ? group : group.slice(0, 6)).map(item => {
+            const puzzles = item.modules.flatMap(m => m.puzzles);
+            return card(item.id, item.title, amount(item.modules.length, 'модуль', 'модуля', 'модулей') + ' · ' + amount(puzzles.length, 'филлворд', 'филлворда', 'филлвордов'), puzzles.map(p => p.id), () => openFillwordChapter(item.id));
+          })}</div>
+          {!expanded && group.length > 6 && <button type="button" className="fillword-more" onClick={() => reveal(group[6].id, { expanded: view.expanded + ',' + level })}>Все главы {level} · ещё {group.length - 6}<ChevronRight size={17} aria-hidden="true" /></button>}
+        </section>;
+      })}
       {state.screenHistory.at(-1) !== 'gameMode' && <button className="fillword-back" type="button" onClick={() => navigate('gameMode')}>Другие режимы игры <ArrowRight size={17} aria-hidden="true" /></button>}
     </>}
   </main>;

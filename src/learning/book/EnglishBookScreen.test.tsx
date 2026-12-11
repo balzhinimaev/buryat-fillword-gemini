@@ -101,6 +101,8 @@ describe('book integration', () => {
     expect(lessons).toHaveLength(20); fireEvent.click(lessons[0]);
     expect(screen.getByRole('heading', { name: 'Старый урок: greetings' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Назад из слов' }));
+    expect(screen.getByRole('button', { name: 'Практика слов' })).toHaveAttribute('aria-current', 'page');
+    fireEvent.click(screen.getByRole('button', { name: 'Главы' }));
     fireEvent.click(screen.getByRole('button', { name: 'Начать с первой главы' }));
     fireEvent.click(screen.getByRole('button', { name: 'Открыть связанный урок слов' }));
     fireEvent.click(screen.getByRole('button', { name: 'Назад из слов' }));

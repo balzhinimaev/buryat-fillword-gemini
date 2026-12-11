@@ -20,6 +20,10 @@ export function BookChapter({ chapter, store }: { chapter: Chapter; store: GameS
   const { progress, update, storageError } = useBookProgress();
   const state = progress.chapters[chapter.id];
   const [outlineOpen, setOutlineOpen] = useState(false);
+  const [allGames, setAllGames] = useState(false);
+  const relatedModules = fillwordChapters.flatMap(gameChapter => gameChapter.modules
+    .filter(module => module.bookChapters.includes(Number(chapter.id.slice(3))))
+    .map(module => ({ chapter: gameChapter, module })));
   const reading = readingLessons.find(entry => entry.chapter === chapter.id);
   const listening = listeningLessons.find(entry => entry.chapter === chapter.id);
   const milestone = milestones.find(entry => entry.chapter === chapter.id);
@@ -46,7 +50,7 @@ export function BookChapter({ chapter, store }: { chapter: Chapter; store: GameS
     const frame = requestAnimationFrame(() => {
       const target = document.getElementById(initialSection.current || '');
       if (target) {
-        if (['level-checkpoint','checkpoint-speaking','checkpoint-writing'].includes(target.id)) target.focus({ preventScroll: true });
+        target.focus({ preventScroll: true });
         target.scrollIntoView?.({ block: 'start' });
       }
       else { heading.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
@@ -88,11 +92,11 @@ export function BookChapter({ chapter, store }: { chapter: Chapter; store: GameS
     </div>
     <nav className="book-reading-route" aria-label="Маршрут главы"><button type="button" onClick={() => jump(chapter.sections[0].id)}><BookOpen size={18} aria-hidden="true" /><span><small>01 · Разобраться</small>Правила</span></button>{chapter.usage && <button type="button" aria-label="К диалогу ↓" onClick={() => jump(`${chapter.id}-usage`)}><MessageSquare size={18} aria-hidden="true" /><span><small>02 · Услышать смысл</small>Диалог</span></button>}<button type="button" aria-label="К проверке ↓" onClick={() => jump('practice-title')}><PenLine size={18} aria-hidden="true" /><span><small>03 · Закрепить</small>Практика</span></button></nav>
     <section className="book-chapter-fillwords" aria-label="Модули с филлвордами">
-      <h2>Модули с филлвордами</h2><div>{fillwordChapters.flatMap(gameChapter => gameChapter.modules
-        .filter(module => module.bookChapters.includes(Number(chapter.id.slice(3))))
-        .map(module => <button key={module.id} type="button" className="book-button" onClick={() => store.openFillwordChapter(gameChapter.id, module.id)}>
+      <h2>Модули с филлвордами <span className="book-small book-muted">· {relatedModules.length}</span></h2><div>{(allGames ? relatedModules : relatedModules.slice(0, 6))
+        .map(({ chapter: gameChapter, module }) => <button key={module.id} type="button" className="book-button" onClick={() => store.openFillwordChapter(gameChapter.id, module.id)}>
           {module.title}<ArrowUpRight size={15} aria-hidden="true" />
-        </button>))}</div>
+        </button>)}</div>
+      {relatedModules.length > 6 && <button type="button" className="book-text-button book-related-toggle" aria-expanded={allGames} onClick={() => setAllGames(value => !value)}>{allGames ? 'Свернуть список' : `Все модули · ещё ${relatedModules.length - 6}`}<ChevronDown size={16} aria-hidden="true" /></button>}
     </section>
     <div className="book-reader-tools">
       <span className="book-small">Размер текста</span>

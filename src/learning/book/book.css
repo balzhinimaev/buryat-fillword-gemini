@@ -718,3 +718,28 @@
 .book-chapter-fillwords { margin: 1.3rem 0; }
 .english-book .book-chapter-fillwords h2 { margin: 0 0 .5rem; font-size: 1rem; }
 .book-chapter-fillwords > div { display: flex; flex-wrap: wrap; gap: .55rem; }
+.book-topic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.book-topic-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; min-width: 0; padding: 18px; border: 1px solid var(--book-border); border-radius: 16px; background: var(--book-card); scroll-margin-block: 11rem 2rem; }
+.book-topic-context { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; color: var(--book-muted); font-size: 11px; line-height: 1.5; }
+.book-topic-card strong { font-size: 16px; line-height: 1.4; color: var(--book-text); overflow-wrap: anywhere; }
+.book-topic-excerpt { color: var(--book-muted); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.book-topic-action { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; color: var(--book-accent); font-size: 12px; font-weight: 650; }
+.book-topic-count { color: var(--book-muted); font-size: 12px; margin: 12px 0; }
+.book-topics { margin-bottom: 32px; }
+.book-topics-more { margin-top: 14px; width: 100%; justify-content: center; }
+.book-related-toggle { min-height: 44px; margin-top: 8px; }
+.book-related-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+.book-topic-card:focus-visible { outline: 2px solid var(--book-accent); outline-offset: 3px; }
+@media (hover: hover) { .book-topic-card:hover { border-color: var(--book-accent); background: var(--book-soft); } }
+@container english-book (max-width: 600px) {
+  .book-topic-list { grid-template-columns: minmax(0, 1fr); }
+  .book-home .book-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .book-home .book-tabs button { min-width: 0; padding-inline: 1px; font-size: 10px; }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 600px) {
+    .book-topic-list { grid-template-columns: minmax(0, 1fr); }
+    .book-home .book-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .book-home .book-tabs button { min-width: 0; padding-inline: 1px; font-size: 10px; }
+  }
+}
