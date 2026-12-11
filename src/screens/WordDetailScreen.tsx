@@ -1,7 +1,9 @@
+import { activeCourseId } from '../courses/activeCourse';
+import { progressOwner } from '../services/progressStorage';
 import { supportsWordCommunity } from '../courses/access';
 import { getStoredTokens } from '../services/api';
 // src/screens/WordDetailScreen.tsx
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, Loader2, RefreshCw, Eye, Search as SearchIcon, ThumbsUp, ThumbsDown,
@@ -182,21 +184,43 @@ InfoRow.displayName = 'InfoRow';
    Компонент
    ============================== */
 
-export const WordDetailScreen: React.FC<WordDetailScreenProps> = ({ store }) => {
+// A word owns its drafts, dialogs, players and async state, including on direct renders.
+export const WordDetailScreen: React.FC<WordDetailScreenProps> = ({ store }) => (
+  <WordDetailContent key={`${progressOwner()}:${activeCourseId()}:${store.state.selectedWordId}`} store={store} />
+);
+
+const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
   const { state, goBack, navigateToWord } = store;
   const { isDark, theme } = useTheme();
   const { state: authState } = useAuth();
   const wordId = state.selectedWordId;
+  const startRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const focusedHeading = useRef(false);
+  // Focus only on this word's mount, never on a later response or refresh.
+  useEffect(() => { startRef.current?.focus({ preventScroll: true }); }, []);
   const currentUserId = authState.user?._id ?? null;
   const networkWord = supportsWordCommunity(wordId);
   const isAuthenticated = authState.isAuthenticated && !!getStoredTokens()?.refresh_token;
 
-  useBackButton(() => goBack());
+  useBackButton(goBack);
 
   // Основные данные
   const [data, setData] = useState<ApiWordDetailResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!data || focusedHeading.current) return;
+    const frame = requestAnimationFrame(() => {
+      focusedHeading.current = true;
+      // Do not interrupt someone already using Back, retry or another control.
+      if (document.activeElement === startRef.current || document.activeElement === document.body) {
+        headingRef.current?.focus({ preventScroll: true });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [data]);
 
   // Голосование
   const [voteLoading, setVoteLoading] = useState<'upvote' | 'downvote' | null>(null);
@@ -388,10 +412,10 @@ export const WordDetailScreen: React.FC<WordDetailScreenProps> = ({ store }) => 
      Рендер
      ============================== */
   return (
-    <div className={cn(theme.backgrounds.primaryGradient, 'min-h-[100dvh] flex flex-col relative overflow-x-hidden')}>
+    <div ref={startRef} tabIndex={-1} aria-label="Карточка слова" className={cn(theme.backgrounds.primaryGradient, 'min-h-[100dvh] flex flex-col relative overflow-x-hidden')}>
       <StickyHeader
         title={word ? capitalize(word.bur) : 'Слово'}
-        onBack={() => goBack()}
+        onBack={goBack}
       />
 
       {/* Декор */}
@@ -406,15 +430,16 @@ export const WordDetailScreen: React.FC<WordDetailScreenProps> = ({ store }) => 
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => goBack()}
-            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
+            onClick={goBack}
+            aria-label="Назад"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
           >
             <ArrowLeft size={22} />
           </motion.button>
 
           {word ? (
             <div className="flex-1 min-w-0">
-              <h1 className="text-2xl font-bold truncate leading-tight">{capitalize(word.bur)}</h1>
+              <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold truncate leading-tight">{capitalize(word.bur)}</h1>
               <p className="text-sm text-white/60 truncate mt-0.5">{word.ru}</p>
             </div>
           ) : (

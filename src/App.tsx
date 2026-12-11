@@ -451,10 +451,13 @@ export default function App() {
     return () => { active = false; stop?.(); };
   }, [effectiveScreen, english]);
 
+  const screenResetKey = effectiveScreen === 'wordDetail'
+    ? `wordDetail:${store.state.selectedWordId ?? ''}` : effectiveScreen;
+
   // Прокручиваем страницу вверх при переходе на новый экран
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [effectiveScreen]);
+  }, [screenResetKey]);
 
   // Определяем фон в зависимости от темы
   // Каждый экран может устанавливать свой собственный фон поверх этого
@@ -648,7 +651,7 @@ export default function App() {
             transition={pageTransition}
             className={`min-h-[100dvh] ${isTelegram ? '' : 'md:my-4 md:rounded-3xl md:shadow-2xl md:border md:border-stone-200/60 dark:md:border-stone-700/60 overflow-hidden'}`}
           >
-            <ScreenErrorBoundary resetKey={effectiveScreen} onGoHome={() => navigate('menu')}>
+            <ScreenErrorBoundary resetKey={screenResetKey} onGoHome={() => navigate('menu')}>
               <Suspense
                 fallback={(
                   <div className={`min-h-[100dvh] flex items-center justify-center text-sm ${currentTheme.text.muted}`}>

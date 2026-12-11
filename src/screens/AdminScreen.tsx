@@ -440,8 +440,6 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ store }) => {
   }, [loadStats]);
 
   const handleViewWord = useCallback((wordId: string) => {
-    store.navigate('wordDetail');
-    // Use navigateToWord if it sets the selected word
     store.navigateToWord(wordId);
   }, [store]);
 

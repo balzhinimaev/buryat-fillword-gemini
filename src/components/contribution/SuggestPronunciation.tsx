@@ -1,6 +1,6 @@
 // «Предложить свою озвучку» на странице слова — для обычных пользователей.
 // Запись уходит на модерацию (audio-suggestions), слово меняется только после одобрения.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Loader2, Mic, Send } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useTheme } from '../../theme/ThemeContext';
@@ -19,6 +19,8 @@ export const SuggestPronunciation: React.FC<Props> = ({ wordId, target = 'word' 
   const [draft, setDraft] = useState<AudioDraft | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<'sent' | 'error' | ''>('');
+
+  useEffect(() => () => releaseAudioDraft(draft), [draft]);
 
   const send = async () => {
     if (!draft || busy) return;

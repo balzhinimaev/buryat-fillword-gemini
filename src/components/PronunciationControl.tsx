@@ -33,16 +33,32 @@ export const PronunciationControl: React.FC<Props> = ({ label, url, canEdit, onS
   const chunksRef = useRef<Blob[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => () => {
-    recRef.current?.stream.getTracks().forEach((t) => t.stop());
-    if (preview) URL.revokeObjectURL(preview.url);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      const rec = recRef.current;
+      if (rec) {
+        rec.onstop = null;
+        rec.ondataavailable = null;
+        if (rec.state === 'recording') rec.stop();
+        rec.stream.getTracks().forEach(t => t.stop());
+      }
+    };
   }, []);
+  useEffect(() => () => {
+    if (preview) URL.revokeObjectURL(preview.url);
+  }, [preview]);
 
   const startRecording = async () => {
     setError('');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mounted.current) {
+        stream.getTracks().forEach(t => t.stop());
+        return;
+      }
       const mime = pickMime();
       const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
       chunksRef.current = [];
