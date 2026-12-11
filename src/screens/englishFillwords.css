@@ -51,3 +51,18 @@
 @media (hover: hover) { .fillword-choice:hover, .fillword-more:hover { border-color: var(--app-accent); background: color-mix(in srgb, var(--app-accent) 5%, var(--app-card)); } }
 @media (max-width: 420px) { .fillword-tools { padding: .75rem; } .fillword-levels { gap: .3rem; } .fillword-levels button { padding-inline: .65rem; } }
 @media (prefers-reduced-motion: reduce) { .fillword-choice { transition: none; } }
+.fillword-breadcrumbs { margin-top: 1rem; color: var(--app-muted); font-size: .83rem; }
+.fillword-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .4rem; }
+.fillword-breadcrumbs li { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; max-width: 100%; }
+.fillword-breadcrumbs li > svg { flex-shrink: 0; }
+.fillword-breadcrumbs button, .fillword-breadcrumbs [aria-current] { min-width: 0; padding-block: .6rem; overflow-wrap: anywhere; text-align: left; }
+.fillword-breadcrumbs button { min-height: 44px; color: var(--app-accent); text-decoration: underline; text-underline-offset: .2em; }
+.fillword-choice-text .fillword-word-preview { margin-top: .2rem; color: var(--app-text); }
+.fillword-library[data-layout=compact] .fillword-choices { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+.fillword-library[data-layout=compact] .fillword-choice { padding: .7rem .8rem; gap: .6rem; border-radius: .75rem; }
+.fillword-library[data-layout=compact] .fillword-choice-text { gap: .15rem; }
+.fillword-library[data-layout=compact] .fillword-choice-text strong { font-size: .94rem; }
+.fillword-library[data-layout=compact] .fillword-shelf-card { flex-direction: row; border-radius: .75rem; }
+.fillword-library[data-layout=compact] .fillword-shelf-card .fillword-choice { border-radius: 0; height: auto; }
+.fillword-library[data-layout=compact] .fillword-save { flex-shrink: 0; width: 48px; border-top: 0; border-left: 1px solid var(--app-border); }
+.fillword-library[data-layout=compact] .fillword-save span { display: none; }

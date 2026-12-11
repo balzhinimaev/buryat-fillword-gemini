@@ -24,7 +24,7 @@ const open = (book = false) => {
 };
 const search = (value: string) => fireEvent.change(screen.getByRole('searchbox'), { target: { value } });
 const pick = (label: string, value: string) => fireEvent.click(within(screen.getByRole('group', { name: label })).getByRole('button', { name: value }));
-const clickText = (text: string) => fireEvent.click(screen.getByText(text, { exact: true }).closest('button')!);
+const clickText = (text: string) => fireEvent.click(screen.getByRole('button', { name: name => name.startsWith(text + ' · ') }));
 const back = () => fireEvent.click(screen.getByRole('button', { name: 'Назад' }));
 const returnToTopics = () => fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
 beforeEach(() => {
@@ -49,14 +49,14 @@ it('saves a game inside a module, finds it at the root after remount, and remove
   pick('Подборка филлвордов', 'На потом');
   const results = screen.getByRole('region', { name: 'Результаты поиска филлвордов' });
   expect(results.querySelectorAll('.fillword-choice')).toHaveLength(1);
-  expect(within(results).getByText(puzzle.title)).toBeInTheDocument();
+  expect(within(results).getByRole('button', { name: name => name.startsWith(puzzle.title + ' · ') })).toBeInTheDocument();
   const progress = screen.getByRole('combobox', { name: 'Прогресс филлвордов' });
   await waitFor(() => expect(progress).toBeEnabled());
   fireEvent.change(progress, { target: { value: 'starred' } });
   search(puzzle.words[0].text);
-  expect(within(results).getByText(puzzle.title)).toBeInTheDocument();
+  expect(within(results).getByRole('button', { name: name => name.startsWith(puzzle.title + ' · ') })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Убрать из отложенных: ' + puzzle.title }));
-  expect(within(results).queryByText(puzzle.title)).toBeNull();
+  expect(within(results).queryByRole('button', { name: name => name.startsWith(puzzle.title + ' · ') })).toBeNull();
   await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
   expect(readProgress('offline_campaign_levels')).toBe(before);
 });
@@ -68,6 +68,7 @@ it('lists recent games newest first, retains selection after a game and works wi
   const second = puzzles.find(p => p.id === 'pencil-case')!;
   open();
   await screen.findByText(/Не удалось загрузить звёзды/);
+  fireEvent.change(screen.getByRole('combobox', { name: 'Порядок материалов' }), { target: { value: 'title' } });
   for (const puzzle of [first, second]) {
     search(puzzle.title); clickText(puzzle.title);
     expect(screen.getByRole('heading', { name: puzzle.id })).toBeInTheDocument();
@@ -123,6 +124,7 @@ it('sorts recent topics and composes saved topics with the selected level and qu
     fireEvent.click(screen.getByRole('button', { name: 'Открыть тему: ' + section.title }));
     returnToTopics();
   }
+  fireEvent.change(screen.getByRole('combobox', { name: 'Порядок материалов' }), { target: { value: 'title' } });
   search(''); pick('Подборка тем', 'Недавние');
   expect([...document.querySelectorAll('.book-topic-card')].map(card => card.id)).toEqual(['book-topic-' + second.id, 'book-topic-' + first.id]);
   pick('Подборка тем', 'На потом');

@@ -27,7 +27,7 @@ const open = (book = false) => {
   fireEvent.click(screen.getByRole('button', { name: 'Открыть' }));
 };
 const search = (value: string) => fireEvent.change(screen.getByRole('searchbox'), { target: { value } });
-const resultCard = (title: string) => within(screen.getByRole('region', { name: 'Результаты поиска филлвордов' })).getByText(title).closest('button')!;
+const resultCard = (title: string) => within(screen.getByRole('region', { name: 'Результаты поиска филлвордов' })).getByRole('button', { name: name => name.startsWith(title + ' · ') });
 beforeEach(() => {
   localStorage.clear(); setRuntimeCourse('en-ru');
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -51,7 +51,7 @@ it('previews each level, reveals its remaining chapters and supports a single-le
 
 it('finds games by English words and Russian translations, including е/ё, and clears an empty search', async () => {
   open();
-  await waitFor(() => expect(screen.getByRole('combobox')).toBeEnabled());
+  await waitFor(() => expect(screen.getByRole('combobox', { name: 'Прогресс филлвордов' })).toBeEnabled());
   search('  BUDGET  ');
   expect(resultCard(budget.puzzle.title)).toBeInTheDocument();
   const target = entries.find(entry => entry.puzzle.words.some(word => word.ru.includes('ё')))!;
@@ -82,7 +82,7 @@ it('combines word, level and stars and restores the same result after a game wit
   expect(screen.getByRole('searchbox')).toHaveValue('budget');
   expect(screen.getByRole('combobox', { name: 'Прогресс филлвордов' })).toHaveValue('starred');
   expect(readProgress('offline_campaign_levels')).toBe(before);
-  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'unplayed' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Прогресс филлвордов' }), { target: { value: 'unplayed' } });
   expect(screen.queryByText(budget.puzzle.title)).toBeNull();
 });
 
@@ -90,7 +90,7 @@ it('does not lose access to games when progress is unavailable', async () => {
   vi.mocked(api.getCampaignOverview).mockRejectedValue(new Error('offline'));
   open(); search('budget');
   expect(await screen.findByText(/Не удалось загрузить звёзды/)).toBeInTheDocument();
-  expect(screen.getByRole('combobox')).toBeDisabled();
+  expect(screen.getByRole('combobox', { name: 'Прогресс филлвордов' })).toBeDisabled();
   fireEvent.click(resultCard(budget.puzzle.title));
   expect(screen.getByRole('heading', { name: budget.puzzle.id })).toBeInTheDocument();
 });

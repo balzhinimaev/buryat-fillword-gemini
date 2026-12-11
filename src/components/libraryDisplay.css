@@ -1,0 +1,10 @@
+.library-display { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1rem; margin: .8rem 0; color: var(--book-muted, var(--app-secondary)); }
+.library-layout { display: flex; flex-wrap: wrap; gap: .25rem; padding: .2rem; border: 1px solid var(--book-border, var(--app-border)); border-radius: .75rem; background: var(--book-card, var(--app-card)); }
+.library-layout button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .5rem .75rem; border-radius: .5rem; font-size: .82rem; }
+.library-layout button[aria-pressed=true] { color: var(--book-accent, var(--app-accent)); background: color-mix(in srgb, var(--book-accent, var(--app-accent)) 12%, var(--book-card, var(--app-card))); font-weight: 650; }
+.library-order { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .8rem; }
+.library-order select { min-height: 44px; max-width: 100%; padding: .5rem; border: 1px solid var(--book-border, var(--app-border)); border-radius: .6rem; color: var(--book-text, var(--app-text)); background: var(--book-card, var(--app-card)); font-size: 16px; }
+.library-order-note { font-size: .8rem; }
+.library-display button:focus-visible, .library-display select:focus-visible { outline: 2px solid var(--book-accent, var(--app-accent)); outline-offset: 3px; }
+.library-match { background: color-mix(in srgb, var(--book-accent, var(--app-accent)) 19%, transparent); color: inherit; font-weight: 700; box-decoration-break: clone; border-radius: .15em; }
+@media (forced-colors: active) { .library-match { background: Highlight; color: HighlightText; } .library-layout button[aria-pressed=true] { outline: 2px solid Highlight; } }

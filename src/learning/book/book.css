@@ -733,6 +733,14 @@
 .book-topic-count { color: var(--book-muted); font-size: 12px; margin: 12px 0; }
 .book-topics { margin-bottom: 32px; }
 .book-topics-more { margin-top: 14px; width: 100%; justify-content: center; }
+.book-topic-list[data-layout=compact] { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.book-topic-list[data-layout=compact] .book-topic-item { flex-direction: row; border-radius: 12px; }
+.book-topic-list[data-layout=compact] .book-topic-card { gap: 4px; padding: 12px; }
+.book-topic-list[data-layout=compact] .book-topic-card strong { font-size: 15px; }
+.book-topic-list[data-layout=compact] .book-topic-excerpt { font-size: 12px; line-height: 1.5; }
+.book-topic-list[data-layout=compact] .book-topic-action { display: none; }
+.book-topic-list[data-layout=compact] .book-topic-save { flex-shrink: 0; width: 48px; border-top: 0; border-left: 1px solid var(--book-border); }
+.book-topic-list[data-layout=compact] .book-topic-save span { display: none; }
 .book-related-toggle { min-height: 44px; margin-top: 8px; }
 .book-related-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
 .book-topic-card:focus-visible { outline: 2px solid var(--book-accent); outline-offset: 3px; }
