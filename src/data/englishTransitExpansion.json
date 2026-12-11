@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "transit26-commuter",
+      "text": "commuter",
+      "ru": "человек, регулярно ездящий на работу и обратно",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-tram",
+      "text": "tram",
+      "ru": "трамвай",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-subway",
+      "text": "subway",
+      "ru": "метро (преимущественно амер.)",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-carriage",
+      "text": "carriage",
+      "ru": "пассажирский вагон (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-terminus",
+      "text": "terminus",
+      "ru": "конечная остановка; конечная станция",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-pass",
+      "text": "pass",
+      "ru": "проездной билет",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-escalator",
+      "text": "escalator",
+      "ru": "эскалатор",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-ramp",
+      "text": "ramp",
+      "ru": "пандус; наклонный въезд",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-turnstile",
+      "text": "turnstile",
+      "ru": "турникет",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-diversion",
+      "text": "diversion",
+      "ru": "объезд из-за перекрытой дороги (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-roundabout",
+      "text": "roundabout",
+      "ru": "круговой перекрёсток (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "transit26-crossing",
+      "text": "crossing",
+      "ru": "пешеходный переход",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "city-transit",
+      "level": "B1",
+      "title": "Городской транспорт и пересадки",
+      "modules": [
+        {
+          "id": "transit-everyday",
+          "title": "Понять маршрут и объяснить дорогу",
+          "bookChapters": [
+            7,
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "transit-journey",
+              "title": "Поездка по городу",
+              "words": [
+                {
+                  "id": "transit-journey-commuter",
+                  "sense": "transit26-commuter"
+                },
+                {
+                  "id": "transit-journey-tram",
+                  "sense": "transit26-tram"
+                },
+                {
+                  "id": "transit-journey-subway",
+                  "sense": "transit26-subway"
+                },
+                {
+                  "id": "transit-journey-carriage",
+                  "sense": "transit26-carriage"
+                },
+                {
+                  "id": "transit-journey-terminus",
+                  "sense": "transit26-terminus"
+                },
+                {
+                  "id": "transit-journey-pass",
+                  "sense": "transit26-pass"
+                }
+              ]
+            },
+            {
+              "id": "transit-station-streets",
+              "title": "На станции и на улице",
+              "words": [
+                {
+                  "id": "transit-station-streets-escalator",
+                  "sense": "transit26-escalator"
+                },
+                {
+                  "id": "transit-station-streets-ramp",
+                  "sense": "transit26-ramp"
+                },
+                {
+                  "id": "transit-station-streets-turnstile",
+                  "sense": "transit26-turnstile"
+                },
+                {
+                  "id": "transit-station-streets-diversion",
+                  "sense": "transit26-diversion"
+                },
+                {
+                  "id": "transit-station-streets-roundabout",
+                  "sense": "transit26-roundabout"
+                },
+                {
+                  "id": "transit-station-streets-crossing",
+                  "sense": "transit26-crossing"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
