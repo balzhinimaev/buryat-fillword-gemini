@@ -12,6 +12,7 @@ import introductionsExpansion from '../data/englishIntroductionsExpansion.json';
 import housingExpansion from '../data/englishHousingExpansion.json';
 import storyExpansion from '../data/englishStoryExpansion.json';
 import weatherExpansion from '../data/englishWeatherExpansion.json';
+import digitalExpansion from '../data/englishDigitalExpansion.json';
 import { englishCourse } from './english';
 import type { CourseLesson } from './model';
 import type { StudyLevel } from '../learning/book/bookLevels';
@@ -682,7 +683,7 @@ export const fillwordChapters: FillwordChapter[] = [
     ] },
   ] },
 
-  ...[expansion, shoppingExpansion, travelExpansion, diningExpansion, householdExpansion, workStudyExpansion, leisureExpansion, healthExpansion, moneyExpansion, newsExpansion, introductionsExpansion, housingExpansion, storyExpansion, weatherExpansion].flatMap(pack => pack.chapters.map(chapter => ({ ...chapter, level: chapter.level as StudyLevel,
+  ...[expansion, shoppingExpansion, travelExpansion, diningExpansion, householdExpansion, workStudyExpansion, leisureExpansion, healthExpansion, moneyExpansion, newsExpansion, introductionsExpansion, housingExpansion, storyExpansion, weatherExpansion, digitalExpansion].flatMap(pack => pack.chapters.map(chapter => ({ ...chapter, level: chapter.level as StudyLevel,
     modules: chapter.modules.map(module => ({ ...module,
       puzzles: module.puzzles.map(game => ({ id: game.id, title: game.title,
         words: game.words.map(ref => {

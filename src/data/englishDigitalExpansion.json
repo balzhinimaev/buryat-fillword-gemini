@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "digital26-browser",
+      "text": "browser",
+      "ru": "браузер",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-tab",
+      "text": "tab",
+      "ru": "вкладка браузера",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-cursor",
+      "text": "cursor",
+      "ru": "курсор; указатель на экране",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-inbox",
+      "text": "inbox",
+      "ru": "папка входящих сообщений",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-spam",
+      "text": "spam",
+      "ru": "спам; нежелательные сообщения",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-thumbnail",
+      "text": "thumbnail",
+      "ru": "миниатюра изображения",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-password",
+      "text": "password",
+      "ru": "пароль",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-device",
+      "text": "device",
+      "ru": "устройство",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-permission",
+      "text": "permission",
+      "ru": "разрешение на доступ или действие",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-recovery",
+      "text": "recovery",
+      "ru": "восстановление доступа к аккаунту",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-reset",
+      "text": "reset",
+      "ru": "сбрасывать; задавать заново",
+      "pos": "verb"
+    },
+    {
+      "id": "digital26-sync",
+      "text": "sync",
+      "ru": "синхронизировать данные",
+      "pos": "verb"
+    },
+    {
+      "id": "digital26-freeze",
+      "text": "freeze",
+      "ru": "зависать (о программе или компьютере)",
+      "pos": "verb"
+    },
+    {
+      "id": "digital26-crash",
+      "text": "crash",
+      "ru": "аварийно завершать работу (о программе)",
+      "pos": "verb"
+    },
+    {
+      "id": "digital26-glitch",
+      "text": "glitch",
+      "ru": "небольшой технический сбой",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-outage",
+      "text": "outage",
+      "ru": "перерыв в работе сервиса; отключение",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-bandwidth",
+      "text": "bandwidth",
+      "ru": "пропускная способность канала связи",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-latency",
+      "text": "latency",
+      "ru": "задержка передачи данных",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-toggle",
+      "text": "toggle",
+      "ru": "переключать между двумя состояниями",
+      "pos": "verb"
+    },
+    {
+      "id": "digital26-cache",
+      "text": "cache",
+      "ru": "кэш; временно сохранённые данные",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-clipboard",
+      "text": "clipboard",
+      "ru": "буфер обмена",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-screenshot",
+      "text": "screenshot",
+      "ru": "снимок экрана",
+      "pos": "noun"
+    },
+    {
+      "id": "digital26-reconnect",
+      "text": "reconnect",
+      "ru": "подключаться заново; восстанавливать соединение",
+      "pos": "verb"
+    },
+    {
+      "id": "digital26-troubleshoot",
+      "text": "troubleshoot",
+      "ru": "выявлять и устранять технические неполадки",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "digital-files-access",
+      "title": "Цифровая жизнь: файлы и доступ",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "digital-everyday",
+          "title": "Пользоваться сервисом и управлять доступом",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "digital-screen-mail",
+              "title": "Ориентироваться на экране и в почте",
+              "words": [
+                {
+                  "id": "digital-screen-mail-browser",
+                  "sense": "digital26-browser"
+                },
+                {
+                  "id": "digital-screen-mail-tab",
+                  "sense": "digital26-tab"
+                },
+                {
+                  "id": "digital-screen-mail-cursor",
+                  "sense": "digital26-cursor"
+                },
+                {
+                  "id": "digital-screen-mail-inbox",
+                  "sense": "digital26-inbox"
+                },
+                {
+                  "id": "digital-screen-mail-spam",
+                  "sense": "digital26-spam"
+                },
+                {
+                  "id": "digital-screen-mail-thumbnail",
+                  "sense": "digital26-thumbnail"
+                }
+              ]
+            },
+            {
+              "id": "digital-account-access",
+              "title": "Обсудить вход и настройки доступа",
+              "words": [
+                {
+                  "id": "digital-account-access-password",
+                  "sense": "digital26-password"
+                },
+                {
+                  "id": "digital-account-access-device",
+                  "sense": "digital26-device"
+                },
+                {
+                  "id": "digital-account-access-permission",
+                  "sense": "digital26-permission"
+                },
+                {
+                  "id": "digital-account-access-recovery",
+                  "sense": "digital26-recovery"
+                },
+                {
+                  "id": "digital-account-access-reset",
+                  "sense": "digital26-reset"
+                },
+                {
+                  "id": "digital-account-access-sync",
+                  "sense": "digital26-sync"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-troubleshooting",
+      "title": "Цифровая жизнь: технические неполадки",
+      "level": "B2",
+      "modules": [
+        {
+          "id": "digital-diagnosis",
+          "title": "Описать сбой и проверить предположение",
+          "bookChapters": [
+            25
+          ],
+          "puzzles": [
+            {
+              "id": "digital-failure-signs",
+              "title": "Различить симптомы неполадок",
+              "words": [
+                {
+                  "id": "digital-failure-signs-freeze",
+                  "sense": "digital26-freeze"
+                },
+                {
+                  "id": "digital-failure-signs-crash",
+                  "sense": "digital26-crash"
+                },
+                {
+                  "id": "digital-failure-signs-glitch",
+                  "sense": "digital26-glitch"
+                },
+                {
+                  "id": "digital-failure-signs-outage",
+                  "sense": "digital26-outage"
+                },
+                {
+                  "id": "digital-failure-signs-bandwidth",
+                  "sense": "digital26-bandwidth"
+                },
+                {
+                  "id": "digital-failure-signs-latency",
+                  "sense": "digital26-latency"
+                }
+              ]
+            },
+            {
+              "id": "digital-repair-actions",
+              "title": "Объяснить действия и результат",
+              "words": [
+                {
+                  "id": "digital-repair-actions-toggle",
+                  "sense": "digital26-toggle"
+                },
+                {
+                  "id": "digital-repair-actions-cache",
+                  "sense": "digital26-cache"
+                },
+                {
+                  "id": "digital-repair-actions-clipboard",
+                  "sense": "digital26-clipboard"
+                },
+                {
+                  "id": "digital-repair-actions-screenshot",
+                  "sense": "digital26-screenshot"
+                },
+                {
+                  "id": "digital-repair-actions-reconnect",
+                  "sense": "digital26-reconnect"
+                },
+                {
+                  "id": "digital-repair-actions-troubleshoot",
+                  "sense": "digital26-troubleshoot"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

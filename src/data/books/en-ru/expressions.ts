@@ -1,4 +1,5 @@
 import { weatherTopics } from './weatherExpressions';
+import { digitalTopics } from './digitalExpressions';
 import type { BookChapter, BookQuestion, BookReference } from '../../../learning/book/model';
 
 export interface Expression {
@@ -1144,6 +1145,7 @@ export const expressionTopics: ExpressionTopic[] = [
         explanation: 'Здесь takeaway — основная мысль, которую вы извлекли. Значение «еда навынос» существует отдельно, но не подходит к вопросу об итогах рассказа.' },
     ] },
   ...weatherTopics,
+  ...digitalTopics,
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
 export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({
