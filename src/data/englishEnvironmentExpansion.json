@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "environment26-litter",
+      "text": "litter",
+      "ru": "мусор, оставленный на улице или в природе",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-rubbish",
+      "text": "rubbish",
+      "ru": "мусор; ненужные отходы (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-waste",
+      "text": "waste",
+      "ru": "отходы; ненужные остатки материала",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-bin",
+      "text": "bin",
+      "ru": "мусорное ведро; контейнер для отходов",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-reusable",
+      "text": "reusable",
+      "ru": "пригодный для многократного использования",
+      "pos": "adjective"
+    },
+    {
+      "id": "environment26-disposable",
+      "text": "disposable",
+      "ru": "одноразовый",
+      "pos": "adjective"
+    },
+    {
+      "id": "environment26-recycle",
+      "text": "recycle",
+      "ru": "перерабатывать отходы для повторного использования",
+      "pos": "verb"
+    },
+    {
+      "id": "environment26-reuse",
+      "text": "reuse",
+      "ru": "использовать повторно",
+      "pos": "verb"
+    },
+    {
+      "id": "environment26-compost",
+      "text": "compost",
+      "ru": "компост; удобрение из разложившихся органических остатков",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-landfill",
+      "text": "landfill",
+      "ru": "полигон для захоронения отходов",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-biodegradable",
+      "text": "biodegradable",
+      "ru": "биоразлагаемый",
+      "pos": "adjective"
+    },
+    {
+      "id": "environment26-sorting",
+      "text": "sorting",
+      "ru": "сортировка отходов",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-habitat",
+      "text": "habitat",
+      "ru": "естественная среда обитания",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-wildlife",
+      "text": "wildlife",
+      "ru": "дикие животные и растения",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-species",
+      "text": "species",
+      "ru": "биологический вид",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-biodiversity",
+      "text": "biodiversity",
+      "ru": "биологическое разнообразие",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-ecosystem",
+      "text": "ecosystem",
+      "ru": "экосистема",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-conservation",
+      "text": "conservation",
+      "ru": "охрана природы; сохранение природных ресурсов",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-endangered",
+      "text": "endangered",
+      "ru": "находящийся под угрозой исчезновения",
+      "pos": "adjective"
+    },
+    {
+      "id": "environment26-extinct",
+      "text": "extinct",
+      "ru": "вымерший; исчезнувший (о виде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "environment26-renewable",
+      "text": "renewable",
+      "ru": "возобновляемый (о ресурсе или энергии)",
+      "pos": "adjective"
+    },
+    {
+      "id": "environment26-pollution",
+      "text": "pollution",
+      "ru": "загрязнение окружающей среды",
+      "pos": "noun"
+    },
+    {
+      "id": "environment26-conserve",
+      "text": "conserve",
+      "ru": "сохранять; бережно расходовать ресурсы",
+      "pos": "verb"
+    },
+    {
+      "id": "environment26-restore",
+      "text": "restore",
+      "ru": "восстанавливать прежнее состояние",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "environment-habits",
+      "title": "Природа и бережные привычки",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "environment-waste",
+          "title": "Меньше отходов в повседневной жизни",
+          "bookChapters": [
+            9
+          ],
+          "puzzles": [
+            {
+              "id": "environment-everyday-waste",
+              "title": "Различать отходы и выбирать вещи",
+              "words": [
+                {
+                  "id": "environment-everyday-waste-litter",
+                  "sense": "environment26-litter"
+                },
+                {
+                  "id": "environment-everyday-waste-rubbish",
+                  "sense": "environment26-rubbish"
+                },
+                {
+                  "id": "environment-everyday-waste-waste",
+                  "sense": "environment26-waste"
+                },
+                {
+                  "id": "environment-everyday-waste-bin",
+                  "sense": "environment26-bin"
+                },
+                {
+                  "id": "environment-everyday-waste-reusable",
+                  "sense": "environment26-reusable"
+                },
+                {
+                  "id": "environment-everyday-waste-disposable",
+                  "sense": "environment26-disposable"
+                }
+              ]
+            },
+            {
+              "id": "environment-reuse-recycling",
+              "title": "Повторное использование и переработка",
+              "words": [
+                {
+                  "id": "environment-reuse-recycling-recycle",
+                  "sense": "environment26-recycle"
+                },
+                {
+                  "id": "environment-reuse-recycling-reuse",
+                  "sense": "environment26-reuse"
+                },
+                {
+                  "id": "environment-reuse-recycling-compost",
+                  "sense": "environment26-compost"
+                },
+                {
+                  "id": "environment-reuse-recycling-landfill",
+                  "sense": "environment26-landfill"
+                },
+                {
+                  "id": "environment-reuse-recycling-biodegradable",
+                  "sense": "environment26-biodegradable"
+                },
+                {
+                  "id": "environment-reuse-recycling-sorting",
+                  "sense": "environment26-sorting"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "environment-nature",
+          "title": "Обсуждать сохранение природы",
+          "bookChapters": [
+            18
+          ],
+          "puzzles": [
+            {
+              "id": "environment-living-world",
+              "title": "Среда обитания и живая природа",
+              "words": [
+                {
+                  "id": "environment-living-world-habitat",
+                  "sense": "environment26-habitat"
+                },
+                {
+                  "id": "environment-living-world-wildlife",
+                  "sense": "environment26-wildlife"
+                },
+                {
+                  "id": "environment-living-world-species",
+                  "sense": "environment26-species"
+                },
+                {
+                  "id": "environment-living-world-biodiversity",
+                  "sense": "environment26-biodiversity"
+                },
+                {
+                  "id": "environment-living-world-ecosystem",
+                  "sense": "environment26-ecosystem"
+                },
+                {
+                  "id": "environment-living-world-conservation",
+                  "sense": "environment26-conservation"
+                }
+              ]
+            },
+            {
+              "id": "environment-protect-restore",
+              "title": "Сохранение и восстановление",
+              "words": [
+                {
+                  "id": "environment-protect-restore-endangered",
+                  "sense": "environment26-endangered"
+                },
+                {
+                  "id": "environment-protect-restore-extinct",
+                  "sense": "environment26-extinct"
+                },
+                {
+                  "id": "environment-protect-restore-renewable",
+                  "sense": "environment26-renewable"
+                },
+                {
+                  "id": "environment-protect-restore-pollution",
+                  "sense": "environment26-pollution"
+                },
+                {
+                  "id": "environment-protect-restore-conserve",
+                  "sense": "environment26-conserve"
+                },
+                {
+                  "id": "environment-protect-restore-restore",
+                  "sense": "environment26-restore"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
