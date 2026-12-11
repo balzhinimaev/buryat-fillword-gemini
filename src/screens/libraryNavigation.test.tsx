@@ -166,3 +166,47 @@ it('offers a way out of a level-restricted empty search', () => {
   expect(screen.getAllByRole('button', { name: /^Открыть тему:/ }).length).toBeGreaterThan(0);
   expect(screen.getByRole('searchbox')).toHaveValue('weather permitting');
 });
+
+it('restores the exact chapter card and scroll target with search, level and bookmark filters intact', () => {
+  const chapter = englishBook.chapters[3];
+  saveBookProgress(p => ({ ...p, level: 'A1', chapters: { [chapter.id]: { bookmark: true } } }));
+  const scroll = vi.fn();
+  const original = HTMLElement.prototype.scrollIntoView;
+  HTMLElement.prototype.scrollIntoView = scroll;
+  try {
+    open(true); search(chapter.title);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Показать' }), { target: { value: 'bookmarks' } });
+    const id = 'book-chapter-' + chapter.id;
+    fireEvent.click(document.getElementById(id)!);
+    scroll.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
+    const card = document.getElementById(id)!;
+    expect(card).toHaveFocus();
+    expect(scroll).toHaveBeenCalledWith({ block: 'center' });
+    expect(scroll.mock.contexts).toContain(card);
+    expect(screen.getByRole('searchbox')).toHaveValue(chapter.title);
+    expect(screen.getByRole('combobox', { name: 'Показать' })).toHaveValue('bookmarks');
+    expect(readBookProgress().level).toBe('A1');
+    fireEvent.click(card);
+    act(() => { saveBookProgress(p => ({ ...p, chapters: { ...p.chapters, [chapter.id]: { ...p.chapters[chapter.id], bookmark: false } } })); });
+    fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
+    expect(document.getElementById(id)).toBeNull();
+    expect(screen.getByRole('searchbox')).toHaveFocus();
+  } finally { HTMLElement.prototype.scrollIntoView = original; }
+});
+
+it('does not restore another account or course chapter anchor', () => {
+  const chapter = englishBook.chapters[3];
+  open(true);
+  fireEvent.click(document.getElementById('book-chapter-' + chapter.id)!);
+  fireEvent.click(screen.getByRole('button', { name: 'К оглавлению' }));
+  expect(document.getElementById('book-chapter-' + chapter.id)).toHaveFocus();
+  cleanup(); setRuntimeCourse('cs-ru');
+  expect(readProgress('library-view:v1:book')).toBeNull();
+  setRuntimeCourse('en-ru');
+  const token = `header.${btoa(JSON.stringify({ sub: 'chapter-anchor-owner' }))}.signature`;
+  localStorage.setItem('auth_tokens', JSON.stringify({ access_token: token })); notifyOwnerChange(token);
+  setRuntimeCourse('en-ru'); open(true);
+  expect(document.getElementById('book-chapter-' + chapter.id)).not.toHaveFocus();
+  expect(readProgress('library-view:v1:book')).toBeNull();
+});

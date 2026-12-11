@@ -74,7 +74,7 @@ export function BookHome({ store }: { store: GameStore }) {
     store.navigateToBookChapter(chapter.id);
   };
   useEffect(() => {
-    const target = document.getElementById('book-topic-' + view.anchor);
+    const target = document.getElementById(view.anchor.startsWith('book-chapter-') ? view.anchor : 'book-topic-' + view.anchor);
     if (target) { target.focus({ preventScroll: true }); target.scrollIntoView?.({ block: 'center' }); }
     else if (view.anchor) searchInput.current?.focus();
     // Restore the selected search result when returning from the reader, not while typing.
@@ -140,7 +140,7 @@ export function BookHome({ store }: { store: GameStore }) {
     })}</div></section>;
   const chapterCard = (ch: BookChapter) => {
     const state = progress.chapters[ch.id];
-    return <button type="button" className="book-chapter-card" data-resume={lastChapter?.id === ch.id || undefined} key={ch.id} onClick={() => store.navigateToBookChapter(ch.id)}>
+    return <button type="button" className="book-chapter-card" id={'book-chapter-' + ch.id} data-resume={lastChapter?.id === ch.id || undefined} key={ch.id} onClick={() => { updateView({ anchor: 'book-chapter-' + ch.id }); store.navigateToBookChapter(ch.id); }}>
       <span className="book-chapter-number">{chapterNumber(ch)}</span>
       <span className="book-chapter-description">
         <span className="book-chapter-meta"><span className="book-level">{ch.level === 'Старт' ? 'A1 · Старт' : ch.level}</span><span>{ch.sections.length} тем</span>{state?.bookmark && <Bookmark size={14} aria-label="В закладках" />}</span>
@@ -237,7 +237,7 @@ export function BookHome({ store }: { store: GameStore }) {
       {checks.length > 0 && <section className="book-note" aria-label="Практические проверки"><h2>Практические проверки</h2>{checks.map(m => <button key={m.level} type="button" className="book-button" onClick={() => store.navigateToBookChapter(m.chapter, 'checkpoint')}>{m.level} · {m.title}<ChevronRight size={16} aria-hidden="true" /></button>)}</section>}
       <label className="book-input-label">Глава для тренировки<select value={practiceChapter.id} onChange={e => setPracticeSelection({ chapter: e.target.value, set: `${e.target.value}-practice` })}>{scope.map(ch => <option key={ch.id} value={ch.id}>{Number(chapterNumber(ch))}. {ch.title}</option>)}</select></label>
       {mixedCount > 0 && <details className="book-mixed-picker"><summary>Смешанные проверки <span className="book-small">Блоков: {mixedCount}</span><ChevronRight size={18} aria-hidden="true" /></summary><div className="book-mixed-list">{scope.flatMap(ch => (ch.practice || []).filter(set => set.kind === 'mixed').map(set => <button type="button" className="book-button" key={set.id} aria-pressed={practiceSelection.set === set.id} onClick={() => setPracticeSelection({ chapter: ch.id, set: set.id })}>{set.title}</button>))}</div></details>}
-      <h3>{practiceChapter.title}</h3><PracticeHub key={`${practiceChapter.id}:${practiceSelection.set}`} chapter={practiceChapter} initialSet={practiceSelection.set} />
+      <h3>{practiceChapter.title}</h3><PracticeHub key={practiceChapter.id} chapter={practiceChapter} activeSet={practiceSelection.set} onSetChange={set => setPracticeSelection({ chapter: practiceChapter.id, set })} />
     </section>}
     {tab === 'words' && !terms.length && <section><div className="book-section-heading"><div><p className="book-eyebrow">От правила к слову</p><h2>{level ? 'Слова из глав ' + level : 'Слова и филлворды'}</h2></div><Layers3 size={25} aria-hidden="true" /></div><p className="book-muted book-small">Откройте тему, разберите полезные выражения и закрепите слова в квизе и филлворде.</p>
       <section className="book-chapter-fillwords" aria-label="Филлворды по главам"><h3>Филлворды по главам</h3>
