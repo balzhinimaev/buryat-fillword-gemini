@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "cooking26-recipe",
+      "text": "recipe",
+      "ru": "рецепт приготовления блюда",
+      "pos": "noun"
+    },
+    {
+      "id": "cooking26-saucepan",
+      "text": "saucepan",
+      "ru": "кастрюля с длинной ручкой",
+      "pos": "noun"
+    },
+    {
+      "id": "cooking26-colander",
+      "text": "colander",
+      "ru": "дуршлаг",
+      "pos": "noun"
+    },
+    {
+      "id": "cooking26-grater",
+      "text": "grater",
+      "ru": "тёрка",
+      "pos": "noun"
+    },
+    {
+      "id": "cooking26-whisk",
+      "text": "whisk",
+      "ru": "венчик для взбивания",
+      "pos": "noun"
+    },
+    {
+      "id": "cooking26-spatula",
+      "text": "spatula",
+      "ru": "кухонная лопатка",
+      "pos": "noun"
+    },
+    {
+      "id": "cooking26-slice",
+      "text": "slice",
+      "ru": "нарезать ломтиками",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-grate",
+      "text": "grate",
+      "ru": "натирать на тёрке",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-stir",
+      "text": "stir",
+      "ru": "помешивать; перемешивать ложкой",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-knead",
+      "text": "knead",
+      "ru": "месить тесто",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-simmer",
+      "text": "simmer",
+      "ru": "варить на слабом огне, чуть ниже точки кипения",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-drain",
+      "text": "drain",
+      "ru": "сливать жидкость; давать воде стечь",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-roast",
+      "text": "roast",
+      "ru": "запекать мясо или овощи; жарить в духовке",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-bake",
+      "text": "bake",
+      "ru": "печь; выпекать",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-steam",
+      "text": "steam",
+      "ru": "готовить на пару",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-fry",
+      "text": "fry",
+      "ru": "жарить в масле или жире",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-season",
+      "text": "season",
+      "ru": "приправлять еду",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-preheat",
+      "text": "preheat",
+      "ru": "предварительно разогревать духовку",
+      "pos": "verb"
+    },
+    {
+      "id": "cooking26-tender",
+      "text": "tender",
+      "ru": "мягкий, легко жующийся (о еде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "cooking26-crispy",
+      "text": "crispy",
+      "ru": "хрустящий (о еде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "cooking26-raw",
+      "text": "raw",
+      "ru": "сырой; не приготовленный тепловой обработкой",
+      "pos": "adjective"
+    },
+    {
+      "id": "cooking26-ripe",
+      "text": "ripe",
+      "ru": "спелый",
+      "pos": "adjective"
+    },
+    {
+      "id": "cooking26-bland",
+      "text": "bland",
+      "ru": "пресный; без выраженного вкуса",
+      "pos": "adjective"
+    },
+    {
+      "id": "cooking26-bitter",
+      "text": "bitter",
+      "ru": "горький на вкус",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "cooking-at-home",
+      "title": "Готовим дома: рецепт, действия и вкус",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "cooking-preparation",
+          "title": "Понять рецепт и подготовить продукты",
+          "bookChapters": [
+            9
+          ],
+          "puzzles": [
+            {
+              "id": "cooking-recipe-tools",
+              "title": "Рецепт и кухонная утварь",
+              "words": [
+                {
+                  "id": "cooking-recipe-tools-recipe",
+                  "sense": "cooking26-recipe"
+                },
+                {
+                  "id": "cooking-recipe-tools-saucepan",
+                  "sense": "cooking26-saucepan"
+                },
+                {
+                  "id": "cooking-recipe-tools-colander",
+                  "sense": "cooking26-colander"
+                },
+                {
+                  "id": "cooking-recipe-tools-grater",
+                  "sense": "cooking26-grater"
+                },
+                {
+                  "id": "cooking-recipe-tools-whisk",
+                  "sense": "cooking26-whisk"
+                },
+                {
+                  "id": "cooking-recipe-tools-spatula",
+                  "sense": "cooking26-spatula"
+                }
+              ]
+            },
+            {
+              "id": "cooking-preparation-actions",
+              "title": "Нарезать, перемешать и дать воде стечь",
+              "words": [
+                {
+                  "id": "cooking-preparation-actions-slice",
+                  "sense": "cooking26-slice"
+                },
+                {
+                  "id": "cooking-preparation-actions-grate",
+                  "sense": "cooking26-grate"
+                },
+                {
+                  "id": "cooking-preparation-actions-stir",
+                  "sense": "cooking26-stir"
+                },
+                {
+                  "id": "cooking-preparation-actions-knead",
+                  "sense": "cooking26-knead"
+                },
+                {
+                  "id": "cooking-preparation-actions-simmer",
+                  "sense": "cooking26-simmer"
+                },
+                {
+                  "id": "cooking-preparation-actions-drain",
+                  "sense": "cooking26-drain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cooking-heat-taste",
+          "title": "Выбрать способ готовки и описать вкус",
+          "bookChapters": [
+            10
+          ],
+          "puzzles": [
+            {
+              "id": "cooking-heat-methods",
+              "title": "Готовим с помощью тепла",
+              "words": [
+                {
+                  "id": "cooking-heat-methods-roast",
+                  "sense": "cooking26-roast"
+                },
+                {
+                  "id": "cooking-heat-methods-bake",
+                  "sense": "cooking26-bake"
+                },
+                {
+                  "id": "cooking-heat-methods-steam",
+                  "sense": "cooking26-steam"
+                },
+                {
+                  "id": "cooking-heat-methods-fry",
+                  "sense": "cooking26-fry"
+                },
+                {
+                  "id": "cooking-heat-methods-season",
+                  "sense": "cooking26-season"
+                },
+                {
+                  "id": "cooking-heat-methods-preheat",
+                  "sense": "cooking26-preheat"
+                }
+              ]
+            },
+            {
+              "id": "cooking-texture-flavour",
+              "title": "Вкус, текстура и состояние продуктов",
+              "words": [
+                {
+                  "id": "cooking-texture-flavour-tender",
+                  "sense": "cooking26-tender"
+                },
+                {
+                  "id": "cooking-texture-flavour-crispy",
+                  "sense": "cooking26-crispy"
+                },
+                {
+                  "id": "cooking-texture-flavour-raw",
+                  "sense": "cooking26-raw"
+                },
+                {
+                  "id": "cooking-texture-flavour-ripe",
+                  "sense": "cooking26-ripe"
+                },
+                {
+                  "id": "cooking-texture-flavour-bland",
+                  "sense": "cooking26-bland"
+                },
+                {
+                  "id": "cooking-texture-flavour-bitter",
+                  "sense": "cooking26-bitter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
