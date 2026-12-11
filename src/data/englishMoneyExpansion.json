@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "money26-account",
+      "text": "account",
+      "ru": "банковский счёт",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-balance",
+      "text": "balance",
+      "ru": "остаток на счёте",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-statement",
+      "text": "statement",
+      "ru": "банковская выписка",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-transaction",
+      "text": "transaction",
+      "ru": "финансовая операция",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-debit",
+      "text": "debit",
+      "ru": "списание со счёта",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-credit",
+      "text": "credit",
+      "ru": "зачисление на счёт",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-deposit",
+      "text": "deposit",
+      "ru": "внесение денег на банковский счёт",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-withdrawal",
+      "text": "withdrawal",
+      "ru": "снятие денег со счёта",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-transfer",
+      "text": "transfer",
+      "ru": "банковский перевод",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-overdraft",
+      "text": "overdraft",
+      "ru": "овердрафт; разрешённый перерасход по счёту",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-currency",
+      "text": "currency",
+      "ru": "валюта",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-instalment",
+      "text": "instalment",
+      "ru": "платёж в рассрочку (брит.; амер. installment)",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-income",
+      "text": "income",
+      "ru": "доход",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-earnings",
+      "text": "earnings",
+      "ru": "заработок; трудовые доходы",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-savings",
+      "text": "savings",
+      "ru": "сбережения; накопления",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-expense",
+      "text": "expense",
+      "ru": "расход; затрата",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-debt",
+      "text": "debt",
+      "ru": "долг; задолженность",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-loan",
+      "text": "loan",
+      "ru": "заём; кредит",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-repayment",
+      "text": "repayment",
+      "ru": "погашение долга; платёж в счёт погашения",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-interest",
+      "text": "interest",
+      "ru": "проценты по вкладу или кредиту",
+      "pos": "noun"
+    },
+    {
+      "id": "money26-affordable",
+      "text": "affordable",
+      "ru": "доступный по цене",
+      "pos": "adjective"
+    },
+    {
+      "id": "money26-withdraw",
+      "text": "withdraw",
+      "ru": "снимать деньги со счёта",
+      "pos": "verb"
+    },
+    {
+      "id": "money26-lend",
+      "text": "lend",
+      "ru": "давать взаймы; одалживать",
+      "pos": "verb"
+    },
+    {
+      "id": "money26-owe",
+      "text": "owe",
+      "ru": "быть должным (деньги)",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "money-budget",
+      "title": "Деньги и бюджет: счёт, платежи и накопления",
+      "level": "B1",
+      "modules": [
+        {
+          "id": "money-banking",
+          "title": "Счёт и банковские операции",
+          "bookChapters": [
+            20
+          ],
+          "puzzles": [
+            {
+              "id": "money-account-records",
+              "title": "Понять банковскую выписку",
+              "words": [
+                {
+                  "id": "money-account-records-account",
+                  "sense": "money26-account"
+                },
+                {
+                  "id": "money-account-records-balance",
+                  "sense": "money26-balance"
+                },
+                {
+                  "id": "money-account-records-statement",
+                  "sense": "money26-statement"
+                },
+                {
+                  "id": "money-account-records-transaction",
+                  "sense": "money26-transaction"
+                },
+                {
+                  "id": "money-account-records-debit",
+                  "sense": "money26-debit"
+                },
+                {
+                  "id": "money-account-records-credit",
+                  "sense": "money26-credit"
+                }
+              ]
+            },
+            {
+              "id": "money-bank-transfers",
+              "title": "Обсудить операции по счёту",
+              "words": [
+                {
+                  "id": "money-bank-transfers-deposit",
+                  "sense": "money26-deposit"
+                },
+                {
+                  "id": "money-bank-transfers-withdrawal",
+                  "sense": "money26-withdrawal"
+                },
+                {
+                  "id": "money-bank-transfers-transfer",
+                  "sense": "money26-transfer"
+                },
+                {
+                  "id": "money-bank-transfers-overdraft",
+                  "sense": "money26-overdraft"
+                },
+                {
+                  "id": "money-bank-transfers-currency",
+                  "sense": "money26-currency"
+                },
+                {
+                  "id": "money-bank-transfers-instalment",
+                  "sense": "money26-instalment"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "money-saving",
+          "title": "Личный бюджет и прошлые решения",
+          "bookChapters": [
+            21
+          ],
+          "puzzles": [
+            {
+              "id": "money-income-spending",
+              "title": "Описать доходы и расходы",
+              "words": [
+                {
+                  "id": "money-income-spending-income",
+                  "sense": "money26-income"
+                },
+                {
+                  "id": "money-income-spending-earnings",
+                  "sense": "money26-earnings"
+                },
+                {
+                  "id": "money-income-spending-savings",
+                  "sense": "money26-savings"
+                },
+                {
+                  "id": "money-income-spending-expense",
+                  "sense": "money26-expense"
+                },
+                {
+                  "id": "money-income-spending-debt",
+                  "sense": "money26-debt"
+                },
+                {
+                  "id": "money-income-spending-loan",
+                  "sense": "money26-loan"
+                }
+              ]
+            },
+            {
+              "id": "money-budget-decisions",
+              "title": "Накопления и возврат долга",
+              "words": [
+                {
+                  "id": "money-budget-decisions-repayment",
+                  "sense": "money26-repayment"
+                },
+                {
+                  "id": "money-budget-decisions-interest",
+                  "sense": "money26-interest"
+                },
+                {
+                  "id": "money-budget-decisions-affordable",
+                  "sense": "money26-affordable"
+                },
+                {
+                  "id": "money-budget-decisions-withdraw",
+                  "sense": "money26-withdraw"
+                },
+                {
+                  "id": "money-budget-decisions-lend",
+                  "sense": "money26-lend"
+                },
+                {
+                  "id": "money-budget-decisions-owe",
+                  "sense": "money26-owe"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
