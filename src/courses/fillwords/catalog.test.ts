@@ -50,5 +50,5 @@ it('keeps an existing board and elapsed time when only its translation changes',
 });
 it('uses the bundled library when the persisted release is corrupt', async () => {
   localStorage.setItem('catalog:en-ru:fillwords:v1', '{');
-  expect((await import('../englishFillwords')).fillwordPuzzles).toHaveLength(231);
+  expect((await import('../englishFillwords')).fillwordPuzzles).toHaveLength(233);
 });

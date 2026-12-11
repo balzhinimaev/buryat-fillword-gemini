@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "reading26-librarian",
+      "text": "librarian",
+      "ru": "библиотекарь",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-borrower",
+      "text": "borrower",
+      "ru": "тот, кто берёт что-либо на время",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-renewal",
+      "text": "renewal",
+      "ru": "продление срока пользования",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-bookmark",
+      "text": "bookmark",
+      "ru": "закладка в книге",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-bookshelf",
+      "text": "bookshelf",
+      "ru": "книжная полка",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-manuscript",
+      "text": "manuscript",
+      "ru": "рукопись; авторский текст до публикации",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-glossary",
+      "text": "glossary",
+      "ru": "словарь терминов с пояснениями",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-index",
+      "text": "index",
+      "ru": "алфавитный указатель в книге",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-preface",
+      "text": "preface",
+      "ru": "предисловие",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-appendix",
+      "text": "appendix",
+      "ru": "приложение в конце книги или документа",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-excerpt",
+      "text": "excerpt",
+      "ru": "отрывок из произведения",
+      "pos": "noun"
+    },
+    {
+      "id": "reading26-anthology",
+      "text": "anthology",
+      "ru": "антология; сборник произведений",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "library-reading",
+      "level": "B1",
+      "title": "Библиотека и чтение",
+      "modules": [
+        {
+          "id": "reading-library",
+          "title": "Выбрать книгу и найти информацию",
+          "bookChapters": [
+            7,
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "reading-library",
+              "title": "Взять книгу в библиотеке",
+              "words": [
+                {
+                  "id": "reading-library-librarian",
+                  "sense": "reading26-librarian"
+                },
+                {
+                  "id": "reading-library-borrower",
+                  "sense": "reading26-borrower"
+                },
+                {
+                  "id": "reading-library-renewal",
+                  "sense": "reading26-renewal"
+                },
+                {
+                  "id": "reading-library-bookmark",
+                  "sense": "reading26-bookmark"
+                },
+                {
+                  "id": "reading-library-bookshelf",
+                  "sense": "reading26-bookshelf"
+                },
+                {
+                  "id": "reading-library-manuscript",
+                  "sense": "reading26-manuscript"
+                }
+              ]
+            },
+            {
+              "id": "reading-book-parts",
+              "title": "Найти нужное в книге",
+              "words": [
+                {
+                  "id": "reading-book-parts-glossary",
+                  "sense": "reading26-glossary"
+                },
+                {
+                  "id": "reading-book-parts-index",
+                  "sense": "reading26-index"
+                },
+                {
+                  "id": "reading-book-parts-preface",
+                  "sense": "reading26-preface"
+                },
+                {
+                  "id": "reading-book-parts-appendix",
+                  "sense": "reading26-appendix"
+                },
+                {
+                  "id": "reading-book-parts-excerpt",
+                  "sense": "reading26-excerpt"
+                },
+                {
+                  "id": "reading-book-parts-anthology",
+                  "sense": "reading26-anthology"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
