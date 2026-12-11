@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "news26-newsroom",
+      "text": "newsroom",
+      "ru": "редакция новостей; помещение, где готовят новости",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-bulletin",
+      "text": "bulletin",
+      "ru": "краткий выпуск новостей",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-coverage",
+      "text": "coverage",
+      "ru": "освещение событий в СМИ",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-correspondent",
+      "text": "correspondent",
+      "ru": "корреспондент",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-columnist",
+      "text": "columnist",
+      "ru": "автор постоянной колонки",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-editorial",
+      "text": "editorial",
+      "ru": "редакционная статья",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-testimony",
+      "text": "testimony",
+      "ru": "свидетельские показания",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-quotation",
+      "text": "quotation",
+      "ru": "цитата",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-rumour",
+      "text": "rumour",
+      "ru": "слух; неподтверждённое сообщение (брит.; амер. rumor)",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-allegation",
+      "text": "allegation",
+      "ru": "утверждение о нарушении, ещё не доказанное",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-rebuttal",
+      "text": "rebuttal",
+      "ru": "опровержение; ответ с контраргументами",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-retraction",
+      "text": "retraction",
+      "ru": "публичный отзыв ранее сделанного утверждения",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-verification",
+      "text": "verification",
+      "ru": "проверка достоверности",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-credibility",
+      "text": "credibility",
+      "ru": "убедительность; степень доверия к источнику",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-hoax",
+      "text": "hoax",
+      "ru": "мистификация; намеренный обман",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-byline",
+      "text": "byline",
+      "ru": "строка с именем автора статьи",
+      "pos": "noun"
+    },
+    {
+      "id": "news26-misleading",
+      "text": "misleading",
+      "ru": "вводящий в заблуждение",
+      "pos": "adjective"
+    },
+    {
+      "id": "news26-impartial",
+      "text": "impartial",
+      "ru": "беспристрастный",
+      "pos": "adjective"
+    },
+    {
+      "id": "news26-authentic",
+      "text": "authentic",
+      "ru": "подлинный",
+      "pos": "adjective"
+    },
+    {
+      "id": "news26-unverified",
+      "text": "unverified",
+      "ru": "непроверенный",
+      "pos": "adjective"
+    },
+    {
+      "id": "news26-distort",
+      "text": "distort",
+      "ru": "искажать",
+      "pos": "verb"
+    },
+    {
+      "id": "news26-factual",
+      "text": "factual",
+      "ru": "основанный на фактах",
+      "pos": "adjective"
+    },
+    {
+      "id": "news26-balanced",
+      "text": "balanced",
+      "ru": "взвешенный; представляющий разные стороны",
+      "pos": "adjective"
+    },
+    {
+      "id": "news26-plausible",
+      "text": "plausible",
+      "ru": "правдоподобный (но не обязательно верный)",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "news-sources",
+      "title": "Новости и источники: вопросы и степень уверенности",
+      "level": "B2",
+      "modules": [
+        {
+          "id": "news-reporting",
+          "title": "Уточнить сообщение и его источник",
+          "bookChapters": [
+            22
+          ],
+          "puzzles": [
+            {
+              "id": "news-editorial-desk",
+              "title": "Кто и как готовит новости",
+              "words": [
+                {
+                  "id": "news-editorial-desk-newsroom",
+                  "sense": "news26-newsroom"
+                },
+                {
+                  "id": "news-editorial-desk-bulletin",
+                  "sense": "news26-bulletin"
+                },
+                {
+                  "id": "news-editorial-desk-coverage",
+                  "sense": "news26-coverage"
+                },
+                {
+                  "id": "news-editorial-desk-correspondent",
+                  "sense": "news26-correspondent"
+                },
+                {
+                  "id": "news-editorial-desk-columnist",
+                  "sense": "news26-columnist"
+                },
+                {
+                  "id": "news-editorial-desk-editorial",
+                  "sense": "news26-editorial"
+                }
+              ]
+            },
+            {
+              "id": "news-claims-responses",
+              "title": "Сообщения, цитаты и опровержения",
+              "words": [
+                {
+                  "id": "news-claims-responses-testimony",
+                  "sense": "news26-testimony"
+                },
+                {
+                  "id": "news-claims-responses-quotation",
+                  "sense": "news26-quotation"
+                },
+                {
+                  "id": "news-claims-responses-rumour",
+                  "sense": "news26-rumour"
+                },
+                {
+                  "id": "news-claims-responses-allegation",
+                  "sense": "news26-allegation"
+                },
+                {
+                  "id": "news-claims-responses-rebuttal",
+                  "sense": "news26-rebuttal"
+                },
+                {
+                  "id": "news-claims-responses-retraction",
+                  "sense": "news26-retraction"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "news-evidence",
+          "title": "Отличить факт, слух и вывод",
+          "bookChapters": [
+            25
+          ],
+          "puzzles": [
+            {
+              "id": "news-source-check",
+              "title": "Проверить автора и подачу",
+              "words": [
+                {
+                  "id": "news-source-check-verification",
+                  "sense": "news26-verification"
+                },
+                {
+                  "id": "news-source-check-credibility",
+                  "sense": "news26-credibility"
+                },
+                {
+                  "id": "news-source-check-hoax",
+                  "sense": "news26-hoax"
+                },
+                {
+                  "id": "news-source-check-byline",
+                  "sense": "news26-byline"
+                },
+                {
+                  "id": "news-source-check-misleading",
+                  "sense": "news26-misleading"
+                },
+                {
+                  "id": "news-source-check-impartial",
+                  "sense": "news26-impartial"
+                }
+              ]
+            },
+            {
+              "id": "news-evaluate-report",
+              "title": "Оценить достоверность сообщения",
+              "words": [
+                {
+                  "id": "news-evaluate-report-authentic",
+                  "sense": "news26-authentic"
+                },
+                {
+                  "id": "news-evaluate-report-unverified",
+                  "sense": "news26-unverified"
+                },
+                {
+                  "id": "news-evaluate-report-distort",
+                  "sense": "news26-distort"
+                },
+                {
+                  "id": "news-evaluate-report-factual",
+                  "sense": "news26-factual"
+                },
+                {
+                  "id": "news-evaluate-report-balanced",
+                  "sense": "news26-balanced"
+                },
+                {
+                  "id": "news-evaluate-report-plausible",
+                  "sense": "news26-plausible"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

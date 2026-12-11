@@ -15,7 +15,7 @@ const guides: { level: StudyLevel; title: string; outcome: string; references: s
   { level: 'B1', title: 'Самостоятельная речь', outcome: 'Связывайте мысли, пересказывайте чужие слова и объясняйте свою точку зрения.',
     references: ['verb-patterns', 'conditionals', 'tenses', 'passive', 'reporting', 'collocations', 'self-check', 'digital-phrasal-verbs', 'study-collocations', 'shopping-value', 'travel-backup', 'study-deadlines', 'team-workload', 'leisure-invitations', 'leisure-plans', 'health-symptom-story', 'health-appointment-talk', 'money-account-talk'] },
   { level: 'B2', title: 'Точность в разговоре', outcome: 'Выражайте степень уверенности, обсуждайте условия и расставляйте смысловые акценты.',
-    references: ['conditionals', 'modals', 'verb-patterns', 'self-check', 'conversation-idioms', 'leisure-plans', 'money-budget-talk'] },
+    references: ['conditionals', 'modals', 'verb-patterns', 'self-check', 'conversation-idioms', 'leisure-plans', 'money-budget-talk', 'news-source-questions', 'news-certainty'] },
 ];
 
 export const levelGuides = guides.map(guide => {
