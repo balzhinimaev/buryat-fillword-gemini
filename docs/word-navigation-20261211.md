@@ -8,7 +8,7 @@ Base: `4ac97e8`; isolated branch `feat/word-navigation-20261211`, sibling worktr
 - A → B → C unwinds C → B → A → original source without duplicate Back entries. Cycles remain navigable; activating the current word is a no-op. Dictionary browsing/return storage is untouched.
 - Key the inner word-detail subtree by word ID (not the whole App). Drafts, dialogs, comment pagination, players and async state belong to one mounted word. Late reads/mutation refreshes cannot write into the next word, even when revisiting an ID.
 - Release recording streams granted after unmount; detach recorder callbacks and stop active recording on departure. Release pronunciation/suggestion preview URLs. Existing player unmount cleanup pauses audio.
-- Direct auth routing remains in App's `effectiveScreen`; AuthWrapper still remounts App by progress owner. Course selection still restarts the app. No App/auth/course routing changes, API/content/dependency changes, or size-budget changes.
+- Direct auth routing remains in App's `effectiveScreen`; AuthWrapper still remounts App by progress owner. Course selection still restarts the app. No auth/course routing changes, API/content/dependency changes, or size-budget changes.
 
 ## Verification
 
@@ -41,3 +41,25 @@ git diff --check
 ## Review handoff
 
 Task-scoped commit only on the isolated branch. No known blocking issue; parent review/integration timing remains outstanding. The existing lint warning and one timed-out course fixture (passing on retry) are recorded above.
+
+## Parent audit follow-up
+
+- Confirmed the sidecar tracks every screen position, not word depth. Added the exact dictionary → A → lore → B → lore → A → dictionary regression and a replacement-pop assertion. Public screen history remains unchanged.
+- App scroll and error-boundary reset keys now include word identity only while the effective screen is word detail. Kept the animation key unchanged, preserving direct auth/onboarding routing and avoiding exit-animation delays on word hops.
+- Word detail focuses its root once on mount with preventScroll; pending responses and comment refreshes do not reclaim focus. DOM regression verifies focus on the new word and retention on its comment input after an old-word response.
+- No audio feature additions; existing changes remain teardown-only.
+
+Follow-up commands (all passed; logs under the same directory with prefix `followup-`):
+
+```sh
+npx vitest run src/store/gameStore.wordNavigation.test.tsx src/screens/WordDetailScreen.navigation.test.tsx --maxWorkers=1
+npx eslint src/App.tsx src/screens/WordDetailScreen.tsx src/store/gameStore.wordNavigation.test.tsx src/screens/WordDetailScreen.navigation.test.tsx
+npx tsc -b
+npm run build:web
+npm run size:check
+npm run build:android
+npm run size:check
+git diff --check
+```
+
+Results: 8/8 tests; TypeScript clean; lint zero errors and two existing exhaustive-deps warnings (App vkLogin and WordDetail allComments). Sequential web/Android builds and unchanged budgets pass: main JS **399.12/395.51 KiB**, CSS **119.94 KiB**. No browser testing, integration, push or deployment. App scroll/error-boundary wiring was code-reviewed and build-checked, not exercised by an App-level DOM test.

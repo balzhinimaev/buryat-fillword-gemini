@@ -72,6 +72,8 @@ it('clears comment drafts and suggestion UI on a hop; late comment refresh canno
   render(<Harness />);
   act(() => store.navigateToWord(a));
   const input = await screen.findByPlaceholderText('Напишите комментарий…');
+  expect(screen.getByLabelText('Карточка слова')).toHaveFocus();
+  input.focus();
   fireEvent.change(input, { target: { value: 'draft A' } });
   fireEvent.click(screen.getByRole('button', { name: /Предложить свою озвучку/ }));
   fireEvent.keyDown(input, { key: 'Enter' });
@@ -79,8 +81,11 @@ it('clears comment drafts and suggestion UI on a hop; late comment refresh canno
   act(() => store.navigateToWord(b));
   expect(screen.queryByDisplayValue('draft A')).not.toBeInTheDocument();
   expect(await screen.findByPlaceholderText('Напишите комментарий…')).toHaveValue('');
+  expect(screen.getByLabelText('Карточка слова')).toHaveFocus();
+  screen.getByPlaceholderText('Напишите комментарий…').focus();
   expect(screen.getByRole('button', { name: /Предложить свою озвучку/ })).toBeInTheDocument();
   await act(async () => finish());
+  expect(screen.getByPlaceholderText('Напишите комментарий…')).toHaveFocus();
   expect(screen.queryByText(`translation${a}`)).not.toBeInTheDocument();
   expect(screen.getAllByText(`translation${b}`).length).toBeGreaterThan(0);
 });

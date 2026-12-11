@@ -60,3 +60,22 @@ it('does not persist or restore word history across owner/course remounts', () =
   act(() => original.result.current.goBack());
   expect(original.result.current.state.selectedWordId).toBeNull();
 });
+
+it('restores word context across A → lore → B and replacement pops', () => {
+  const { result } = renderHook(useGameStore);
+  act(() => result.current.navigate('dictionary'));
+  act(() => result.current.navigateToWord('A'));
+  act(() => result.current.navigateToLoreArticle('lore'));
+  act(() => result.current.navigateToWord('B'));
+  expect(result.current.state.screenHistory).toEqual(['menu', 'dictionary', 'wordDetail', 'loreArticle']);
+  expect(result.current.state.wordHistory).toEqual([null, null, 'A', 'A']);
+  act(() => result.current.goBack());
+  expect(result.current.state).toMatchObject({ currentScreen: 'loreArticle', selectedWordId: 'A' });
+  act(() => result.current.goBack());
+  expect(result.current.state).toMatchObject({ currentScreen: 'wordDetail', selectedWordId: 'A' });
+  act(() => result.current.navigateToWord('B'));
+  act(() => result.current.replaceScreen('wordDetail'));
+  expect(result.current.state).toMatchObject({ selectedWordId: 'A', screenHistory: ['menu', 'dictionary'], wordHistory: [null, null] });
+  act(() => result.current.goBack());
+  expect(result.current.state).toMatchObject({ currentScreen: 'dictionary', selectedWordId: null });
+});

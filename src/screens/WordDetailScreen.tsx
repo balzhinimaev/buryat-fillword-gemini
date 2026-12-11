@@ -1,7 +1,7 @@
 import { supportsWordCommunity } from '../courses/access';
 import { getStoredTokens } from '../services/api';
 // src/screens/WordDetailScreen.tsx
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, Loader2, RefreshCw, Eye, Search as SearchIcon, ThumbsUp, ThumbsDown,
@@ -192,6 +192,9 @@ const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
   const { isDark, theme } = useTheme();
   const { state: authState } = useAuth();
   const wordId = state.selectedWordId;
+  const startRef = useRef<HTMLDivElement>(null);
+  // Focus only on this word's mount, never on a later response or refresh.
+  useEffect(() => { startRef.current?.focus({ preventScroll: true }); }, []);
   const currentUserId = authState.user?._id ?? null;
   const networkWord = supportsWordCommunity(wordId);
   const isAuthenticated = authState.isAuthenticated && !!getStoredTokens()?.refresh_token;
@@ -393,7 +396,7 @@ const WordDetailContent: React.FC<WordDetailScreenProps> = ({ store }) => {
      Рендер
      ============================== */
   return (
-    <div className={cn(theme.backgrounds.primaryGradient, 'min-h-[100dvh] flex flex-col relative overflow-x-hidden')}>
+    <div ref={startRef} tabIndex={-1} aria-label="Карточка слова" className={cn(theme.backgrounds.primaryGradient, 'min-h-[100dvh] flex flex-col relative overflow-x-hidden')}>
       <StickyHeader
         title={word ? capitalize(word.bur) : 'Слово'}
         onBack={() => goBack()}
