@@ -2,9 +2,9 @@ import { fillwordPuzzles } from './englishFillwords';
 import { generateFillwordBoard } from './fillwordBoard';
 import type { CourseLesson } from './model';
 import { additionalCourse, courseLetters } from './activeCourse';
-import { readProgress, writeProgress } from '../services/courseStorage';
+import { courseStorageKey, readProgress, writeProgress } from '../services/courseStorage';
 import { draftBoard, parseDraftWords, readSavedDraft, clearDraft } from './draft';
-import { progressOwner } from '../services/progressStorage';
+import { progressKey, progressOwner } from '../services/progressStorage';
 import type { GameState } from '../gameEngine';
 
 export interface ClassicDraft { board: GameState; found: string[]; time: number; content: string }
@@ -12,6 +12,20 @@ const key = (slug: string) => `classic-campaign-draft:${slug}`;
 function lessonFor(slug: string) {
   const course = additionalCourse();
   return (course?.id === 'en-ru' ? fillwordPuzzles : course?.lessons)?.find(lesson => lesson.id === slug);
+}
+// Catalogue reads must not migrate old drafts or regenerate their boards.
+export function readClassicDraftSummary(slug: string): { found: number; total: number } | null {
+  try {
+    const lesson = lessonFor(slug);
+    if (!lesson) return null;
+    const owner = progressOwner();
+    // readProgress may claim legacy data when the scoped value is absent.
+    if (localStorage.getItem(progressKey(courseStorageKey(key(slug)), owner)) === null) return null;
+    const raw = JSON.parse(readProgress(key(slug), owner) || 'null') as ClassicDraft | null;
+    const expected = lesson.words.map(word => word.text.toUpperCase());
+    if (!raw || raw.content !== JSON.stringify(lesson.words) || !validDraft(raw, expected) || raw.found.length >= expected.length) return null;
+    return { found: raw.found.length, total: expected.length };
+  } catch { return null; }
 }
 // Keep earned words by spelling: numeric IDs in older lessons can be reassigned to new vocabulary.
 function rebuildEnglishDraft(lesson: CourseLesson, previouslyFound: string[], time: number): ClassicDraft | null {
