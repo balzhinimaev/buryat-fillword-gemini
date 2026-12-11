@@ -106,3 +106,23 @@ git diff --check
 ```
 
 All passed: 20/20 focused tests, TypeScript, sequential web/Android builds and unchanged budgets. Lint: zero errors and the existing allComments warning. Main JS **399.12/395.51 KiB / 400**; CSS **120.01 KiB / 160**. Logs: `/tmp/burlive-word-navigation-20261211/acceptance-{tests,lint,types,build-web,size-web,build-android,size-android}.log`. The initial focus test matched both heading levels; corrected to select h1 before the final passing run. No browser testing, deployment, integration or push.
+
+## Admin caller audit
+
+- Removed the redundant `navigate('wordDetail')` before `navigateToWord(wordId)` in AdminScreen. Opening a pending word now pushes exactly one Admin source frame.
+- Added an actual AdminScreen DOM regression clicking the pending row's view button, backed by the real store. Covers fresh Admin → B → Back → Admin → menu and prior A → Admin → B → Back → Admin → Back → A; no phantom detail/null or extra Back loop.
+
+Exact verification commands:
+
+```sh
+npx vitest run src/screens/AdminScreen.navigation.test.tsx src/store/gameStore.wordNavigation.test.tsx --maxWorkers=1
+npx eslint src/screens/AdminScreen.tsx src/screens/AdminScreen.navigation.test.tsx
+npx tsc -b
+npm run build:web
+npm run size:check
+npm run build:android
+npm run size:check
+git diff --check
+```
+
+All passed: 7/7 focused tests, lint without warnings/errors, TypeScript, sequential web/Android builds and unchanged budgets. Main JS **399.12/395.51 KiB / 400**; CSS **120.01 KiB / 160**. Logs: `/tmp/burlive-word-navigation-20261211/admin-{tests,lint,types,build-web,size-web,build-android,size-android}.log`. No browser testing, integration, push or deployment.
