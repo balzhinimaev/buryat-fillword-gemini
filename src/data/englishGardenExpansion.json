@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "garden26-seed",
+      "text": "seed",
+      "ru": "семя",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-seedling",
+      "text": "seedling",
+      "ru": "сеянец; молодое растение из семени",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-root",
+      "text": "root",
+      "ru": "корень растения",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-stem",
+      "text": "stem",
+      "ru": "стебель",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-leaf",
+      "text": "leaf",
+      "ru": "лист растения",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-petal",
+      "text": "petal",
+      "ru": "лепесток",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-bud",
+      "text": "bud",
+      "ru": "почка; бутон",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-blossom",
+      "text": "blossom",
+      "ru": "цветок плодового дерева или кустарника",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-soil",
+      "text": "soil",
+      "ru": "почва",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-fertiliser",
+      "text": "fertiliser",
+      "ru": "удобрение (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-mulch",
+      "text": "mulch",
+      "ru": "мульча; защитный слой на поверхности почвы",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-trowel",
+      "text": "trowel",
+      "ru": "садовый совок",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-rake",
+      "text": "rake",
+      "ru": "грабли",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-spade",
+      "text": "spade",
+      "ru": "лопата для копания",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-greenhouse",
+      "text": "greenhouse",
+      "ru": "теплица",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-flowerbed",
+      "text": "flowerbed",
+      "ru": "клумба",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-hedge",
+      "text": "hedge",
+      "ru": "живая изгородь",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-shrub",
+      "text": "shrub",
+      "ru": "кустарник",
+      "pos": "noun"
+    },
+    {
+      "id": "garden26-prune",
+      "text": "prune",
+      "ru": "обрезать ветви растения",
+      "pos": "verb"
+    },
+    {
+      "id": "garden26-sow",
+      "text": "sow",
+      "ru": "сеять",
+      "pos": "verb"
+    },
+    {
+      "id": "garden26-transplant",
+      "text": "transplant",
+      "ru": "пересаживать растение",
+      "pos": "verb"
+    },
+    {
+      "id": "garden26-sprout",
+      "text": "sprout",
+      "ru": "прорастать; давать ростки",
+      "pos": "verb"
+    },
+    {
+      "id": "garden26-weed",
+      "text": "weed",
+      "ru": "пропалывать",
+      "pos": "verb"
+    },
+    {
+      "id": "garden26-harvest",
+      "text": "harvest",
+      "ru": "собирать урожай",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "garden-and-plants",
+      "level": "B1",
+      "title": "Сад и растения",
+      "modules": [
+        {
+          "id": "garden-care",
+          "title": "Растения и уход",
+          "bookChapters": [
+            16
+          ],
+          "puzzles": [
+            {
+              "id": "garden-plant-parts",
+              "title": "Узнать части растения",
+              "words": [
+                {
+                  "id": "garden-plant-parts-seed",
+                  "sense": "garden26-seed"
+                },
+                {
+                  "id": "garden-plant-parts-seedling",
+                  "sense": "garden26-seedling"
+                },
+                {
+                  "id": "garden-plant-parts-root",
+                  "sense": "garden26-root"
+                },
+                {
+                  "id": "garden-plant-parts-stem",
+                  "sense": "garden26-stem"
+                },
+                {
+                  "id": "garden-plant-parts-leaf",
+                  "sense": "garden26-leaf"
+                },
+                {
+                  "id": "garden-plant-parts-petal",
+                  "sense": "garden26-petal"
+                }
+              ]
+            },
+            {
+              "id": "garden-growing-basics",
+              "title": "Почва, цветение и уход",
+              "words": [
+                {
+                  "id": "garden-growing-basics-bud",
+                  "sense": "garden26-bud"
+                },
+                {
+                  "id": "garden-growing-basics-blossom",
+                  "sense": "garden26-blossom"
+                },
+                {
+                  "id": "garden-growing-basics-soil",
+                  "sense": "garden26-soil"
+                },
+                {
+                  "id": "garden-growing-basics-fertiliser",
+                  "sense": "garden26-fertiliser"
+                },
+                {
+                  "id": "garden-growing-basics-mulch",
+                  "sense": "garden26-mulch"
+                },
+                {
+                  "id": "garden-growing-basics-trowel",
+                  "sense": "garden26-trowel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "garden-growth",
+          "title": "Садовые работы и образы роста",
+          "bookChapters": [
+            26
+          ],
+          "puzzles": [
+            {
+              "id": "garden-spaces-tools",
+              "title": "Описать сад и инструменты",
+              "words": [
+                {
+                  "id": "garden-spaces-tools-rake",
+                  "sense": "garden26-rake"
+                },
+                {
+                  "id": "garden-spaces-tools-spade",
+                  "sense": "garden26-spade"
+                },
+                {
+                  "id": "garden-spaces-tools-greenhouse",
+                  "sense": "garden26-greenhouse"
+                },
+                {
+                  "id": "garden-spaces-tools-flowerbed",
+                  "sense": "garden26-flowerbed"
+                },
+                {
+                  "id": "garden-spaces-tools-hedge",
+                  "sense": "garden26-hedge"
+                },
+                {
+                  "id": "garden-spaces-tools-shrub",
+                  "sense": "garden26-shrub"
+                }
+              ]
+            },
+            {
+              "id": "garden-season-actions",
+              "title": "От посева до урожая",
+              "words": [
+                {
+                  "id": "garden-season-actions-prune",
+                  "sense": "garden26-prune"
+                },
+                {
+                  "id": "garden-season-actions-sow",
+                  "sense": "garden26-sow"
+                },
+                {
+                  "id": "garden-season-actions-transplant",
+                  "sense": "garden26-transplant"
+                },
+                {
+                  "id": "garden-season-actions-sprout",
+                  "sense": "garden26-sprout"
+                },
+                {
+                  "id": "garden-season-actions-weed",
+                  "sense": "garden26-weed"
+                },
+                {
+                  "id": "garden-season-actions-harvest",
+                  "sense": "garden26-harvest"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
