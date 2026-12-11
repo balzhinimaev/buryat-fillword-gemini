@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "clothing26-cotton",
+      "text": "cotton",
+      "ru": "хлопок; хлопчатобумажная ткань",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-wool",
+      "text": "wool",
+      "ru": "шерсть; шерстяная ткань",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-silk",
+      "text": "silk",
+      "ru": "шёлк",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-linen",
+      "text": "linen",
+      "ru": "лён; льняная ткань",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-denim",
+      "text": "denim",
+      "ru": "джинсовая ткань",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-fabric",
+      "text": "fabric",
+      "ru": "ткань; текстильный материал",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-sleeve",
+      "text": "sleeve",
+      "ru": "рукав",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-cuff",
+      "text": "cuff",
+      "ru": "манжета",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-collar",
+      "text": "collar",
+      "ru": "воротник",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-hem",
+      "text": "hem",
+      "ru": "подгиб; подшитый край одежды",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-seam",
+      "text": "seam",
+      "ru": "шов, соединяющий части ткани",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-zip",
+      "text": "zip",
+      "ru": "застёжка-молния (брит.)",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-striped",
+      "text": "striped",
+      "ru": "полосатый",
+      "pos": "adjective"
+    },
+    {
+      "id": "clothing26-checked",
+      "text": "checked",
+      "ru": "клетчатый (о ткани)",
+      "pos": "adjective"
+    },
+    {
+      "id": "clothing26-plain",
+      "text": "plain",
+      "ru": "однотонный; без узора (о ткани)",
+      "pos": "adjective"
+    },
+    {
+      "id": "clothing26-tight",
+      "text": "tight",
+      "ru": "тесный; плотно облегающий (об одежде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "clothing26-loose",
+      "text": "loose",
+      "ru": "свободный; не облегающий (об одежде)",
+      "pos": "adjective"
+    },
+    {
+      "id": "clothing26-lining",
+      "text": "lining",
+      "ru": "подкладка одежды",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-shrink",
+      "text": "shrink",
+      "ru": "садиться; уменьшаться в размере",
+      "pos": "verb"
+    },
+    {
+      "id": "clothing26-fade",
+      "text": "fade",
+      "ru": "выцветать; терять яркость",
+      "pos": "verb"
+    },
+    {
+      "id": "clothing26-mend",
+      "text": "mend",
+      "ru": "чинить; зашивать (одежду)",
+      "pos": "verb"
+    },
+    {
+      "id": "clothing26-stitch",
+      "text": "stitch",
+      "ru": "стежок",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-needle",
+      "text": "needle",
+      "ru": "швейная игла",
+      "pos": "noun"
+    },
+    {
+      "id": "clothing26-thread",
+      "text": "thread",
+      "ru": "нить; нитки для шитья",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "clothing-and-care",
+      "level": "B1",
+      "title": "Одежда и уход за вещами",
+      "modules": [
+        {
+          "id": "clothing-fit",
+          "title": "Ткани, детали и посадка",
+          "bookChapters": [
+            10
+          ],
+          "puzzles": [
+            {
+              "id": "clothing-fabrics",
+              "title": "Выбрать ткань",
+              "words": [
+                {
+                  "id": "clothing-fabrics-cotton",
+                  "sense": "clothing26-cotton"
+                },
+                {
+                  "id": "clothing-fabrics-wool",
+                  "sense": "clothing26-wool"
+                },
+                {
+                  "id": "clothing-fabrics-silk",
+                  "sense": "clothing26-silk"
+                },
+                {
+                  "id": "clothing-fabrics-linen",
+                  "sense": "clothing26-linen"
+                },
+                {
+                  "id": "clothing-fabrics-denim",
+                  "sense": "clothing26-denim"
+                },
+                {
+                  "id": "clothing-fabrics-fabric",
+                  "sense": "clothing26-fabric"
+                }
+              ]
+            },
+            {
+              "id": "clothing-details",
+              "title": "Описать детали одежды",
+              "words": [
+                {
+                  "id": "clothing-details-sleeve",
+                  "sense": "clothing26-sleeve"
+                },
+                {
+                  "id": "clothing-details-cuff",
+                  "sense": "clothing26-cuff"
+                },
+                {
+                  "id": "clothing-details-collar",
+                  "sense": "clothing26-collar"
+                },
+                {
+                  "id": "clothing-details-hem",
+                  "sense": "clothing26-hem"
+                },
+                {
+                  "id": "clothing-details-seam",
+                  "sense": "clothing26-seam"
+                },
+                {
+                  "id": "clothing-details-zip",
+                  "sense": "clothing26-zip"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clothing-care",
+          "title": "Описание, стирка и ремонт",
+          "bookChapters": [
+            18
+          ],
+          "puzzles": [
+            {
+              "id": "clothing-look",
+              "title": "Уточнить узор и посадку",
+              "words": [
+                {
+                  "id": "clothing-look-striped",
+                  "sense": "clothing26-striped"
+                },
+                {
+                  "id": "clothing-look-checked",
+                  "sense": "clothing26-checked"
+                },
+                {
+                  "id": "clothing-look-plain",
+                  "sense": "clothing26-plain"
+                },
+                {
+                  "id": "clothing-look-tight",
+                  "sense": "clothing26-tight"
+                },
+                {
+                  "id": "clothing-look-loose",
+                  "sense": "clothing26-loose"
+                },
+                {
+                  "id": "clothing-look-lining",
+                  "sense": "clothing26-lining"
+                }
+              ]
+            },
+            {
+              "id": "clothing-mending",
+              "title": "Обсудить уход и починку",
+              "words": [
+                {
+                  "id": "clothing-mending-shrink",
+                  "sense": "clothing26-shrink"
+                },
+                {
+                  "id": "clothing-mending-fade",
+                  "sense": "clothing26-fade"
+                },
+                {
+                  "id": "clothing-mending-mend",
+                  "sense": "clothing26-mend"
+                },
+                {
+                  "id": "clothing-mending-stitch",
+                  "sense": "clothing26-stitch"
+                },
+                {
+                  "id": "clothing-mending-needle",
+                  "sense": "clothing26-needle"
+                },
+                {
+                  "id": "clothing-mending-thread",
+                  "sense": "clothing26-thread"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
