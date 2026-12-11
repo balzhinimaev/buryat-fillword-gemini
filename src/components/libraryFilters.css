@@ -1,0 +1,20 @@
+.library-filter-panel { margin-block: .7rem; border: 1px solid var(--book-border, var(--app-border)); border-radius: .85rem; background: var(--book-card, var(--app-card)); color: var(--book-text, var(--app-text)); }
+.library-filter-toggle { display: flex; align-items: center; gap: .65rem; width: 100%; min-height: 52px; padding: .65rem .8rem; text-align: left; border-radius: inherit; }
+.library-filter-toggle > svg { flex-shrink: 0; color: var(--book-accent, var(--app-accent)); }
+.library-filter-toggle > span { flex: 1; min-width: 0; display: grid; gap: .15rem; overflow-wrap: anywhere; }
+.library-filter-toggle strong { font-size: .85rem; font-weight: 650; }
+.library-filter-toggle small { color: var(--book-muted, var(--app-secondary)); font-size: .75rem; line-height: 1.4; }
+.library-filter-toggle[aria-expanded=true] > svg:last-child { transform: rotate(180deg); }
+.library-filter-content { display: grid; gap: .75rem; padding: .8rem; border-top: 1px solid var(--book-border, var(--app-border)); }
+.library-filter-content[hidden] { display: none; }
+.library-filter-content .library-display { margin: 0; }
+.library-filter-done { min-height: 44px; padding: .5rem 1rem; justify-self: end; border-radius: .6rem; color: var(--book-accent, var(--app-accent)); background: color-mix(in srgb, var(--book-accent, var(--app-accent)) 10%, var(--book-card, var(--app-card))); font-size: .85rem; font-weight: 600; }
+.library-active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-block: .7rem 1rem; }
+.library-filter-chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; max-width: 100%; padding: .45rem .7rem; border: 1px solid var(--book-border, var(--app-border)); border-radius: .7rem; background: color-mix(in srgb, var(--book-accent, var(--app-accent)) 8%, var(--book-card, var(--app-card))); color: var(--book-accent, var(--app-accent)); font-size: .8rem; text-align: left; }
+.library-filter-chip span { min-width: 0; overflow-wrap: anywhere; }
+.library-filter-chip svg { flex-shrink: 0; }
+.library-filter-reset { min-height: 44px; padding: .45rem .5rem; color: var(--book-accent, var(--app-accent)); font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
+.library-filter-panel button:focus-visible, .library-active-filters button:focus-visible { outline: 2px solid var(--book-accent, var(--app-accent)); outline-offset: 3px; }
+.library-chapter-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .8rem; color: var(--book-muted, var(--app-secondary)); }
+.library-chapter-filter select { min-height: 44px; max-width: 100%; padding: .5rem; border: 1px solid var(--book-border, var(--app-border)); border-radius: .6rem; font-size: 16px; background: var(--book-card, var(--app-card)); color: var(--book-text, var(--app-text)); }
+.library-chapter-filter select:focus-visible { outline: 2px solid var(--book-accent, var(--app-accent)); outline-offset: 3px; }

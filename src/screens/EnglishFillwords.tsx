@@ -8,6 +8,8 @@ import { useLibraryView } from '../hooks/useLibraryView';
 import { useLibraryShelf, libraryCollection } from '../hooks/useLibraryShelf';
 import { LibraryCollectionPicker } from '../components/LibraryCollectionPicker';
 import { LibraryDisplayControls } from '../components/LibraryDisplayControls';
+import { LibraryFilterPanel } from '../components/LibraryFilterPanel';
+import { LibraryActiveFilters, type ActiveLibraryFilter } from '../components/LibraryActiveFilters';
 import { SearchHighlight } from '../components/SearchHighlight';
 import { useLibraryDisplay } from '../hooks/useLibraryDisplay';
 import { progressOwner, PROGRESS_OWNER_EVENT } from '../services/progressStorage';
@@ -108,6 +110,12 @@ export default function EnglishFillwords({ store, canEdit }: { store: GameStore;
     }}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" /><span>{saved ? 'Отложено' : 'На потом'}</span></button></div>;
   };
   const reset = () => { updateView({ ...defaults }); searchRef.current?.focus(); };
+  const activeFilters: ActiveLibraryFilter[] = [
+    ...(terms.length ? [{ id: 'query', label: 'Поиск: ' + view.query.trim(), remove: () => updateView({ query: '', limit: 24, anchor: '' }) }] : []),
+    ...(!chapter && levelFilter ? [{ id: 'level', label: 'Уровень: ' + levelFilter, remove: () => updateView({ level: 'all', limit: 24, anchor: '' }) }] : []),
+    ...(collection !== 'all' ? [{ id: 'collection', label: collection === 'saved' ? 'На потом' : 'Недавние', remove: () => updateView({ collection: 'all', limit: 24, anchor: '' }) }] : []),
+    ...(status !== 'all' ? [{ id: 'status', label: (status === 'starred' ? 'Со звёздами' : 'Без звёзд') + (unavailable ? ' · недоступно' : ''), remove: () => updateView({ status: 'all', limit: 24, anchor: '' }) }] : []),
+  ];
   const reveal = (id: string, patch: Partial<typeof defaults>) => {
     updateView(patch);
     requestAnimationFrame(() => document.getElementById('fillword-card-' + id)?.focus());
@@ -143,13 +151,14 @@ export default function EnglishFillwords({ store, canEdit }: { store: GameStore;
       <div className="fillword-search"><Search size={19} aria-hidden="true" /><input ref={searchRef} type="search" aria-label="Поиск филлвордов по теме или слову" placeholder="Тема, слово или перевод…" value={view.query} onChange={event => updateView({ query: event.target.value, limit: 24, anchor: '' })} />
         {view.query && <button type="button" aria-label="Очистить поиск" onClick={() => { updateView({ query: '', limit: 24, anchor: '' }); searchRef.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}
       </div>
-      {!chapter && <div className="fillword-levels" role="group" aria-label="Уровень английского">{['all', ...levels].map(item => <button type="button" key={item} aria-pressed={item === (levelFilter ?? 'all')} onClick={() => updateView({ level: item, limit: 24, anchor: '' })}>{item === 'all' ? 'Все уровни' : item}</button>)}</div>}
       <LibraryCollectionPicker label="Подборка филлвордов" value={collection} onChange={collection => updateView({ collection, limit: 24, anchor: '' })} />
-      <div className="fillword-filter-row"><label>Прогресс<select aria-label="Прогресс филлвордов" value={unavailable ? 'all' : status} disabled={!overview} onChange={event => updateView({ status: event.target.value, limit: 24, anchor: '' })}><option value="all">Все задания</option><option value="unplayed">Без звёзд</option><option value="starred">Со звёздами</option></select></label>
-        {(searching || levelFilter) && <button type="button" className="fillword-reset" onClick={reset}>Сбросить фильтры</button>}
-      </div>
     </div>
-    <LibraryDisplayControls layout={display.layout} sort={display.sort} recent={collection === 'recent'} onLayout={layout => display.update({ layout })} onSort={sort => { display.update({ sort }); updateView({ limit: 24, anchor: '' }); }} />
+    <LibraryFilterPanel name="fillwords" summary={[chapter ? chapter.level : levelFilter ?? 'Все уровни', display.layout === 'compact' ? 'Список' : 'Карточки', collection === 'recent' ? 'Сначала недавние' : display.sort === 'title' ? 'По названию' : 'По курсу'].join(' · ')}>
+      {!chapter && <div className="fillword-levels" role="group" aria-label="Уровень английского">{['all', ...levels].map(item => <button type="button" key={item} aria-pressed={item === (levelFilter ?? 'all')} onClick={() => updateView({ level: item, limit: 24, anchor: '' })}>{item === 'all' ? 'Все уровни' : item}</button>)}</div>}
+      <div className="fillword-filter-row"><label>Прогресс<select aria-label="Прогресс филлвордов" value={unavailable ? 'all' : status} disabled={!overview} onChange={event => updateView({ status: event.target.value, limit: 24, anchor: '' })}><option value="all">Все задания</option><option value="unplayed">Без звёзд</option><option value="starred">Со звёздами</option></select></label></div>
+      <LibraryDisplayControls layout={display.layout} sort={display.sort} recent={collection === 'recent'} onLayout={layout => display.update({ layout })} onSort={sort => { display.update({ sort }); updateView({ limit: 24, anchor: '' }); }} />
+    </LibraryFilterPanel>
+    <LibraryActiveFilters filters={activeFilters} onClear={reset} focusSearch={() => searchRef.current?.focus()} />
     {unavailable && <p role="status" className="fillword-notice">Не удалось загрузить звёзды. Фильтр по прогрессу недоступен; поиск, подборки и игры работают.</p>}
     {searching ? <section aria-label="Результаты поиска филлвордов">
       <h2 aria-live="polite" aria-atomic="true">{waiting ? 'Загружаем прогресс…' : 'Найдено: ' + amount(results.length, 'филлворд', 'филлворда', 'филлвордов')}</h2>

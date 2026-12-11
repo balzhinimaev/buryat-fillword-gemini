@@ -21,6 +21,8 @@ import { useLibraryView } from '../../hooks/useLibraryView';
 import { useLibraryShelf, libraryCollection } from '../../hooks/useLibraryShelf';
 import { LibraryCollectionPicker } from '../../components/LibraryCollectionPicker';
 import { LibraryDisplayControls } from '../../components/LibraryDisplayControls';
+import { LibraryFilterPanel } from '../../components/LibraryFilterPanel';
+import { LibraryActiveFilters, type ActiveLibraryFilter } from '../../components/LibraryActiveFilters';
 import { SearchHighlight } from '../../components/SearchHighlight';
 import { useLibraryDisplay } from '../../hooks/useLibraryDisplay';
 import { compareLibraryTitles, matchesTerms, normaliseSearch, searchExcerpt, searchTerms } from '../../utils/librarySearch';
@@ -74,6 +76,7 @@ export function BookHome({ store }: { store: GameStore }) {
   useEffect(() => {
     const target = document.getElementById('book-topic-' + view.anchor);
     if (target) { target.focus({ preventScroll: true }); target.scrollIntoView?.({ block: 'center' }); }
+    else if (view.anchor) searchInput.current?.focus();
     // Restore the selected search result when returning from the reader, not while typing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -103,6 +106,16 @@ export function BookHome({ store }: { store: GameStore }) {
     updateView({ limit: 12, anchor: '' });
     const { resume: first } = readingStart(progress, choice);
     setPracticeSelection({ chapter: first.id, set: first.id + '-practice' });
+  };
+  const topicFilters: ActiveLibraryFilter[] = [
+    ...(terms.length ? [{ id: 'query', label: 'Поиск: ' + query.trim(), remove: () => updateView({ query: '', limit: 12, anchor: '' }) }] : []),
+    ...(level ? [{ id: 'level', label: 'Уровень: ' + level, remove: () => selectLevel(undefined) }] : []),
+    ...(collection !== 'all' ? [{ id: 'collection', label: collection === 'saved' ? 'На потом' : 'Недавние', remove: () => updateView({ collection: 'all', limit: 12, anchor: '' }) }] : []),
+    ...(filter !== 'all' ? [{ id: 'filter', label: filter === 'bookmarks' ? 'Главы с закладкой' : 'Главы с ошибками', remove: () => setFilter('all') }] : []),
+  ];
+  const resetTopicFilters = () => {
+    selectLevel(undefined);
+    updateView({ query: '', filter: 'all', collection: 'all', limit: 12, anchor: '' });
   };
   const continueLearning = () => {
     if (!upcoming) return store.navigateToBookChapter(resume.id);
@@ -159,7 +172,7 @@ export function BookHome({ store }: { store: GameStore }) {
       <nav className="book-tabs" aria-label="Разделы самоучителя">{([
         ['chapters', 'Главы', BookOpen], ['topics', 'Темы', Search], ['practice', 'Практика', CheckCircle2], ['reference', 'Таблицы', Table2], ['words', 'Практика слов', Layers3],
       ] as const).map(([id, label, Icon]) => <button type="button" key={id} aria-label={label} aria-current={tab === id ? 'page' : undefined} onClick={() => { updateView({ ...libraryDefaults, tab: id }); window.scrollTo({ top: 0, behavior: 'instant' }); }}><Icon size={16} aria-hidden="true" />{id === 'words' ? 'Слова' : label}</button>)}</nav>
-      <div className="book-search"><Search size={18} aria-hidden="true" /><span className="book-sr-only">Поиск по правилам, примерам и таблицам</span><input ref={searchInput} aria-label="Поиск по правилам, примерам и таблицам" type="search" placeholder={level ? 'Поиск по материалам ' + level : 'Тема, правило или выражение…'} value={query} onChange={e => updateView({ query: e.target.value, filter: 'all', limit: 12, anchor: '' })} />{query && <button type="button" aria-label="Очистить поиск" onClick={() => { updateView({ query: '', limit: 12, anchor: '' }); searchInput.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}</div>
+      <div className="book-search"><Search size={18} aria-hidden="true" /><span className="book-sr-only">Поиск по правилам, примерам и таблицам</span><input ref={searchInput} aria-label="Поиск по правилам, примерам и таблицам" type="search" placeholder={level ? 'Поиск по материалам ' + level : 'Тема, правило или выражение…'} value={query} onChange={e => updateView({ query: e.target.value, limit: 12, anchor: '' })} />{query && <button type="button" aria-label="Очистить поиск" onClick={() => { updateView({ query: '', limit: 12, anchor: '' }); searchInput.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}</div>
     </div>
     {(tab === 'topics' || terms.length > 0) && <section className="book-topics" aria-labelledby="book-topics-title">
       <div className="book-section-heading"><div><p className="book-eyebrow">Сразу к нужному материалу{level && ' · ' + level}</p><h2 id="book-topics-title">{terms.length ? 'Найденные темы' : 'Темы и выражения'}</h2></div></div>
@@ -167,7 +180,11 @@ export function BookHome({ store }: { store: GameStore }) {
       <LibraryCollectionPicker label="Подборка тем" value={collection} onChange={collection => updateView({ collection, limit: 12, anchor: '' })} />
       {collection !== 'all' && <p className="book-muted book-small">{collection === 'recent' ? 'Последние 24 темы, открытые из этого каталога. Сначала недавние; открытие не означает прохождение.' : 'Отдельные темы, отложенные для текущего аккаунта на этом устройстве. Закладки глав остаются в разделе «Главы».'}</p>}
       <p className="book-topic-count" role="status">Тем: {topicResults.length} · показано {Math.min(topicLimit, topicResults.length)}</p>
-      <LibraryDisplayControls layout={display.layout} sort={display.sort} recent={collection === 'recent'} onLayout={layout => display.update({ layout })} onSort={sort => { display.update({ sort }); updateView({ limit: 12, anchor: '' }); }} />
+      <LibraryFilterPanel name="book-topics" summary={[display.layout === 'compact' ? 'Список' : 'Карточки', collection === 'recent' ? 'Сначала недавние' : display.sort === 'title' ? 'По названию' : 'По курсу'].join(' · ')}>
+        <label className="library-chapter-filter">Состояние главы<select aria-label="Главы для подбора тем" value={filter} onChange={event => setFilter(event.target.value)}><option value="all">Все главы</option><option value="bookmarks">Из глав с закладкой</option><option value="review">Из глав с ошибками</option></select></label>
+        <LibraryDisplayControls layout={display.layout} sort={display.sort} recent={collection === 'recent'} onLayout={layout => display.update({ layout })} onSort={sort => { display.update({ sort }); updateView({ limit: 12, anchor: '' }); }} />
+      </LibraryFilterPanel>
+      <LibraryActiveFilters filters={topicFilters} onClear={resetTopicFilters} focusSearch={() => searchInput.current?.focus()} />
       <div className="book-topic-list" data-layout={display.layout}>{topicResults.slice(0, topicLimit).map(({ chapter, section, text }, index) => <div className="book-topic-item" key={section.id}><button type="button" className="book-topic-card" id={'book-topic-' + section.id} aria-label={'Открыть тему: ' + section.title} aria-describedby={'book-topic-context-' + section.id} onClick={() => openTopic(chapter, section.id)}>
         <span className="book-topic-context" id={'book-topic-context-' + section.id}><span className="book-level">{chapter.level === 'Старт' ? 'A1' : chapter.level}</span><span><SearchHighlight text={`Глава ${chapterNumber(chapter)} · ${chapter.title}`} query={query} /></span></span>
         <strong><SearchHighlight text={section.title} query={query} /></strong><span className="book-topic-excerpt"><SearchHighlight text={searchExcerpt(terms.length ? text : section.body, query)} query={query} /></span>

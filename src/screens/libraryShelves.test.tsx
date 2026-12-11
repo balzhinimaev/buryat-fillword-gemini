@@ -21,6 +21,11 @@ function Flow({ book = false }: { book?: boolean }) {
 const open = (book = false) => {
   render(<ThemeProvider themeId="light"><Flow book={book} /></ThemeProvider>);
   fireEvent.click(screen.getByRole('button', { name: 'Открыть' }));
+  if (!book) openFilters();
+};
+const openFilters = () => {
+  const toggle = screen.getByRole('button', { name: 'Фильтры и вид' });
+  if (toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle);
 };
 const search = (value: string) => fireEvent.change(screen.getByRole('searchbox'), { target: { value } });
 const pick = (label: string, value: string) => fireEvent.click(within(screen.getByRole('group', { name: label })).getByRole('button', { name: value }));
@@ -68,6 +73,7 @@ it('lists recent games newest first, retains selection after a game and works wi
   const second = puzzles.find(p => p.id === 'pencil-case')!;
   open();
   await screen.findByText(/Не удалось загрузить звёзды/);
+  openFilters();
   fireEvent.change(screen.getByRole('combobox', { name: 'Порядок материалов' }), { target: { value: 'title' } });
   for (const puzzle of [first, second]) {
     search(puzzle.title); clickText(puzzle.title);
@@ -124,6 +130,7 @@ it('sorts recent topics and composes saved topics with the selected level and qu
     fireEvent.click(screen.getByRole('button', { name: 'Открыть тему: ' + section.title }));
     returnToTopics();
   }
+  openFilters();
   fireEvent.change(screen.getByRole('combobox', { name: 'Порядок материалов' }), { target: { value: 'title' } });
   search(''); pick('Подборка тем', 'Недавние');
   expect([...document.querySelectorAll('.book-topic-card')].map(card => card.id)).toEqual(['book-topic-' + second.id, 'book-topic-' + first.id]);

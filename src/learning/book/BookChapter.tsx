@@ -16,8 +16,11 @@ import { BookUsagePanel } from './BookUsagePanel';
 import { BookTable } from './BookTable';
 import { PracticeHub } from './PracticeHub';
 import { useBookProgress, chapterPassed, READING_FONT_SIZES } from './bookProgress';
+import { useLibraryShelf } from '../../hooks/useLibraryShelf';
+import './readerTopicShelf.css';
 export function BookChapter({ chapter, store }: { chapter: Chapter; store: GameStore }) {
   const { progress, update, storageError } = useBookProgress();
+  const topicShelf = useLibraryShelf('book-topics');
   const state = progress.chapters[chapter.id];
   const [outlineOpen, setOutlineOpen] = useState(false);
   const [allGames, setAllGames] = useState(false);
@@ -109,7 +112,12 @@ export function BookChapter({ chapter, store }: { chapter: Chapter; store: GameS
     <aside className="book-reader-sidebar"><button type="button" className="book-outline-toggle" aria-expanded={outlineOpen} aria-controls="chapter-outline" onClick={() => setOutlineOpen(value => !value)}><List size={18} aria-hidden="true" /><span>Темы главы<small>{chapter.sections.length} правил</small></span><ChevronDown size={18} aria-hidden="true" /></button><nav className="book-outline" id="chapter-outline" hidden={!outlineOpen} aria-label="Темы главы">{chapter.sections.map((section, n) => <button type="button" key={section.id} aria-current={state?.section === section.id ? 'location' : undefined} onClick={() => { setOutlineOpen(false); jump(section.id); }}><span className="book-outline-number" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>{section.title}</button>)}</nav></aside>
     <div className="book-reading-content">
     {chapter.sections.map((section, n) => <section id={section.id} data-book-section key={section.id} className="book-section" tabIndex={-1}>
-      <p className="book-eyebrow"><span className="book-section-index">{String(n + 1).padStart(2, '0')}</span> Разбираем правило</p><h2>{section.title}</h2><p>{section.body}</p>
+      <p className="book-eyebrow"><span className="book-section-index">{String(n + 1).padStart(2, '0')}</span> Разбираем правило</p>
+      <header className="book-reader-topic-heading"><h2>{section.title}</h2>
+        <button type="button" className="book-button book-reader-topic-save" aria-label={(topicShelf.saved.includes(section.id) ? 'Убрать из отложенных: ' : 'Отложить тему: ') + section.title} aria-pressed={topicShelf.saved.includes(section.id)} onClick={() => topicShelf.toggleSaved(section.id)}>
+          <Bookmark size={17} fill={topicShelf.saved.includes(section.id) ? 'currentColor' : 'none'} aria-hidden="true" /><span>{topicShelf.saved.includes(section.id) ? 'Отложено' : 'На потом'}</span>
+        </button>
+      </header><p>{section.body}</p>
       {section.table && <BookTable table={section.table} caption={section.title} />}
       <div className="book-examples"><header className="book-example-tools"><p className="book-eyebrow">Как это звучит</p><button type="button" className="book-text-button" onClick={() => openAudio(section.id)}><AudioLines size={16} aria-hidden="true" />Озвучить примеры</button></header>{section.examples.map(([en, ru]) => <div key={en}><p lang="en">{en}</p><p className="book-muted">{ru}</p></div>)}</div>
     </section>)}

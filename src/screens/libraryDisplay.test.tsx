@@ -26,10 +26,15 @@ function Flow({ book = false, direct = false }: { book?: boolean; direct?: boole
 const open = (props: { book?: boolean; direct?: boolean } = {}) => {
   render(<ThemeProvider themeId="light"><Flow {...props} /></ThemeProvider>);
   fireEvent.click(screen.getByRole('button', { name: 'Открыть' }));
+  if (!props.book && !props.direct) openFilters();
+};
+const openFilters = () => {
+  const toggle = screen.getByRole('button', { name: 'Фильтры и вид' });
+  if (toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle);
 };
 const search = (value: string) => fireEvent.change(screen.getByRole('searchbox'), { target: { value } });
-const sortByTitle = () => fireEvent.change(screen.getByRole('combobox', { name: 'Порядок материалов' }), { target: { value: 'title' } });
-const compact = () => fireEvent.click(within(screen.getByRole('group', { name: 'Вид каталога' })).getByRole('button', { name: 'Список' }));
+const sortByTitle = () => { openFilters(); fireEvent.change(screen.getByRole('combobox', { name: 'Порядок материалов' }), { target: { value: 'title' } }); };
+const compact = () => { openFilters(); fireEvent.click(within(screen.getByRole('group', { name: 'Вид каталога' })).getByRole('button', { name: 'Список' })); };
 const clickCard = (title: string) => fireEvent.click(screen.getByRole('button', { name: name => name.startsWith(title + ' · ') }));
 beforeEach(() => {
   localStorage.clear(); notifyOwnerChange(); setRuntimeCourse('en-ru');
@@ -96,6 +101,7 @@ it('shows why a game matched and keeps display preferences private to each accou
   const token = `header.${btoa(JSON.stringify({ sub: 'other-display-reader' }))}.signature`;
   await act(async () => { localStorage.setItem('auth_tokens', JSON.stringify({ access_token: token })); setRuntimeCourse('en-ru'); notifyOwnerChange(token); });
   expect(screen.getByRole('main')).toHaveAttribute('data-layout', 'cards');
+  openFilters();
   expect(screen.getByRole('combobox', { name: 'Порядок материалов' })).toHaveValue('course');
   await act(async () => { localStorage.removeItem('auth_tokens'); setRuntimeCourse('en-ru'); notifyOwnerChange(); });
   expect(screen.getByRole('main')).toHaveAttribute('data-layout', 'compact');

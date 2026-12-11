@@ -25,6 +25,11 @@ function Flow({ book = false }: { book?: boolean }) {
 const open = (book = false) => {
   render(<ThemeProvider themeId="light"><Flow book={book} /></ThemeProvider>);
   fireEvent.click(screen.getByRole('button', { name: 'Открыть' }));
+  if (!book) openFilters();
+};
+const openFilters = () => {
+  const toggle = screen.getByRole('button', { name: 'Фильтры и вид' });
+  if (toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle);
 };
 const search = (value: string) => fireEvent.change(screen.getByRole('searchbox'), { target: { value } });
 const resultCard = (title: string) => within(screen.getByRole('region', { name: 'Результаты поиска филлвордов' })).getByRole('button', { name: name => name.startsWith(title + ' · ') });

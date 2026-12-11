@@ -1,0 +1,127 @@
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { useGameStore } from '../store/gameStore';
+import { setRuntimeCourse } from '../courses/activeCourse';
+import { fillwordChapters } from '../courses/englishFillwords';
+import { englishBook } from '../data/books/en-ru';
+import { api } from '../services/api';
+import { offlineGetCampaignOverview } from '../services/offlineCampaign';
+import { notifyOwnerChange } from '../services/progressStorage';
+import { readProgress, writeProgress } from '../services/courseStorage';
+import { readBookProgress, saveBookProgress } from '../learning/book/bookProgress';
+import { ThemeProvider } from '../theme/ThemeContext';
+import EnglishBookScreen from '../learning/book/EnglishBookScreen';
+import EnglishFillwords from './EnglishFillwords';
+
+const entries = fillwordChapters.flatMap(chapter => chapter.modules.flatMap(module => module.puzzles.map(puzzle => ({ chapter, puzzle }))));
+const target = entries.find(entry => entry.puzzle.id === 'bus-stop')!;
+function Flow({ book = false }: { book?: boolean }) {
+  const store = useGameStore();
+  if (store.state.currentScreen === 'menu') return <button onClick={() => store.navigate(book ? 'textbook' : 'levels')}>Открыть</button>;
+  return book ? <EnglishBookScreen store={store} /> : <EnglishFillwords store={store} />;
+}
+const open = (book = false) => {
+  render(<ThemeProvider themeId="light"><Flow book={book} /></ThemeProvider>);
+  fireEvent.click(screen.getByRole('button', { name: 'Открыть' }));
+  if (book) fireEvent.click(screen.getByRole('button', { name: 'Темы' }));
+};
+const search = (value: string) => fireEvent.change(screen.getByRole('searchbox'), { target: { value } });
+const toggle = () => screen.getByRole('button', { name: 'Фильтры и вид' });
+const remove = (label: string) => fireEvent.click(screen.getByRole('button', { name: 'Снять фильтр: ' + label }));
+beforeEach(() => {
+  localStorage.clear(); notifyOwnerChange(); setRuntimeCourse('en-ru');
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  vi.spyOn(api, 'getCampaignOverview').mockImplementation(async () => offlineGetCampaignOverview());
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+});
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+it('keeps search and collections visible with controls folded and clears filters individually without losing saved games', async () => {
+  writeProgress('offline_campaign_levels', JSON.stringify({ [target.puzzle.id]: { stars: 2, attempts: 1 } }));
+  const before = readProgress('offline_campaign_levels');
+  open();
+  expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByRole('combobox', { name: 'Порядок материалов' })).toBeNull();
+  expect(screen.getByRole('group', { name: 'Подборка филлвордов' })).toBeVisible();
+  search(target.puzzle.title);
+  fireEvent.click(screen.getByRole('button', { name: 'Отложить филлворд: ' + target.puzzle.title }));
+  fireEvent.click(within(screen.getByRole('group', { name: 'Подборка филлвордов' })).getByRole('button', { name: 'На потом' }));
+  fireEvent.click(toggle());
+  fireEvent.click(within(screen.getByRole('group', { name: 'Уровень английского' })).getByRole('button', { name: target.chapter.level }));
+  const progress = screen.getByRole('combobox', { name: 'Прогресс филлвордов' });
+  await waitFor(() => expect(progress).toBeEnabled());
+  fireEvent.change(progress, { target: { value: 'starred' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Готово' }));
+  expect(toggle()).toHaveFocus();
+  expect(screen.queryByRole('combobox', { name: 'Прогресс филлвордов' })).toBeNull();
+  search('missing-result-771');
+  expect(screen.getByRole('heading', { name: 'Подходящих филлвордов нет' })).toBeInTheDocument();
+  remove('Поиск: missing-result-771');
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Снять фильтр: Уровень: ' + target.chapter.level })).toHaveFocus());
+  expect(screen.getByRole('heading', { name: 'Найдено: 1 филлворд' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Убрать из отложенных: ' + target.puzzle.title })).toBeInTheDocument();
+  remove('Уровень: ' + target.chapter.level);
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Снять фильтр: На потом' })).toHaveFocus());
+  remove('На потом');
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Снять фильтр: Со звёздами' })).toHaveFocus());
+  remove('Со звёздами');
+  await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+  expect(screen.queryByRole('group', { name: 'Активные фильтры' })).toBeNull();
+  fireEvent.click(within(screen.getByRole('group', { name: 'Подборка филлвордов' })).getByRole('button', { name: 'На потом' }));
+  expect(screen.getByRole('button', { name: 'Убрать из отложенных: ' + target.puzzle.title })).toBeInTheDocument();
+  expect(readProgress('offline_campaign_levels')).toBe(before);
+});
+
+it('closes with Escape, restores its summary after remount and isolates panel state between accounts', async () => {
+  open(); fireEvent.click(toggle());
+  fireEvent.click(within(screen.getByRole('group', { name: 'Уровень английского' })).getByRole('button', { name: 'B2' }));
+  fireEvent.click(within(screen.getByRole('group', { name: 'Вид каталога' })).getByRole('button', { name: 'Список' }));
+  const sort = screen.getByRole('combobox', { name: 'Порядок материалов' });
+  fireEvent.change(sort, { target: { value: 'title' } });
+  fireEvent.keyDown(sort, { key: 'Escape' });
+  expect(toggle()).toHaveFocus();
+  expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  expect(toggle()).toHaveAccessibleDescription('B2 · Список · По названию');
+  await act(async () => {});
+  cleanup(); open();
+  expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  expect(toggle()).toHaveAccessibleDescription('B2 · Список · По названию');
+  const token = `header.${btoa(JSON.stringify({ sub: 'filters-reader' }))}.signature`;
+  await act(async () => { localStorage.setItem('auth_tokens', JSON.stringify({ access_token: token })); setRuntimeCourse('en-ru'); notifyOwnerChange(token); });
+  expect(toggle()).toHaveAccessibleDescription('Все уровни · Карточки · По курсу');
+  fireEvent.click(toggle());
+  await act(async () => { localStorage.removeItem('auth_tokens'); setRuntimeCourse('en-ru'); notifyOwnerChange(); });
+  expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  expect(toggle()).toHaveAccessibleDescription('B2 · Список · По названию');
+  fireEvent.click(screen.getByRole('button', { name: 'Сбросить фильтры' }));
+  await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+  expect(toggle()).toHaveAccessibleDescription('Все уровни · Список · По названию');
+});
+
+it('combines topic search with chapter-state filters and recovers from an empty level without dropping other criteria', async () => {
+  const chapter = englishBook.chapters.find(ch => ch.id === 'en-16')!;
+  saveBookProgress(p => ({ ...p, chapters: { [chapter.id]: { read: true, best: .8, latest: .5, wrong: [chapter.questions[0].id] } } }));
+  const before = readBookProgress().chapters;
+  open(true);
+  expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(toggle());
+  fireEvent.change(screen.getByRole('combobox', { name: 'Главы для подбора тем' }), { target: { value: 'review' } });
+  fireEvent.click(within(screen.getByRole('group', { name: 'Вид каталога' })).getByRole('button', { name: 'Список' }));
+  search('weather permitting');
+  expect(screen.getByRole('combobox', { name: 'Главы для подбора тем' })).toHaveValue('review');
+  expect(document.querySelectorAll('.book-topic-card').length).toBeGreaterThan(0);
+  for (const context of document.querySelectorAll('.book-topic-context')) expect(context).toHaveTextContent('Глава 16');
+  fireEvent.click(screen.getByRole('button', { name: 'Готово' }));
+  fireEvent.click(within(screen.getByRole('region', { name: 'Уровень английского' })).getByRole('button', { name: /^B2/ }));
+  expect(screen.queryByRole('button', { name: /^Открыть тему:/ })).toBeNull();
+  remove('Уровень: B2');
+  expect(screen.getByRole('searchbox')).toHaveValue('weather permitting');
+  expect(screen.getByRole('button', { name: 'Снять фильтр: Главы с ошибками' })).toBeInTheDocument();
+  expect(document.querySelectorAll('.book-topic-card').length).toBeGreaterThan(0);
+  fireEvent.click(screen.getByRole('button', { name: 'Сбросить фильтры' }));
+  await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+  expect(screen.getByRole('searchbox')).toHaveValue('');
+  expect(screen.queryByRole('group', { name: 'Активные фильтры' })).toBeNull();
+  expect(document.querySelector('.book-topic-list')).toHaveAttribute('data-layout', 'compact');
+  expect(readBookProgress().chapters).toEqual(before);
+});
