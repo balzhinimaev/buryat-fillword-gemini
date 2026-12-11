@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "intro26-forename",
+      "text": "forename",
+      "ru": "личное имя (в отличие от фамилии)",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-nickname",
+      "text": "nickname",
+      "ru": "прозвище; неофициальное имя",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-initials",
+      "text": "initials",
+      "ru": "инициалы",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-greeting",
+      "text": "greeting",
+      "ru": "приветствие",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-introduction",
+      "text": "introduction",
+      "ru": "представление при знакомстве",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-salutation",
+      "text": "salutation",
+      "ru": "приветственное обращение (особенно в письме)",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-spelling",
+      "text": "spelling",
+      "ru": "написание слова по буквам",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-pronunciation",
+      "text": "pronunciation",
+      "ru": "произношение",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-intonation",
+      "text": "intonation",
+      "ru": "интонация",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-fluency",
+      "text": "fluency",
+      "ru": "беглость речи",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-listener",
+      "text": "listener",
+      "ru": "слушатель",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-speaker",
+      "text": "speaker",
+      "ru": "говорящий; выступающий",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-handshake",
+      "text": "handshake",
+      "ru": "рукопожатие",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-newcomer",
+      "text": "newcomer",
+      "ru": "новичок; недавно пришедший человек",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-classmate",
+      "text": "classmate",
+      "ru": "одноклассник; однокурсник",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-neighbour",
+      "text": "neighbour",
+      "ru": "сосед; соседка (брит.; амер. neighbor)",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-penfriend",
+      "text": "penfriend",
+      "ru": "друг по переписке",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-friendship",
+      "text": "friendship",
+      "ru": "дружба",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-conversation",
+      "text": "conversation",
+      "ru": "разговор; беседа",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-courtesy",
+      "text": "courtesy",
+      "ru": "вежливость; учтивость",
+      "pos": "noun"
+    },
+    {
+      "id": "intro26-outgoing",
+      "text": "outgoing",
+      "ru": "общительный; легко вступающий в контакт",
+      "pos": "adjective"
+    },
+    {
+      "id": "intro26-reserved",
+      "text": "reserved",
+      "ru": "сдержанный; не склонный открыто выражать чувства",
+      "pos": "adjective"
+    },
+    {
+      "id": "intro26-sociable",
+      "text": "sociable",
+      "ru": "общительный; любящий компанию",
+      "pos": "adjective"
+    },
+    {
+      "id": "intro26-chatty",
+      "text": "chatty",
+      "ru": "разговорчивый (неформальное)",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "introductions-conversation",
+      "title": "Знакомство и общение: имена и разговор",
+      "level": "A2",
+      "modules": [
+        {
+          "id": "intro-names",
+          "title": "Представиться и уточнить имя",
+          "bookChapters": [
+            1
+          ],
+          "puzzles": [
+            {
+              "id": "intro-names-greetings",
+              "title": "Имена и приветствия",
+              "words": [
+                {
+                  "id": "intro-names-greetings-forename",
+                  "sense": "intro26-forename"
+                },
+                {
+                  "id": "intro-names-greetings-nickname",
+                  "sense": "intro26-nickname"
+                },
+                {
+                  "id": "intro-names-greetings-initials",
+                  "sense": "intro26-initials"
+                },
+                {
+                  "id": "intro-names-greetings-greeting",
+                  "sense": "intro26-greeting"
+                },
+                {
+                  "id": "intro-names-greetings-introduction",
+                  "sense": "intro26-introduction"
+                },
+                {
+                  "id": "intro-names-greetings-salutation",
+                  "sense": "intro26-salutation"
+                }
+              ]
+            },
+            {
+              "id": "intro-speech-sounds",
+              "title": "Написание и звучание",
+              "words": [
+                {
+                  "id": "intro-speech-sounds-spelling",
+                  "sense": "intro26-spelling"
+                },
+                {
+                  "id": "intro-speech-sounds-pronunciation",
+                  "sense": "intro26-pronunciation"
+                },
+                {
+                  "id": "intro-speech-sounds-intonation",
+                  "sense": "intro26-intonation"
+                },
+                {
+                  "id": "intro-speech-sounds-fluency",
+                  "sense": "intro26-fluency"
+                },
+                {
+                  "id": "intro-speech-sounds-listener",
+                  "sense": "intro26-listener"
+                },
+                {
+                  "id": "intro-speech-sounds-speaker",
+                  "sense": "intro26-speaker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "intro-conversation",
+          "title": "Познакомиться и поддержать разговор",
+          "bookChapters": [
+            2
+          ],
+          "puzzles": [
+            {
+              "id": "intro-new-people",
+              "title": "Новые знакомые",
+              "words": [
+                {
+                  "id": "intro-new-people-handshake",
+                  "sense": "intro26-handshake"
+                },
+                {
+                  "id": "intro-new-people-newcomer",
+                  "sense": "intro26-newcomer"
+                },
+                {
+                  "id": "intro-new-people-classmate",
+                  "sense": "intro26-classmate"
+                },
+                {
+                  "id": "intro-new-people-neighbour",
+                  "sense": "intro26-neighbour"
+                },
+                {
+                  "id": "intro-new-people-penfriend",
+                  "sense": "intro26-penfriend"
+                },
+                {
+                  "id": "intro-new-people-friendship",
+                  "sense": "intro26-friendship"
+                }
+              ]
+            },
+            {
+              "id": "intro-conversation-style",
+              "title": "Характер и манера общения",
+              "words": [
+                {
+                  "id": "intro-conversation-style-conversation",
+                  "sense": "intro26-conversation"
+                },
+                {
+                  "id": "intro-conversation-style-courtesy",
+                  "sense": "intro26-courtesy"
+                },
+                {
+                  "id": "intro-conversation-style-outgoing",
+                  "sense": "intro26-outgoing"
+                },
+                {
+                  "id": "intro-conversation-style-reserved",
+                  "sense": "intro26-reserved"
+                },
+                {
+                  "id": "intro-conversation-style-sociable",
+                  "sense": "intro26-sociable"
+                },
+                {
+                  "id": "intro-conversation-style-chatty",
+                  "sense": "intro26-chatty"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

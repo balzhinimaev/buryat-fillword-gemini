@@ -655,6 +655,355 @@ export const expressionTopics: ExpressionTopic[] = [
         options: ['retraction', 'rebuttal', 'byline'], answer: 'retraction',
         explanation: 'Retraction — отзыв прежнего утверждения самим его автором или издателем. Rebuttal оспаривает утверждение, обычно чужое; byline лишь называет автора статьи.' },
     ] },
+  {
+    "id": "intro-names",
+    "chapter": "en-01",
+    "title": "Знакомство: имя, буквы и произношение",
+    "body": "Дополнительная практика к главе о чтении: сначала представьтесь, затем уточните написание и произношение имени. Forename — личное имя, не surname — фамилия; в анкетах встречается также given name. Порядок частей имени зависит от традиции, поэтому не определяйте фамилию только по её месту. Nickname — неофициальное имя или прозвище; оно не обязательно сокращение. Initials — инициалы: первые буквы частей имени, например A. B. для Anna Brown. Greeting — приветствие, introduction здесь — представление при знакомстве, salutation — более формальное слово для приветственного обращения, особенно в письме. Spelling сообщает буквы, pronunciation — звучание слова: How do you spell it? и How do you pronounce it? запрашивают разную информацию. Intonation — движение тона в речи, fluency — её беглость; беглость не означает отсутствие любого акцента. Speaker — говорящий, listener — слушатель; здесь speaker не обозначает динамик. Introduce myself — представиться самому, introduce yourself — предложить собеседнику представиться. Nice to meet you обычно говорят при первом знакомстве; Nice to see you again — при повторной встрече. On first-name terms — необязательное разговорное расширение: люди достаточно знакомы, чтобы обращаться по имени. Это не обязательная лексика стартового уровня и не утверждение о близкой дружбе.",
+    "items": [
+      {
+        "id": "expression-how-spell",
+        "text": "how do you spell",
+        "ru": "как пишется по буквам",
+        "example": [
+          "How do you spell your forename?",
+          "Как пишется ваше имя по буквам?"
+        ],
+        "note": "Spell спрашивает о буквах, pronounce — о звучании. В вопросе: How do you spell…? После do используется spell, не spells.",
+        "prompt": "How do you ___ your name? — Как пишется ваше имя по буквам?",
+        "answers": [
+          "spell"
+        ]
+      },
+      {
+        "id": "expression-call-me",
+        "text": "call me",
+        "ru": "называйте меня; обращайтесь ко мне",
+        "example": [
+          "My forename is Alexander. Please call me Alex.",
+          "Меня зовут Александр. Пожалуйста, называйте меня Алекс."
+        ],
+        "note": "В контексте знакомства call me + имя задаёт форму обращения. В другом контексте call me может значить «позвоните мне». После call нужно объектное me, не I.",
+        "prompt": "Please call ___ Alex. — Пожалуйста, называйте меня Алекс; замените «меня» местоимением.",
+        "answers": [
+          "me"
+        ]
+      },
+      {
+        "id": "expression-short-for",
+        "text": "be short for",
+        "ru": "быть сокращённой формой имени или слова",
+        "example": [
+          "Liz is short for Elizabeth.",
+          "Лиз — сокращённая форма имени Элизабет."
+        ],
+        "note": "Short for объясняет сокращение, а не рост человека. Используйте be: Liz is short for Elizabeth. Не всякое прозвище образовано сокращением имени.",
+        "prompt": "Liz is short ___ Elizabeth. — Лиз — сокращённая форма имени Элизабет.",
+        "answers": [
+          "for"
+        ]
+      },
+      {
+        "id": "expression-introduce-yourself",
+        "text": "introduce yourself",
+        "ru": "представиться; назвать себя собеседнику",
+        "example": [
+          "Please introduce yourself to the group.",
+          "Пожалуйста, представьтесь группе."
+        ],
+        "note": "Местоимение относится к действующему лицу: I introduce myself, you introduce yourself. Introduce yourself to someone — представиться кому-либо; introduce someone else — представить другого человека.",
+        "prompt": "I would like to introduce ___. — Я хотел бы представиться; впишите возвратное местоимение для I.",
+        "answers": [
+          "myself"
+        ]
+      },
+      {
+        "id": "expression-nice-meet-you",
+        "text": "nice to meet you",
+        "ru": "приятно познакомиться",
+        "example": [
+          "Hello, I am Nina. Nice to meet you.",
+          "Здравствуйте, я Нина. Приятно познакомиться."
+        ],
+        "note": "Обычная формула при первом знакомстве. При повторной встрече естественно Nice to see you again. Можно ответить Nice to meet you too; слово too означает «тоже».",
+        "prompt": "Nice to ___ you. — Приятно познакомиться; впишите глагол из выражения.",
+        "answers": [
+          "meet"
+        ]
+      },
+      {
+        "id": "expression-first-name-terms",
+        "text": "be on first-name terms",
+        "ru": "быть знакомыми настолько, чтобы обращаться по имени",
+        "example": [
+          "We are on first-name terms with our new tutor.",
+          "Мы с нашим новым преподавателем обращаемся друг к другу по имени."
+        ],
+        "note": "Обычно британский вариант: on first-name terms with someone; в американском английском также on a first-name basis. Нейтрально: call each other by our first names. Форма обращения зависит от ситуации, а не гарантирует близкую дружбу.",
+        "prompt": "We are on first-name terms ___ our tutor. — Мы с преподавателем обращаемся друг к другу по имени; впишите предлог.",
+        "answers": [
+          "with"
+        ]
+      }
+    ],
+    "rolePlay": {
+      "title": "Диалог: познакомиться и уточнить имя",
+      "task": "Прочитайте разговор по ролям. В своей версии замените имя и его сокращённую форму; попросите произнести имя и отдельно назвать буквы. Затем представьтесь группе с myself. Это самостоятельная речевая тренировка: текстовые задания проверяют выбор фразы, а не произношение; автоматическая оценка устной речи здесь не выставляется.",
+      "dialogue": [
+        [
+          "Nina: Hello, I am Nina. Nice to meet you.",
+          "Нина: Здравствуйте, я Нина. Приятно познакомиться."
+        ],
+        [
+          "Liz: Nice to meet you too. My forename is Elizabeth, but please call me Liz.",
+          "Лиз: Мне тоже приятно познакомиться. Меня зовут Элизабет, но, пожалуйста, называйте меня Лиз."
+        ],
+        [
+          "Nina: Is Liz short for Elizabeth?",
+          "Нина: Лиз — это сокращённая форма имени Элизабет?"
+        ],
+        [
+          "Liz: Yes, it is. My surname is Bennett.",
+          "Лиз: Да. Моя фамилия — Беннетт."
+        ],
+        [
+          "Nina: How do you spell your surname?",
+          "Нина: Как пишется ваша фамилия по буквам?"
+        ],
+        [
+          "Liz: B-E-N-N-E-T-T. There are two Ns and two Ts.",
+          "Лиз: B-E-N-N-E-T-T. В ней две буквы N и две T."
+        ]
+      ]
+    },
+    "situations": [
+      {
+        "id": "intro-spelling-not-sound",
+        "type": "choice",
+        "prompt": "Вы услышали имя, но не знаете, какие буквы записать. Что спросить?",
+        "options": [
+          "How do you pronounce your name?",
+          "How do you spell your name?",
+          "What do you do?"
+        ],
+        "answer": "How do you spell your name?",
+        "explanation": "Spell просит назвать буквы; pronounce — произнести имя. What do you do? при знакомстве обычно спрашивает о работе или занятии."
+      },
+      {
+        "id": "intro-meet-again",
+        "type": "choice",
+        "prompt": "Вы снова встречаете знакомую, с которой уже общались. Выберите реплику, прямо обозначающую повторную встречу.",
+        "options": [
+          "Nice to see you again.",
+          "Nice to meet you for the first time.",
+          "Let me introduce myself for the first time."
+        ],
+        "answer": "Nice to see you again.",
+        "explanation": "See you again обозначает повторную встречу. Meet you for the first time и introduce myself for the first time прямо говорят о первом знакомстве."
+      },
+      {
+        "id": "intro-name-question-order",
+        "type": "order",
+        "prompt": "Соберите вопрос «Как пишется ваше имя по буквам?».",
+        "tokens": [
+          "your",
+          "spell",
+          "How",
+          "name?",
+          "you",
+          "do"
+        ],
+        "answer": "How do you spell your name?",
+        "explanation": "Вопрос строится как How + do + you + spell. После вспомогательного do стоит начальная форма spell."
+      },
+      {
+        "id": "intro-spell-introduce-self",
+        "type": "choice",
+        "prompt": "Вы хотите представиться сами: “I would like to introduce ___.” Выберите местоимение.",
+        "options": [
+          "yourself",
+          "himself",
+          "myself"
+        ],
+        "answer": "myself",
+        "explanation": "Подлежащее I соотносится с myself. Yourself относится к you; introduce yourself — просьба другому человеку представиться."
+      }
+    ]
+  },
+  {
+    "id": "intro-conversation",
+    "chapter": "en-02",
+    "title": "Общение: найти общее и продолжить знакомство",
+    "body": "Дополнительная практика к главе о be и местоимениях: I am a newcomer, she is my classmate, they are sociable. Newcomer — новичок в группе или месте, classmate — человек, с которым учатся в одном классе или группе. Neighbour (амер. neighbor) — сосед, penfriend — друг по переписке, friendship — дружба. Handshake — рукопожатие; это один из способов приветствия, не обязательный при каждом знакомстве. Conversation — беседа; small talk — лёгкий разговор на общие темы. Courtesy — вежливость, обычно неисчисляемое слово в этом значении. Outgoing и sociable описывают общительность, chatty — разговорчивость в неформальной речи. Reserved — сдержанный: такой человек не обязательно недружелюбен. Для занятия или профессии используйте a/an: I am a designer. Вопрос What do you do? при знакомстве обычно о работе или основном занятии; What are you doing? — о действии сейчас. Are you a student? строится с be без do. Get to know someone — узнавать человека постепенно, не просто впервые встретить. Have something in common — иметь общую черту или интерес, не обязательно соглашаться во всём. Keep in touch with someone — поддерживать связь. Ring a bell и hit it off — необязательные разговорные идиомы; начинайте с нейтральных замен sound familiar и like each other immediately. Это расширение темы A2/B1, а не обязательный список слов A1.",
+    "items": [
+      {
+        "id": "expression-what-do-you-do",
+        "text": "what do you do",
+        "ru": "чем вы занимаетесь (о работе или основном занятии)",
+        "example": [
+          "What do you do? — I am a designer.",
+          "Чем вы занимаетесь? — Я дизайнер."
+        ],
+        "note": "При знакомстве вопрос обычно о профессии или основном занятии, не о текущем действии. Для текущего действия: What are you doing? С названием профессии в единственном числе обычно нужен a/an.",
+        "prompt": "What ___ you do? — Чем вы занимаетесь по работе? Впишите вспомогательный глагол.",
+        "answers": [
+          "do"
+        ]
+      },
+      {
+        "id": "expression-get-to-know",
+        "text": "get to know",
+        "ru": "постепенно узнавать; знакомиться ближе",
+        "example": [
+          "I would like to get to know my new classmates.",
+          "Я хотел бы поближе познакомиться с новыми однокурсниками."
+        ],
+        "note": "Get to know описывает постепенное узнавание человека. Meet может обозначать саму первую встречу. После to здесь начальная форма know: get to know someone.",
+        "prompt": "I want to get ___ know my classmates. — Я хочу поближе познакомиться с однокурсниками.",
+        "answers": [
+          "to"
+        ]
+      },
+      {
+        "id": "expression-have-in-common",
+        "text": "have something in common",
+        "ru": "иметь что-либо общее",
+        "example": [
+          "We have a lot in common: we both enjoy drawing.",
+          "У нас много общего: мы оба любим рисовать."
+        ],
+        "note": "Have something/a lot/nothing in common with someone. Общее увлечение не означает согласия по любому вопросу. In common — устойчивое сочетание без артикля.",
+        "prompt": "We have a lot in ___. — У нас много общего; закончите выражение.",
+        "answers": [
+          "common"
+        ]
+      },
+      {
+        "id": "expression-keep-in-touch",
+        "text": "keep in touch",
+        "ru": "поддерживать связь",
+        "example": [
+          "Let us keep in touch after the course.",
+          "Давай поддерживать связь после курса."
+        ],
+        "note": "Keep in touch — продолжать общаться, get in touch — связаться. При указании человека: keep in touch with someone. Это не обещание писать ежедневно.",
+        "prompt": "Let us keep in ___ after the course. — Давай поддерживать связь после курса.",
+        "answers": [
+          "touch"
+        ]
+      },
+      {
+        "id": "expression-ring-a-bell",
+        "text": "ring a bell",
+        "ru": "казаться знакомым; напоминать о чём-либо",
+        "example": [
+          "That name rings a bell, but I cannot remember where I heard it.",
+          "Это имя мне знакомо, но я не могу вспомнить, где его слышал."
+        ],
+        "note": "Разговорная идиома о смутном узнавании. Нейтрально: sound familiar. В that name rings a bell нужна форма rings; после does — ring. Не обязательно помнить точные обстоятельства.",
+        "prompt": "Does that name ring a ___? — Это имя кажется вам знакомым? Закончите идиому.",
+        "answers": [
+          "bell"
+        ]
+      },
+      {
+        "id": "expression-hit-it-off",
+        "text": "hit it off",
+        "ru": "сразу поладить; быстро найти общий язык",
+        "example": [
+          "My new neighbour and I hit it off at our first meeting.",
+          "Мы с новым соседом сразу поладили при первой встрече."
+        ],
+        "note": "Неформальная идиома о взаимной симпатии с начала знакомства. Нейтрально: like each other immediately. Формы hit–hit–hit; it остаётся внутри выражения. Это не удар и не обязательное романтическое знакомство.",
+        "prompt": "We hit it ___ at our first meeting. — Мы сразу поладили при первой встрече; закончите идиому.",
+        "answers": [
+          "off"
+        ]
+      }
+    ],
+    "rolePlay": {
+      "title": "Диалог: найти общий интерес",
+      "task": "Разыграйте знакомство на занятии. Замените профессию и увлечение, задайте вопрос с be и вопрос What do you do?, затем предложите поддерживать связь. Отдельно перескажите первое впечатление с hit it off или нейтральной заменой. Это самостоятельная устная тренировка; она не выставляет балл за главу и не требует раскрывать реальные личные данные.",
+      "dialogue": [
+        [
+          "Sam: Hi, I am Sam. Are you a newcomer to this class too?",
+          "Сэм: Привет, я Сэм. Ты тоже новичок на этих занятиях?"
+        ],
+        [
+          "Mia: Yes, I am. I want to get to know the other students.",
+          "Мия: Да. Я хочу познакомиться поближе с другими учениками."
+        ],
+        [
+          "Sam: What do you do?",
+          "Сэм: Чем ты занимаешься?"
+        ],
+        [
+          "Mia: I am a designer. In my free time, I enjoy drawing outdoors.",
+          "Мия: Я дизайнер. В свободное время люблю рисовать на открытом воздухе."
+        ],
+        [
+          "Sam: So do I! We have something in common already.",
+          "Сэм: Я тоже! У нас уже есть кое-что общее."
+        ],
+        [
+          "Mia: Let us keep in touch after the course.",
+          "Мия: Давай поддерживать связь после курса."
+        ]
+      ]
+    },
+    "situations": [
+      {
+        "id": "intro-job-not-current-action",
+        "type": "choice",
+        "prompt": "При знакомстве вас спрашивают “What do you do?” Какой ответ сообщает о профессии?",
+        "options": [
+          "I am waiting for the bus right now.",
+          "I am a designer.",
+          "I am feeling tired today."
+        ],
+        "answer": "I am a designer.",
+        "explanation": "При знакомстве What do you do? обычно относится к работе или основному занятию. Для текущего действия спрашивают What are you doing? Перед designer нужен a."
+      },
+      {
+        "id": "intro-bell-recognition",
+        "type": "choice",
+        "prompt": "“Her name rings a bell, but I cannot remember where we met.” Что говорящий имеет в виду?",
+        "options": [
+          "Он точно помнит дату и место встречи.",
+          "Имя этой женщины означает «колокол».",
+          "Имя кажется знакомым, но обстоятельства встречи не вспоминаются."
+        ],
+        "answer": "Имя кажется знакомым, но обстоятельства встречи не вспоминаются.",
+        "explanation": "Ring a bell — узнавать что-либо смутно: sound familiar. Продолжение прямо говорит, что место встречи вспомнить не удаётся."
+      },
+      {
+        "id": "intro-be-question-order",
+        "type": "order",
+        "prompt": "Соберите вопрос «Вы новый однокурсник Мии?».",
+        "tokens": [
+          "new",
+          "you",
+          "classmate?",
+          "Are",
+          "Mia’s"
+        ],
+        "answer": "Are you Mia’s new classmate?",
+        "explanation": "С be вопрос начинается с Are + you, без do. Mia’s обозначает принадлежность или связь: однокурсник Мии."
+      },
+      {
+        "id": "intro-hit-it-off-meaning",
+        "type": "choice",
+        "prompt": "“We hit it off immediately.” Как нейтрально передать смысл о знакомстве?",
+        "options": [
+          "We liked each other from the start.",
+          "We stopped speaking after an argument.",
+          "We agreed on every possible subject."
+        ],
+        "answer": "We liked each other from the start.",
+        "explanation": "Hit it off означает быстро поладить. Это не обещание соглашаться во всём и не описание конфликта."
+      }
+    ]
+  },
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
 export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({
