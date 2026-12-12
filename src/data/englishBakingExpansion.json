@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "baking26-dough",
+      "text": "dough",
+      "ru": "плотное тесто",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-yeast",
+      "text": "yeast",
+      "ru": "дрожжи",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-flour",
+      "text": "flour",
+      "ru": "мука",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-batter",
+      "text": "batter",
+      "ru": "жидкое тесто; кляр",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-pastry",
+      "text": "pastry",
+      "ru": "тесто для пирогов и кондитерских изделий",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-filling",
+      "text": "filling",
+      "ru": "начинка",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-loaf",
+      "text": "loaf",
+      "ru": "буханка; батон",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-crumb",
+      "text": "crumb",
+      "ru": "крошка хлеба, печенья или пирога",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-crust",
+      "text": "crust",
+      "ru": "хлебная корка",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-sieve",
+      "text": "sieve",
+      "ru": "сито",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-oven",
+      "text": "oven",
+      "ru": "духовка",
+      "pos": "noun"
+    },
+    {
+      "id": "baking26-sift",
+      "text": "sift",
+      "ru": "просеивать",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "baking-basics",
+      "level": "B1",
+      "title": "Выпечка и тесто",
+      "modules": [
+        {
+          "id": "baking-ingredients-method",
+          "title": "Тесто, хлеб и язык рецептов",
+          "bookChapters": [
+            9,
+            23,
+            26
+          ],
+          "puzzles": [
+            {
+              "id": "baking-mixtures",
+              "title": "Ингредиенты, тесто и начинка",
+              "words": [
+                {
+                  "id": "baking-mixtures-dough",
+                  "sense": "baking26-dough"
+                },
+                {
+                  "id": "baking-mixtures-yeast",
+                  "sense": "baking26-yeast"
+                },
+                {
+                  "id": "baking-mixtures-flour",
+                  "sense": "baking26-flour"
+                },
+                {
+                  "id": "baking-mixtures-batter",
+                  "sense": "baking26-batter"
+                },
+                {
+                  "id": "baking-mixtures-pastry",
+                  "sense": "baking26-pastry"
+                },
+                {
+                  "id": "baking-mixtures-filling",
+                  "sense": "baking26-filling"
+                }
+              ]
+            },
+            {
+              "id": "baking-bread-tools",
+              "title": "Хлеб, духовка и сито",
+              "words": [
+                {
+                  "id": "baking-bread-tools-loaf",
+                  "sense": "baking26-loaf"
+                },
+                {
+                  "id": "baking-bread-tools-crumb",
+                  "sense": "baking26-crumb"
+                },
+                {
+                  "id": "baking-bread-tools-crust",
+                  "sense": "baking26-crust"
+                },
+                {
+                  "id": "baking-bread-tools-sieve",
+                  "sense": "baking26-sieve"
+                },
+                {
+                  "id": "baking-bread-tools-oven",
+                  "sense": "baking26-oven"
+                },
+                {
+                  "id": "baking-bread-tools-sift",
+                  "sense": "baking26-sift"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
