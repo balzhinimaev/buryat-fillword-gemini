@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "community26-charity",
+      "text": "charity",
+      "ru": "благотворительная организация",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-donation",
+      "text": "donation",
+      "ru": "пожертвование",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-donor",
+      "text": "donor",
+      "ru": "жертвователь",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-fundraiser",
+      "text": "fundraiser",
+      "ru": "мероприятие по сбору средств",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-sponsor",
+      "text": "sponsor",
+      "ru": "спонсор",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-pledge",
+      "text": "pledge",
+      "ru": "обещание пожертвовать",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-proceeds",
+      "text": "proceeds",
+      "ru": "выручка",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-generosity",
+      "text": "generosity",
+      "ru": "щедрость",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-contribute",
+      "text": "contribute",
+      "ru": "вносить вклад",
+      "pos": "verb"
+    },
+    {
+      "id": "community26-voluntary",
+      "text": "voluntary",
+      "ru": "добровольный",
+      "pos": "adjective"
+    },
+    {
+      "id": "community26-community",
+      "text": "community",
+      "ru": "местное сообщество",
+      "pos": "noun"
+    },
+    {
+      "id": "community26-appeal",
+      "text": "appeal",
+      "ru": "обращение с просьбой о помощи",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "community-support",
+      "level": "B1",
+      "title": "Благотворительность и взаимопомощь",
+      "modules": [
+        {
+          "id": "community-help-fundraising",
+          "title": "Помочь делом и собрать средства",
+          "bookChapters": [
+            23,
+            24,
+            26
+          ],
+          "puzzles": [
+            {
+              "id": "community-fundraising",
+              "title": "Пожертвования и сбор средств",
+              "words": [
+                {
+                  "id": "community-fundraising-charity",
+                  "sense": "community26-charity"
+                },
+                {
+                  "id": "community-fundraising-donation",
+                  "sense": "community26-donation"
+                },
+                {
+                  "id": "community-fundraising-donor",
+                  "sense": "community26-donor"
+                },
+                {
+                  "id": "community-fundraising-fundraiser",
+                  "sense": "community26-fundraiser"
+                },
+                {
+                  "id": "community-fundraising-sponsor",
+                  "sense": "community26-sponsor"
+                },
+                {
+                  "id": "community-fundraising-pledge",
+                  "sense": "community26-pledge"
+                }
+              ]
+            },
+            {
+              "id": "community-shared-effort",
+              "title": "Добровольная помощь и общий вклад",
+              "words": [
+                {
+                  "id": "community-shared-effort-proceeds",
+                  "sense": "community26-proceeds"
+                },
+                {
+                  "id": "community-shared-effort-generosity",
+                  "sense": "community26-generosity"
+                },
+                {
+                  "id": "community-shared-effort-contribute",
+                  "sense": "community26-contribute"
+                },
+                {
+                  "id": "community-shared-effort-voluntary",
+                  "sense": "community26-voluntary"
+                },
+                {
+                  "id": "community-shared-effort-community",
+                  "sense": "community26-community"
+                },
+                {
+                  "id": "community-shared-effort-appeal",
+                  "sense": "community26-appeal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
