@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "motion26-stride",
+      "text": "stride",
+      "ru": "шагать широкими шагами",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-wander",
+      "text": "wander",
+      "ru": "бродить; идти без определённой цели",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-crawl",
+      "text": "crawl",
+      "ru": "ползти",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-tiptoe",
+      "text": "tiptoe",
+      "ru": "идти на цыпочках",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-stagger",
+      "text": "stagger",
+      "ru": "идти шатаясь",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-pace",
+      "text": "pace",
+      "ru": "темп движения",
+      "pos": "noun"
+    },
+    {
+      "id": "motion26-stumble",
+      "text": "stumble",
+      "ru": "споткнуться; оступиться",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-slip",
+      "text": "slip",
+      "ru": "поскользнуться",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-leap",
+      "text": "leap",
+      "ru": "прыгать; совершать прыжок",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-spin",
+      "text": "spin",
+      "ru": "вращаться; крутиться",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-sway",
+      "text": "sway",
+      "ru": "покачиваться из стороны в сторону",
+      "pos": "verb"
+    },
+    {
+      "id": "motion26-tilt",
+      "text": "tilt",
+      "ru": "наклонять; наклоняться",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "motion-walking",
+      "level": "B1",
+      "title": "Движение и походка",
+      "modules": [
+        {
+          "id": "motion-description",
+          "title": "Описываем движение и понимаем идиомы",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "motion-gait",
+              "title": "Походка и темп",
+              "words": [
+                {
+                  "id": "motion-gait-stride",
+                  "sense": "motion26-stride"
+                },
+                {
+                  "id": "motion-gait-wander",
+                  "sense": "motion26-wander"
+                },
+                {
+                  "id": "motion-gait-crawl",
+                  "sense": "motion26-crawl"
+                },
+                {
+                  "id": "motion-gait-tiptoe",
+                  "sense": "motion26-tiptoe"
+                },
+                {
+                  "id": "motion-gait-stagger",
+                  "sense": "motion26-stagger"
+                },
+                {
+                  "id": "motion-gait-pace",
+                  "sense": "motion26-pace"
+                }
+              ]
+            },
+            {
+              "id": "motion-movement",
+              "title": "Прыжки, вращение и наклон",
+              "words": [
+                {
+                  "id": "motion-movement-stumble",
+                  "sense": "motion26-stumble"
+                },
+                {
+                  "id": "motion-movement-slip",
+                  "sense": "motion26-slip"
+                },
+                {
+                  "id": "motion-movement-leap",
+                  "sense": "motion26-leap"
+                },
+                {
+                  "id": "motion-movement-spin",
+                  "sense": "motion26-spin"
+                },
+                {
+                  "id": "motion-movement-sway",
+                  "sense": "motion26-sway"
+                },
+                {
+                  "id": "motion-movement-tilt",
+                  "sense": "motion26-tilt"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
