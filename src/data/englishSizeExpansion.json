@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "size26-width",
+      "text": "width",
+      "ru": "ширина",
+      "pos": "noun"
+    },
+    {
+      "id": "size26-length",
+      "text": "length",
+      "ru": "длина",
+      "pos": "noun"
+    },
+    {
+      "id": "size26-height",
+      "text": "height",
+      "ru": "высота",
+      "pos": "noun"
+    },
+    {
+      "id": "size26-depth",
+      "text": "depth",
+      "ru": "глубина",
+      "pos": "noun"
+    },
+    {
+      "id": "size26-shallow",
+      "text": "shallow",
+      "ru": "неглубокий; мелкий",
+      "pos": "adjective"
+    },
+    {
+      "id": "size26-narrow",
+      "text": "narrow",
+      "ru": "узкий",
+      "pos": "adjective"
+    },
+    {
+      "id": "size26-spacious",
+      "text": "spacious",
+      "ru": "просторный",
+      "pos": "adjective"
+    },
+    {
+      "id": "size26-cramped",
+      "text": "cramped",
+      "ru": "тесный; стеснённый",
+      "pos": "adjective"
+    },
+    {
+      "id": "size26-bulky",
+      "text": "bulky",
+      "ru": "громоздкий",
+      "pos": "adjective"
+    },
+    {
+      "id": "size26-compact",
+      "text": "compact",
+      "ru": "компактный",
+      "pos": "adjective"
+    },
+    {
+      "id": "size26-enormous",
+      "text": "enormous",
+      "ru": "огромный",
+      "pos": "adjective"
+    },
+    {
+      "id": "size26-tiny",
+      "text": "tiny",
+      "ru": "крошечный",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "size-space",
+      "level": "B1",
+      "title": "Размеры и пространство",
+      "modules": [
+        {
+          "id": "size-description",
+          "title": "Измеряем, сравниваем и освобождаем место",
+          "bookChapters": [
+            10
+          ],
+          "puzzles": [
+            {
+              "id": "size-dimensions",
+              "title": "Ширина, длина и глубина",
+              "words": [
+                {
+                  "id": "size-dimensions-width",
+                  "sense": "size26-width"
+                },
+                {
+                  "id": "size-dimensions-length",
+                  "sense": "size26-length"
+                },
+                {
+                  "id": "size-dimensions-height",
+                  "sense": "size26-height"
+                },
+                {
+                  "id": "size-dimensions-depth",
+                  "sense": "size26-depth"
+                },
+                {
+                  "id": "size-dimensions-shallow",
+                  "sense": "size26-shallow"
+                },
+                {
+                  "id": "size-dimensions-narrow",
+                  "sense": "size26-narrow"
+                }
+              ]
+            },
+            {
+              "id": "size-space",
+              "title": "Просторно или тесно?",
+              "words": [
+                {
+                  "id": "size-space-spacious",
+                  "sense": "size26-spacious"
+                },
+                {
+                  "id": "size-space-cramped",
+                  "sense": "size26-cramped"
+                },
+                {
+                  "id": "size-space-bulky",
+                  "sense": "size26-bulky"
+                },
+                {
+                  "id": "size-space-compact",
+                  "sense": "size26-compact"
+                },
+                {
+                  "id": "size-space-enormous",
+                  "sense": "size26-enormous"
+                },
+                {
+                  "id": "size-space-tiny",
+                  "sense": "size26-tiny"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

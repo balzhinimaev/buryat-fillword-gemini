@@ -31,6 +31,7 @@ import { gesturesTopics } from './gesturesExpressions';
 import { textureTopics } from './textureExpressions';
 import { lightTopics } from './lightExpressions';
 import { motionTopics } from './motionExpressions';
+import { sizeTopics } from './sizeExpressions';
 import type { BookChapter, BookQuestion, BookReference } from '../../../learning/book/model';
 
 export interface Expression {
@@ -1208,6 +1209,7 @@ export const expressionTopics: ExpressionTopic[] = [
   ...textureTopics,
   ...lightTopics,
   ...motionTopics,
+  ...sizeTopics,
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
 export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({
