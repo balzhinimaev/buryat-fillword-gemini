@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "theatre26-theatre",
+      "text": "theatre",
+      "ru": "театр",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-curtain",
+      "text": "curtain",
+      "ru": "театральный занавес",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-costume",
+      "text": "costume",
+      "ru": "сценический костюм",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-actor",
+      "text": "actor",
+      "ru": "актёр; актриса",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-actress",
+      "text": "actress",
+      "ru": "актриса",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-playwright",
+      "text": "playwright",
+      "ru": "драматург",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-script",
+      "text": "script",
+      "ru": "текст пьесы; сценарий",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-spotlight",
+      "text": "spotlight",
+      "ru": "сценический прожектор",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-scenery",
+      "text": "scenery",
+      "ru": "театральные декорации",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-prop",
+      "text": "prop",
+      "ru": "предмет сценического реквизита",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-premiere",
+      "text": "premiere",
+      "ru": "премьера",
+      "pos": "noun"
+    },
+    {
+      "id": "theatre26-understudy",
+      "text": "understudy",
+      "ru": "дублёр актёра",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "theatre-performance",
+      "level": "B1",
+      "title": "Театр и спектакль",
+      "modules": [
+        {
+          "id": "theatre-people-production",
+          "title": "От текста пьесы до премьеры",
+          "bookChapters": [
+            24
+          ],
+          "puzzles": [
+            {
+              "id": "theatre-people",
+              "title": "Театр, костюмы и участники",
+              "words": [
+                {
+                  "id": "theatre-people-theatre",
+                  "sense": "theatre26-theatre"
+                },
+                {
+                  "id": "theatre-people-curtain",
+                  "sense": "theatre26-curtain"
+                },
+                {
+                  "id": "theatre-people-costume",
+                  "sense": "theatre26-costume"
+                },
+                {
+                  "id": "theatre-people-actor",
+                  "sense": "theatre26-actor"
+                },
+                {
+                  "id": "theatre-people-actress",
+                  "sense": "theatre26-actress"
+                },
+                {
+                  "id": "theatre-people-playwright",
+                  "sense": "theatre26-playwright"
+                }
+              ]
+            },
+            {
+              "id": "theatre-production",
+              "title": "Подготовка спектакля",
+              "words": [
+                {
+                  "id": "theatre-production-script",
+                  "sense": "theatre26-script"
+                },
+                {
+                  "id": "theatre-production-spotlight",
+                  "sense": "theatre26-spotlight"
+                },
+                {
+                  "id": "theatre-production-scenery",
+                  "sense": "theatre26-scenery"
+                },
+                {
+                  "id": "theatre-production-prop",
+                  "sense": "theatre26-prop"
+                },
+                {
+                  "id": "theatre-production-premiere",
+                  "sense": "theatre26-premiere"
+                },
+                {
+                  "id": "theatre-production-understudy",
+                  "sense": "theatre26-understudy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
