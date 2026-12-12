@@ -38,6 +38,7 @@ import theatreExpansion from '../data/englishTheatreExpansion.json';
 import geologyExpansion from '../data/englishGeologyExpansion.json';
 import sewingExpansion from '../data/englishSewingExpansion.json';
 import mathsExpansion from '../data/englishMathsExpansion.json';
+import tasteExpansion from '../data/englishTasteExpansion.json';
 import { englishCourse } from './english';
 import type { CourseLesson } from './model';
 import type { StudyLevel } from '../learning/book/bookLevels';
@@ -708,7 +709,7 @@ export const fillwordChapters: FillwordChapter[] = [
     ] },
   ] },
 
-  ...[expansion, shoppingExpansion, travelExpansion, diningExpansion, householdExpansion, workStudyExpansion, leisureExpansion, healthExpansion, moneyExpansion, newsExpansion, introductionsExpansion, housingExpansion, storyExpansion, weatherExpansion, digitalExpansion, environmentExpansion, cookingExpansion, sportsExpansion, postalExpansion, cultureExpansion, musicExpansion, repairsExpansion, gardenExpansion, clothingExpansion, transitExpansion, readingExpansion, museumExpansion, spaceExpansion, photographyExpansion, hikingExpansion, coastExpansion, bakingExpansion, communityExpansion, researchExpansion, sleepExpansion, cyclingExpansion, theatreExpansion, geologyExpansion, sewingExpansion, mathsExpansion].flatMap(pack => pack.chapters.map(chapter => ({ ...chapter, level: chapter.level as StudyLevel,
+  ...[expansion, shoppingExpansion, travelExpansion, diningExpansion, householdExpansion, workStudyExpansion, leisureExpansion, healthExpansion, moneyExpansion, newsExpansion, introductionsExpansion, housingExpansion, storyExpansion, weatherExpansion, digitalExpansion, environmentExpansion, cookingExpansion, sportsExpansion, postalExpansion, cultureExpansion, musicExpansion, repairsExpansion, gardenExpansion, clothingExpansion, transitExpansion, readingExpansion, museumExpansion, spaceExpansion, photographyExpansion, hikingExpansion, coastExpansion, bakingExpansion, communityExpansion, researchExpansion, sleepExpansion, cyclingExpansion, theatreExpansion, geologyExpansion, sewingExpansion, mathsExpansion, tasteExpansion].flatMap(pack => pack.chapters.map(chapter => ({ ...chapter, level: chapter.level as StudyLevel,
     modules: chapter.modules.map(module => ({ ...module,
       puzzles: module.puzzles.map(game => ({ id: game.id, title: game.title,
         words: game.words.map(ref => {

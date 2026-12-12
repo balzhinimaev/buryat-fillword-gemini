@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "taste26-aroma",
+      "text": "aroma",
+      "ru": "аромат, обычно еды или напитка",
+      "pos": "noun"
+    },
+    {
+      "id": "taste26-scent",
+      "text": "scent",
+      "ru": "запах; аромат",
+      "pos": "noun"
+    },
+    {
+      "id": "taste26-odour",
+      "text": "odour",
+      "ru": "запах, часто неприятный",
+      "pos": "noun"
+    },
+    {
+      "id": "taste26-fragrance",
+      "text": "fragrance",
+      "ru": "приятный аромат; благоухание",
+      "pos": "noun"
+    },
+    {
+      "id": "taste26-stench",
+      "text": "stench",
+      "ru": "зловоние; сильный неприятный запах",
+      "pos": "noun"
+    },
+    {
+      "id": "taste26-sniff",
+      "text": "sniff",
+      "ru": "нюхать; втягивать воздух носом",
+      "pos": "verb"
+    },
+    {
+      "id": "taste26-flavour",
+      "text": "flavour",
+      "ru": "вкус еды или напитка",
+      "pos": "noun"
+    },
+    {
+      "id": "taste26-aftertaste",
+      "text": "aftertaste",
+      "ru": "послевкусие",
+      "pos": "noun"
+    },
+    {
+      "id": "taste26-sour",
+      "text": "sour",
+      "ru": "кислый на вкус",
+      "pos": "adjective"
+    },
+    {
+      "id": "taste26-pungent",
+      "text": "pungent",
+      "ru": "резкий, сильный (о запахе или вкусе)",
+      "pos": "adjective"
+    },
+    {
+      "id": "taste26-fragrant",
+      "text": "fragrant",
+      "ru": "ароматный; благоухающий",
+      "pos": "adjective"
+    },
+    {
+      "id": "taste26-stale",
+      "text": "stale",
+      "ru": "несвежий; чёрствый (о хлебе)",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "taste-smell",
+      "level": "B1",
+      "title": "Запахи и вкусы",
+      "modules": [
+        {
+          "id": "taste-sensory-language",
+          "title": "Описываем ощущения и понимаем идиомы",
+          "bookChapters": [
+            10
+          ],
+          "puzzles": [
+            {
+              "id": "taste-smells",
+              "title": "Различаем запахи",
+              "words": [
+                {
+                  "id": "taste-smells-aroma",
+                  "sense": "taste26-aroma"
+                },
+                {
+                  "id": "taste-smells-scent",
+                  "sense": "taste26-scent"
+                },
+                {
+                  "id": "taste-smells-odour",
+                  "sense": "taste26-odour"
+                },
+                {
+                  "id": "taste-smells-fragrance",
+                  "sense": "taste26-fragrance"
+                },
+                {
+                  "id": "taste-smells-stench",
+                  "sense": "taste26-stench"
+                },
+                {
+                  "id": "taste-smells-sniff",
+                  "sense": "taste26-sniff"
+                }
+              ]
+            },
+            {
+              "id": "taste-flavours",
+              "title": "Описываем вкус и свежесть",
+              "words": [
+                {
+                  "id": "taste-flavours-flavour",
+                  "sense": "taste26-flavour"
+                },
+                {
+                  "id": "taste-flavours-aftertaste",
+                  "sense": "taste26-aftertaste"
+                },
+                {
+                  "id": "taste-flavours-sour",
+                  "sense": "taste26-sour"
+                },
+                {
+                  "id": "taste-flavours-pungent",
+                  "sense": "taste26-pungent"
+                },
+                {
+                  "id": "taste-flavours-fragrant",
+                  "sense": "taste26-fragrant"
+                },
+                {
+                  "id": "taste-flavours-stale",
+                  "sense": "taste26-stale"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
