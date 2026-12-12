@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "sound26-whisper",
+      "text": "whisper",
+      "ru": "шептать",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-murmur",
+      "text": "murmur",
+      "ru": "тихо говорить; бормотать",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-rustle",
+      "text": "rustle",
+      "ru": "шелестеть; шуршать",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-rattle",
+      "text": "rattle",
+      "ru": "греметь; дребезжать",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-squeak",
+      "text": "squeak",
+      "ru": "пищать; издавать высокий скрип",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-creak",
+      "text": "creak",
+      "ru": "скрипеть (при движении или нагрузке)",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-buzz",
+      "text": "buzz",
+      "ru": "жужжать",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-hiss",
+      "text": "hiss",
+      "ru": "шипеть",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-hum",
+      "text": "hum",
+      "ru": "гудеть; напевать с закрытым ртом",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-roar",
+      "text": "roar",
+      "ru": "реветь; издавать громкий рёв",
+      "pos": "verb"
+    },
+    {
+      "id": "sound26-volume",
+      "text": "volume",
+      "ru": "громкость звука",
+      "pos": "noun"
+    },
+    {
+      "id": "sound26-deafening",
+      "text": "deafening",
+      "ru": "оглушительный; очень громкий",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "sound-listening",
+      "level": "B1",
+      "title": "Звуки вокруг нас",
+      "modules": [
+        {
+          "id": "sound-description",
+          "title": "Описываем звуки и просим повторить",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "sound-soft",
+              "title": "Голос, шелест и скрип",
+              "words": [
+                {
+                  "id": "sound-soft-whisper",
+                  "sense": "sound26-whisper"
+                },
+                {
+                  "id": "sound-soft-murmur",
+                  "sense": "sound26-murmur"
+                },
+                {
+                  "id": "sound-soft-rustle",
+                  "sense": "sound26-rustle"
+                },
+                {
+                  "id": "sound-soft-rattle",
+                  "sense": "sound26-rattle"
+                },
+                {
+                  "id": "sound-soft-squeak",
+                  "sense": "sound26-squeak"
+                },
+                {
+                  "id": "sound-soft-creak",
+                  "sense": "sound26-creak"
+                }
+              ]
+            },
+            {
+              "id": "sound-loud",
+              "title": "Жужжание, гул и громкость",
+              "words": [
+                {
+                  "id": "sound-loud-buzz",
+                  "sense": "sound26-buzz"
+                },
+                {
+                  "id": "sound-loud-hiss",
+                  "sense": "sound26-hiss"
+                },
+                {
+                  "id": "sound-loud-hum",
+                  "sense": "sound26-hum"
+                },
+                {
+                  "id": "sound-loud-roar",
+                  "sense": "sound26-roar"
+                },
+                {
+                  "id": "sound-loud-volume",
+                  "sense": "sound26-volume"
+                },
+                {
+                  "id": "sound-loud-deafening",
+                  "sense": "sound26-deafening"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
