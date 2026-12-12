@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "coast26-coast",
+      "text": "coast",
+      "ru": "морское побережье",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-shore",
+      "text": "shore",
+      "ru": "берег моря, озера или широкой реки",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-cliff",
+      "text": "cliff",
+      "ru": "обрыв; отвесная скала",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-pebble",
+      "text": "pebble",
+      "ru": "камешек; галька",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-tide",
+      "text": "tide",
+      "ru": "прилив и отлив",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-current",
+      "text": "current",
+      "ru": "течение воды",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-harbour",
+      "text": "harbour",
+      "ru": "гавань",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-pier",
+      "text": "pier",
+      "ru": "пирс; пристань",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-lighthouse",
+      "text": "lighthouse",
+      "ru": "маяк",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-lifeboat",
+      "text": "lifeboat",
+      "ru": "спасательная лодка; спасательный катер",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-seaweed",
+      "text": "seaweed",
+      "ru": "морские водоросли",
+      "pos": "noun"
+    },
+    {
+      "id": "coast26-seashell",
+      "text": "seashell",
+      "ru": "морская раковина",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "coast-seaside",
+      "level": "B1",
+      "title": "Море и побережье",
+      "modules": [
+        {
+          "id": "coast-landscape-talk",
+          "title": "Берег, приливы и морские выражения",
+          "bookChapters": [
+            23,
+            26
+          ],
+          "puzzles": [
+            {
+              "id": "coast-landscape",
+              "title": "Берег, камни и движение воды",
+              "words": [
+                {
+                  "id": "coast-landscape-coast",
+                  "sense": "coast26-coast"
+                },
+                {
+                  "id": "coast-landscape-shore",
+                  "sense": "coast26-shore"
+                },
+                {
+                  "id": "coast-landscape-cliff",
+                  "sense": "coast26-cliff"
+                },
+                {
+                  "id": "coast-landscape-pebble",
+                  "sense": "coast26-pebble"
+                },
+                {
+                  "id": "coast-landscape-tide",
+                  "sense": "coast26-tide"
+                },
+                {
+                  "id": "coast-landscape-current",
+                  "sense": "coast26-current"
+                }
+              ]
+            },
+            {
+              "id": "coast-harbour",
+              "title": "Гавань и находки на берегу",
+              "words": [
+                {
+                  "id": "coast-harbour-harbour",
+                  "sense": "coast26-harbour"
+                },
+                {
+                  "id": "coast-harbour-pier",
+                  "sense": "coast26-pier"
+                },
+                {
+                  "id": "coast-harbour-lighthouse",
+                  "sense": "coast26-lighthouse"
+                },
+                {
+                  "id": "coast-harbour-lifeboat",
+                  "sense": "coast26-lifeboat"
+                },
+                {
+                  "id": "coast-harbour-seaweed",
+                  "sense": "coast26-seaweed"
+                },
+                {
+                  "id": "coast-harbour-seashell",
+                  "sense": "coast26-seashell"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
