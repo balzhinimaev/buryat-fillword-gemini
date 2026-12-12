@@ -29,6 +29,7 @@ import { tasteTopics } from './tasteExpressions';
 import { soundTopics } from './soundExpressions';
 import { gesturesTopics } from './gesturesExpressions';
 import { textureTopics } from './textureExpressions';
+import { lightTopics } from './lightExpressions';
 import type { BookChapter, BookQuestion, BookReference } from '../../../learning/book/model';
 
 export interface Expression {
@@ -1204,6 +1205,7 @@ export const expressionTopics: ExpressionTopic[] = [
   ...soundTopics,
   ...gesturesTopics,
   ...textureTopics,
+  ...lightTopics,
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
 export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({

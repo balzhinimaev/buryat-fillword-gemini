@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "light26-glare",
+      "text": "glare",
+      "ru": "ослепительный, неприятно яркий свет",
+      "pos": "noun"
+    },
+    {
+      "id": "light26-glow",
+      "text": "glow",
+      "ru": "мягкое свечение",
+      "pos": "noun"
+    },
+    {
+      "id": "light26-gleam",
+      "text": "gleam",
+      "ru": "проблеск; отблеск света",
+      "pos": "noun"
+    },
+    {
+      "id": "light26-beam",
+      "text": "beam",
+      "ru": "луч света",
+      "pos": "noun"
+    },
+    {
+      "id": "light26-reflection",
+      "text": "reflection",
+      "ru": "отражение (изображение)",
+      "pos": "noun"
+    },
+    {
+      "id": "light26-brightness",
+      "text": "brightness",
+      "ru": "яркость",
+      "pos": "noun"
+    },
+    {
+      "id": "light26-dim",
+      "text": "dim",
+      "ru": "тусклый; слабо освещённый",
+      "pos": "adjective"
+    },
+    {
+      "id": "light26-dazzling",
+      "text": "dazzling",
+      "ru": "ослепительно яркий",
+      "pos": "adjective"
+    },
+    {
+      "id": "light26-transparent",
+      "text": "transparent",
+      "ru": "прозрачный",
+      "pos": "adjective"
+    },
+    {
+      "id": "light26-opaque",
+      "text": "opaque",
+      "ru": "непрозрачный",
+      "pos": "adjective"
+    },
+    {
+      "id": "light26-flicker",
+      "text": "flicker",
+      "ru": "мерцать; мигать (о свете)",
+      "pos": "verb"
+    },
+    {
+      "id": "light26-sparkle",
+      "text": "sparkle",
+      "ru": "сверкать; искриться",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "light-visibility",
+      "level": "B1",
+      "title": "Свет, тень и видимость",
+      "modules": [
+        {
+          "id": "light-description",
+          "title": "Описываем освещение и понимаем выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "light-effects",
+              "title": "Свет и отражение",
+              "words": [
+                {
+                  "id": "light-effects-glare",
+                  "sense": "light26-glare"
+                },
+                {
+                  "id": "light-effects-glow",
+                  "sense": "light26-glow"
+                },
+                {
+                  "id": "light-effects-gleam",
+                  "sense": "light26-gleam"
+                },
+                {
+                  "id": "light-effects-beam",
+                  "sense": "light26-beam"
+                },
+                {
+                  "id": "light-effects-reflection",
+                  "sense": "light26-reflection"
+                },
+                {
+                  "id": "light-effects-brightness",
+                  "sense": "light26-brightness"
+                }
+              ]
+            },
+            {
+              "id": "light-visibility",
+              "title": "Освещение и видимость",
+              "words": [
+                {
+                  "id": "light-visibility-dim",
+                  "sense": "light26-dim"
+                },
+                {
+                  "id": "light-visibility-dazzling",
+                  "sense": "light26-dazzling"
+                },
+                {
+                  "id": "light-visibility-transparent",
+                  "sense": "light26-transparent"
+                },
+                {
+                  "id": "light-visibility-opaque",
+                  "sense": "light26-opaque"
+                },
+                {
+                  "id": "light-visibility-flicker",
+                  "sense": "light26-flicker"
+                },
+                {
+                  "id": "light-visibility-sparkle",
+                  "sense": "light26-sparkle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
