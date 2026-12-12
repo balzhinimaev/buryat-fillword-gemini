@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "cycling26-bicycle",
+      "text": "bicycle",
+      "ru": "велосипед",
+      "pos": "noun"
+    },
+    {
+      "id": "cycling26-cyclist",
+      "text": "cyclist",
+      "ru": "велосипедист; велосипедистка",
+      "pos": "noun"
+    },
+    {
+      "id": "cycling26-helmet",
+      "text": "helmet",
+      "ru": "шлем",
+      "pos": "noun"
+    },
+    {
+      "id": "cycling26-handlebars",
+      "text": "handlebars",
+      "ru": "руль велосипеда",
+      "pos": "noun"
+    },
+    {
+      "id": "cycling26-spoke",
+      "text": "spoke",
+      "ru": "спица колеса",
+      "pos": "noun"
+    },
+    {
+      "id": "cycling26-bell",
+      "text": "bell",
+      "ru": "велосипедный звонок",
+      "pos": "noun"
+    },
+    {
+      "id": "cycling26-gear",
+      "text": "gear",
+      "ru": "передача (механизма)",
+      "pos": "noun"
+    },
+    {
+      "id": "cycling26-kickstand",
+      "text": "kickstand",
+      "ru": "откидная подножка велосипеда",
+      "pos": "noun"
+    },
+    {
+      "id": "cycling26-steer",
+      "text": "steer",
+      "ru": "управлять направлением движения",
+      "pos": "verb"
+    },
+    {
+      "id": "cycling26-overtake",
+      "text": "overtake",
+      "ru": "обгонять",
+      "pos": "verb"
+    },
+    {
+      "id": "cycling26-uphill",
+      "text": "uphill",
+      "ru": "в гору; вверх по склону",
+      "pos": "adverb"
+    },
+    {
+      "id": "cycling26-downhill",
+      "text": "downhill",
+      "ru": "под гору; вниз по склону",
+      "pos": "adverb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "cycling-bicycle",
+      "level": "B1",
+      "title": "Велосипед: устройство и поездка",
+      "modules": [
+        {
+          "id": "cycling-parts-movement",
+          "title": "Назвать детали и описать поездку",
+          "bookChapters": [
+            23,
+            24
+          ],
+          "puzzles": [
+            {
+              "id": "cycling-parts",
+              "title": "Велосипед и его детали",
+              "words": [
+                {
+                  "id": "cycling-parts-bicycle",
+                  "sense": "cycling26-bicycle"
+                },
+                {
+                  "id": "cycling-parts-cyclist",
+                  "sense": "cycling26-cyclist"
+                },
+                {
+                  "id": "cycling-parts-helmet",
+                  "sense": "cycling26-helmet"
+                },
+                {
+                  "id": "cycling-parts-handlebars",
+                  "sense": "cycling26-handlebars"
+                },
+                {
+                  "id": "cycling-parts-spoke",
+                  "sense": "cycling26-spoke"
+                },
+                {
+                  "id": "cycling-parts-bell",
+                  "sense": "cycling26-bell"
+                }
+              ]
+            },
+            {
+              "id": "cycling-movement",
+              "title": "Направление, передача и движение",
+              "words": [
+                {
+                  "id": "cycling-movement-gear",
+                  "sense": "cycling26-gear"
+                },
+                {
+                  "id": "cycling-movement-kickstand",
+                  "sense": "cycling26-kickstand"
+                },
+                {
+                  "id": "cycling-movement-steer",
+                  "sense": "cycling26-steer"
+                },
+                {
+                  "id": "cycling-movement-overtake",
+                  "sense": "cycling26-overtake"
+                },
+                {
+                  "id": "cycling-movement-uphill",
+                  "sense": "cycling26-uphill"
+                },
+                {
+                  "id": "cycling-movement-downhill",
+                  "sense": "cycling26-downhill"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
