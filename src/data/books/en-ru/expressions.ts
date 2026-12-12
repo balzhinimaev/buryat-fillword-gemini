@@ -24,6 +24,7 @@ import { cyclingTopics } from './cyclingExpressions';
 import { theatreTopics } from './theatreExpressions';
 import { geologyTopics } from './geologyExpressions';
 import { sewingTopics } from './sewingExpressions';
+import { mathsTopics } from './mathsExpressions';
 import type { BookChapter, BookQuestion, BookReference } from '../../../learning/book/model';
 
 export interface Expression {
@@ -1194,6 +1195,7 @@ export const expressionTopics: ExpressionTopic[] = [
   ...theatreTopics,
   ...geologyTopics,
   ...sewingTopics,
+  ...mathsTopics,
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
 export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({

@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "maths26-triangle",
+      "text": "triangle",
+      "ru": "треугольник",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-square",
+      "text": "square",
+      "ru": "квадрат",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-circle",
+      "text": "circle",
+      "ru": "круг; окружность",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-rectangle",
+      "text": "rectangle",
+      "ru": "прямоугольник",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-radius",
+      "text": "radius",
+      "ru": "радиус",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-diameter",
+      "text": "diameter",
+      "ru": "диаметр",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-fraction",
+      "text": "fraction",
+      "ru": "обыкновенная дробь",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-numerator",
+      "text": "numerator",
+      "ru": "числитель",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-denominator",
+      "text": "denominator",
+      "ru": "знаменатель",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-quotient",
+      "text": "quotient",
+      "ru": "частное; результат деления",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-equation",
+      "text": "equation",
+      "ru": "уравнение; математическое равенство",
+      "pos": "noun"
+    },
+    {
+      "id": "maths26-decimal",
+      "text": "decimal",
+      "ru": "десятичная дробь",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "maths-geometry",
+      "level": "B1",
+      "title": "Математика и геометрия",
+      "modules": [
+        {
+          "id": "maths-shapes-numbers",
+          "title": "Объясняем фигуры, дроби и расчёты",
+          "bookChapters": [
+            24
+          ],
+          "puzzles": [
+            {
+              "id": "maths-shapes",
+              "title": "Фигуры и размеры",
+              "words": [
+                {
+                  "id": "maths-shapes-triangle",
+                  "sense": "maths26-triangle"
+                },
+                {
+                  "id": "maths-shapes-square",
+                  "sense": "maths26-square"
+                },
+                {
+                  "id": "maths-shapes-circle",
+                  "sense": "maths26-circle"
+                },
+                {
+                  "id": "maths-shapes-rectangle",
+                  "sense": "maths26-rectangle"
+                },
+                {
+                  "id": "maths-shapes-radius",
+                  "sense": "maths26-radius"
+                },
+                {
+                  "id": "maths-shapes-diameter",
+                  "sense": "maths26-diameter"
+                }
+              ]
+            },
+            {
+              "id": "maths-numbers",
+              "title": "Дроби и вычисления",
+              "words": [
+                {
+                  "id": "maths-numbers-fraction",
+                  "sense": "maths26-fraction"
+                },
+                {
+                  "id": "maths-numbers-numerator",
+                  "sense": "maths26-numerator"
+                },
+                {
+                  "id": "maths-numbers-denominator",
+                  "sense": "maths26-denominator"
+                },
+                {
+                  "id": "maths-numbers-quotient",
+                  "sense": "maths26-quotient"
+                },
+                {
+                  "id": "maths-numbers-equation",
+                  "sense": "maths26-equation"
+                },
+                {
+                  "id": "maths-numbers-decimal",
+                  "sense": "maths26-decimal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
