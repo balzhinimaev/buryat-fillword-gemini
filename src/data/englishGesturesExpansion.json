@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "gestures26-nod",
+      "text": "nod",
+      "ru": "кивать",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-shrug",
+      "text": "shrug",
+      "ru": "пожимать плечами",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-wink",
+      "text": "wink",
+      "ru": "подмигивать",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-blink",
+      "text": "blink",
+      "ru": "моргать",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-frown",
+      "text": "frown",
+      "ru": "хмуриться; сдвигать брови",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-grin",
+      "text": "grin",
+      "ru": "широко улыбаться",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-gaze",
+      "text": "gaze",
+      "ru": "долго смотреть; вглядываться",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-glance",
+      "text": "glance",
+      "ru": "бросать быстрый взгляд",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-stare",
+      "text": "stare",
+      "ru": "пристально смотреть; уставиться",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-squint",
+      "text": "squint",
+      "ru": "щуриться",
+      "pos": "verb"
+    },
+    {
+      "id": "gestures26-gesture",
+      "text": "gesture",
+      "ru": "жест; выразительное движение",
+      "pos": "noun"
+    },
+    {
+      "id": "gestures26-wave",
+      "text": "wave",
+      "ru": "махать рукой (в знак приветствия или прощания)",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "gestures-body-language",
+      "level": "B1",
+      "title": "Жесты, мимика и взгляд",
+      "modules": [
+        {
+          "id": "gestures-communication",
+          "title": "Описываем движения и понимаем выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "gestures-face",
+              "title": "Мимика и движения головы",
+              "words": [
+                {
+                  "id": "gestures-face-nod",
+                  "sense": "gestures26-nod"
+                },
+                {
+                  "id": "gestures-face-shrug",
+                  "sense": "gestures26-shrug"
+                },
+                {
+                  "id": "gestures-face-wink",
+                  "sense": "gestures26-wink"
+                },
+                {
+                  "id": "gestures-face-blink",
+                  "sense": "gestures26-blink"
+                },
+                {
+                  "id": "gestures-face-frown",
+                  "sense": "gestures26-frown"
+                },
+                {
+                  "id": "gestures-face-grin",
+                  "sense": "gestures26-grin"
+                }
+              ]
+            },
+            {
+              "id": "gestures-look",
+              "title": "Взгляд и жесты",
+              "words": [
+                {
+                  "id": "gestures-look-gaze",
+                  "sense": "gestures26-gaze"
+                },
+                {
+                  "id": "gestures-look-glance",
+                  "sense": "gestures26-glance"
+                },
+                {
+                  "id": "gestures-look-stare",
+                  "sense": "gestures26-stare"
+                },
+                {
+                  "id": "gestures-look-squint",
+                  "sense": "gestures26-squint"
+                },
+                {
+                  "id": "gestures-look-gesture",
+                  "sense": "gestures26-gesture"
+                },
+                {
+                  "id": "gestures-look-wave",
+                  "sense": "gestures26-wave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
