@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "matter26-solid",
+      "text": "solid",
+      "ru": "твёрдое вещество",
+      "pos": "noun"
+    },
+    {
+      "id": "matter26-liquid",
+      "text": "liquid",
+      "ru": "жидкость",
+      "pos": "noun"
+    },
+    {
+      "id": "matter26-gas",
+      "text": "gas",
+      "ru": "газ",
+      "pos": "noun"
+    },
+    {
+      "id": "matter26-melt",
+      "text": "melt",
+      "ru": "таять; плавиться",
+      "pos": "verb"
+    },
+    {
+      "id": "matter26-dissolve",
+      "text": "dissolve",
+      "ru": "растворять; растворяться",
+      "pos": "verb"
+    },
+    {
+      "id": "matter26-mixture",
+      "text": "mixture",
+      "ru": "смесь",
+      "pos": "noun"
+    },
+    {
+      "id": "matter26-evaporate",
+      "text": "evaporate",
+      "ru": "испаряться",
+      "pos": "verb"
+    },
+    {
+      "id": "matter26-condense",
+      "text": "condense",
+      "ru": "конденсироваться",
+      "pos": "verb"
+    },
+    {
+      "id": "matter26-vapour",
+      "text": "vapour",
+      "ru": "пар",
+      "pos": "noun"
+    },
+    {
+      "id": "matter26-droplet",
+      "text": "droplet",
+      "ru": "капелька",
+      "pos": "noun"
+    },
+    {
+      "id": "matter26-crystal",
+      "text": "crystal",
+      "ru": "кристалл",
+      "pos": "noun"
+    },
+    {
+      "id": "matter26-particle",
+      "text": "particle",
+      "ru": "частица",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "matter-changes",
+      "level": "B1",
+      "title": "Вещества и их превращения",
+      "modules": [
+        {
+          "id": "matter-everyday",
+          "title": "Описываем вещества и изменения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "matter-states",
+              "title": "Твёрдое, жидкое и газообразное",
+              "words": [
+                {
+                  "id": "matter-states-solid",
+                  "sense": "matter26-solid"
+                },
+                {
+                  "id": "matter-states-liquid",
+                  "sense": "matter26-liquid"
+                },
+                {
+                  "id": "matter-states-gas",
+                  "sense": "matter26-gas"
+                },
+                {
+                  "id": "matter-states-melt",
+                  "sense": "matter26-melt"
+                },
+                {
+                  "id": "matter-states-dissolve",
+                  "sense": "matter26-dissolve"
+                },
+                {
+                  "id": "matter-states-mixture",
+                  "sense": "matter26-mixture"
+                }
+              ]
+            },
+            {
+              "id": "matter-changes",
+              "title": "Пар, капли и частицы",
+              "words": [
+                {
+                  "id": "matter-changes-evaporate",
+                  "sense": "matter26-evaporate"
+                },
+                {
+                  "id": "matter-changes-condense",
+                  "sense": "matter26-condense"
+                },
+                {
+                  "id": "matter-changes-vapour",
+                  "sense": "matter26-vapour"
+                },
+                {
+                  "id": "matter-changes-droplet",
+                  "sense": "matter26-droplet"
+                },
+                {
+                  "id": "matter-changes-crystal",
+                  "sense": "matter26-crystal"
+                },
+                {
+                  "id": "matter-changes-particle",
+                  "sense": "matter26-particle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
