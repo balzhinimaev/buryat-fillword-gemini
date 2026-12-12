@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "birds26-sparrow",
+      "text": "sparrow",
+      "ru": "воробей",
+      "pos": "noun"
+    },
+    {
+      "id": "birds26-owl",
+      "text": "owl",
+      "ru": "сова",
+      "pos": "noun"
+    },
+    {
+      "id": "birds26-eagle",
+      "text": "eagle",
+      "ru": "орёл",
+      "pos": "noun"
+    },
+    {
+      "id": "birds26-feather",
+      "text": "feather",
+      "ru": "перо птицы",
+      "pos": "noun"
+    },
+    {
+      "id": "birds26-beak",
+      "text": "beak",
+      "ru": "клюв",
+      "pos": "noun"
+    },
+    {
+      "id": "birds26-wing",
+      "text": "wing",
+      "ru": "крыло",
+      "pos": "noun"
+    },
+    {
+      "id": "birds26-nest",
+      "text": "nest",
+      "ru": "гнездо",
+      "pos": "noun"
+    },
+    {
+      "id": "birds26-flock",
+      "text": "flock",
+      "ru": "стая птиц",
+      "pos": "noun"
+    },
+    {
+      "id": "birds26-perch",
+      "text": "perch",
+      "ru": "сидеть на ветке; усаживаться на возвышении",
+      "pos": "verb"
+    },
+    {
+      "id": "birds26-hatch",
+      "text": "hatch",
+      "ru": "вылупляться",
+      "pos": "verb"
+    },
+    {
+      "id": "birds26-migrate",
+      "text": "migrate",
+      "ru": "мигрировать; совершать сезонные перелёты",
+      "pos": "verb"
+    },
+    {
+      "id": "birds26-chirp",
+      "text": "chirp",
+      "ru": "щебетать; чирикать",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "birds-watching",
+      "level": "B1",
+      "title": "Птицы и наблюдение за ними",
+      "modules": [
+        {
+          "id": "birds-everyday",
+          "title": "Замечаем птиц и описываем поведение",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "birds-features",
+              "title": "Птицы, перья и крылья",
+              "words": [
+                {
+                  "id": "birds-features-sparrow",
+                  "sense": "birds26-sparrow"
+                },
+                {
+                  "id": "birds-features-owl",
+                  "sense": "birds26-owl"
+                },
+                {
+                  "id": "birds-features-eagle",
+                  "sense": "birds26-eagle"
+                },
+                {
+                  "id": "birds-features-feather",
+                  "sense": "birds26-feather"
+                },
+                {
+                  "id": "birds-features-beak",
+                  "sense": "birds26-beak"
+                },
+                {
+                  "id": "birds-features-wing",
+                  "sense": "birds26-wing"
+                }
+              ]
+            },
+            {
+              "id": "birds-behaviour",
+              "title": "Гнёзда, стаи и перелёты",
+              "words": [
+                {
+                  "id": "birds-behaviour-nest",
+                  "sense": "birds26-nest"
+                },
+                {
+                  "id": "birds-behaviour-flock",
+                  "sense": "birds26-flock"
+                },
+                {
+                  "id": "birds-behaviour-perch",
+                  "sense": "birds26-perch"
+                },
+                {
+                  "id": "birds-behaviour-hatch",
+                  "sense": "birds26-hatch"
+                },
+                {
+                  "id": "birds-behaviour-migrate",
+                  "sense": "birds26-migrate"
+                },
+                {
+                  "id": "birds-behaviour-chirp",
+                  "sense": "birds26-chirp"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
