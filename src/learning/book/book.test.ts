@@ -10,9 +10,9 @@ beforeEach(() => localStorage.clear());
 describe('authored English book', () => {
   it('has complete, uniquely addressable chapters, sections and reference tables', () => {
     expect(book.chapters).toHaveLength(28);
-    expect(book.chapters.flatMap(ch => ch.sections)).toHaveLength(242);
+    expect(book.chapters.flatMap(ch => ch.sections)).toHaveLength(244);
     expect(book.chapters.flatMap(ch => ch.questions)).toHaveLength(140);
-    expect(book.references).toHaveLength(70);
+    expect(book.references).toHaveLength(71);
     const ids = book.chapters.flatMap(ch => [ch.id, ...ch.sections.map(s => s.id), ...ch.questions.map(q => q.id)]);
     expect(new Set(ids).size).toBe(ids.length);
     for (const ch of book.chapters) {

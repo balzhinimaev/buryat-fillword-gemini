@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "hiking26-trail",
+      "text": "trail",
+      "ru": "тропа; пеший маршрут",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-footpath",
+      "text": "footpath",
+      "ru": "пешеходная дорожка; тропинка",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-ridge",
+      "text": "ridge",
+      "ru": "горный хребет; гребень",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-summit",
+      "text": "summit",
+      "ru": "вершина горы",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-ascent",
+      "text": "ascent",
+      "ru": "подъём; восхождение",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-descent",
+      "text": "descent",
+      "ru": "спуск",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-compass",
+      "text": "compass",
+      "ru": "компас",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-rucksack",
+      "text": "rucksack",
+      "ru": "рюкзак",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-headlamp",
+      "text": "headlamp",
+      "ru": "налобный фонарь",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-waterproof",
+      "text": "waterproof",
+      "ru": "водонепроницаемый",
+      "pos": "adjective"
+    },
+    {
+      "id": "hiking26-blister",
+      "text": "blister",
+      "ru": "волдырь; водяная мозоль",
+      "pos": "noun"
+    },
+    {
+      "id": "hiking26-campsite",
+      "text": "campsite",
+      "ru": "место для палаток; кемпинг",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "hiking-navigation",
+      "level": "B1",
+      "title": "Поход и ориентирование",
+      "modules": [
+        {
+          "id": "hiking-route-talk",
+          "title": "Снаряжение, маршрут и смена планов",
+          "bookChapters": [
+            16,
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "hiking-route",
+              "title": "Описать тропу, подъём и спуск",
+              "words": [
+                {
+                  "id": "hiking-route-trail",
+                  "sense": "hiking26-trail"
+                },
+                {
+                  "id": "hiking-route-footpath",
+                  "sense": "hiking26-footpath"
+                },
+                {
+                  "id": "hiking-route-ridge",
+                  "sense": "hiking26-ridge"
+                },
+                {
+                  "id": "hiking-route-summit",
+                  "sense": "hiking26-summit"
+                },
+                {
+                  "id": "hiking-route-ascent",
+                  "sense": "hiking26-ascent"
+                },
+                {
+                  "id": "hiking-route-descent",
+                  "sense": "hiking26-descent"
+                }
+              ]
+            },
+            {
+              "id": "hiking-equipment",
+              "title": "Снаряжение и ночёвка",
+              "words": [
+                {
+                  "id": "hiking-equipment-compass",
+                  "sense": "hiking26-compass"
+                },
+                {
+                  "id": "hiking-equipment-rucksack",
+                  "sense": "hiking26-rucksack"
+                },
+                {
+                  "id": "hiking-equipment-headlamp",
+                  "sense": "hiking26-headlamp"
+                },
+                {
+                  "id": "hiking-equipment-waterproof",
+                  "sense": "hiking26-waterproof"
+                },
+                {
+                  "id": "hiking-equipment-blister",
+                  "sense": "hiking26-blister"
+                },
+                {
+                  "id": "hiking-equipment-campsite",
+                  "sense": "hiking26-campsite"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
