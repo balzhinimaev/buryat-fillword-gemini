@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "texture26-texture",
+      "text": "texture",
+      "ru": "текстура; фактура поверхности",
+      "pos": "noun"
+    },
+    {
+      "id": "texture26-rough",
+      "text": "rough",
+      "ru": "шероховатый",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-smooth",
+      "text": "smooth",
+      "ru": "гладкий",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-sticky",
+      "text": "sticky",
+      "ru": "липкий",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-bumpy",
+      "text": "bumpy",
+      "ru": "неровный; покрытый бугорками",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-gritty",
+      "text": "gritty",
+      "ru": "зернистый; с ощутимыми крупинками",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-silky",
+      "text": "silky",
+      "ru": "шелковистый",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-coarse",
+      "text": "coarse",
+      "ru": "грубый на ощупь; грубый по фактуре",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-stiff",
+      "text": "stiff",
+      "ru": "жёсткий; плохо гнущийся",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-brittle",
+      "text": "brittle",
+      "ru": "хрупкий; легко ломающийся",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-fluffy",
+      "text": "fluffy",
+      "ru": "пушистый",
+      "pos": "adjective"
+    },
+    {
+      "id": "texture26-velvety",
+      "text": "velvety",
+      "ru": "бархатистый",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "texture-surfaces",
+      "level": "B1",
+      "title": "Поверхности и текстуры",
+      "modules": [
+        {
+          "id": "texture-description",
+          "title": "Описываем фактуру и свойства",
+          "bookChapters": [
+            10
+          ],
+          "puzzles": [
+            {
+              "id": "texture-surface",
+              "title": "Поверхность на ощупь",
+              "words": [
+                {
+                  "id": "texture-surface-texture",
+                  "sense": "texture26-texture"
+                },
+                {
+                  "id": "texture-surface-rough",
+                  "sense": "texture26-rough"
+                },
+                {
+                  "id": "texture-surface-smooth",
+                  "sense": "texture26-smooth"
+                },
+                {
+                  "id": "texture-surface-sticky",
+                  "sense": "texture26-sticky"
+                },
+                {
+                  "id": "texture-surface-bumpy",
+                  "sense": "texture26-bumpy"
+                },
+                {
+                  "id": "texture-surface-gritty",
+                  "sense": "texture26-gritty"
+                }
+              ]
+            },
+            {
+              "id": "texture-material",
+              "title": "Свойства материалов",
+              "words": [
+                {
+                  "id": "texture-material-silky",
+                  "sense": "texture26-silky"
+                },
+                {
+                  "id": "texture-material-coarse",
+                  "sense": "texture26-coarse"
+                },
+                {
+                  "id": "texture-material-stiff",
+                  "sense": "texture26-stiff"
+                },
+                {
+                  "id": "texture-material-brittle",
+                  "sense": "texture26-brittle"
+                },
+                {
+                  "id": "texture-material-fluffy",
+                  "sense": "texture26-fluffy"
+                },
+                {
+                  "id": "texture-material-velvety",
+                  "sense": "texture26-velvety"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
