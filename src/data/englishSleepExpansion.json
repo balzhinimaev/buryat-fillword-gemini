@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "sleep26-bedtime",
+      "text": "bedtime",
+      "ru": "время ложиться спать",
+      "pos": "noun"
+    },
+    {
+      "id": "sleep26-mattress",
+      "text": "mattress",
+      "ru": "матрас",
+      "pos": "noun"
+    },
+    {
+      "id": "sleep26-duvet",
+      "text": "duvet",
+      "ru": "пуховое или синтетическое одеяло",
+      "pos": "noun"
+    },
+    {
+      "id": "sleep26-alarm",
+      "text": "alarm",
+      "ru": "будильник; сигнал будильника",
+      "pos": "noun"
+    },
+    {
+      "id": "sleep26-nap",
+      "text": "nap",
+      "ru": "короткий сон; дремота",
+      "pos": "noun"
+    },
+    {
+      "id": "sleep26-sleepy",
+      "text": "sleepy",
+      "ru": "сонный; хотящий спать",
+      "pos": "adjective"
+    },
+    {
+      "id": "sleep26-dream",
+      "text": "dream",
+      "ru": "сон; сновидение",
+      "pos": "noun"
+    },
+    {
+      "id": "sleep26-nightmare",
+      "text": "nightmare",
+      "ru": "кошмарный сон",
+      "pos": "noun"
+    },
+    {
+      "id": "sleep26-yawn",
+      "text": "yawn",
+      "ru": "зевать",
+      "pos": "verb"
+    },
+    {
+      "id": "sleep26-snore",
+      "text": "snore",
+      "ru": "храпеть",
+      "pos": "verb"
+    },
+    {
+      "id": "sleep26-oversleep",
+      "text": "oversleep",
+      "ru": "проспать; проснуться позже намеченного",
+      "pos": "verb"
+    },
+    {
+      "id": "sleep26-awake",
+      "text": "awake",
+      "ru": "не спящий; бодрствующий",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "sleep-routine",
+      "level": "A2",
+      "title": "Сон и вечерние привычки",
+      "modules": [
+        {
+          "id": "sleep-evening-morning",
+          "title": "Рассказать о сне и утренних планах",
+          "bookChapters": [
+            9,
+            23,
+            26
+          ],
+          "puzzles": [
+            {
+              "id": "sleep-evening",
+              "title": "Вечер, спальня и отдых",
+              "words": [
+                {
+                  "id": "sleep-evening-bedtime",
+                  "sense": "sleep26-bedtime"
+                },
+                {
+                  "id": "sleep-evening-mattress",
+                  "sense": "sleep26-mattress"
+                },
+                {
+                  "id": "sleep-evening-duvet",
+                  "sense": "sleep26-duvet"
+                },
+                {
+                  "id": "sleep-evening-alarm",
+                  "sense": "sleep26-alarm"
+                },
+                {
+                  "id": "sleep-evening-nap",
+                  "sense": "sleep26-nap"
+                },
+                {
+                  "id": "sleep-evening-sleepy",
+                  "sense": "sleep26-sleepy"
+                }
+              ]
+            },
+            {
+              "id": "sleep-night-morning",
+              "title": "Ночь и пробуждение",
+              "words": [
+                {
+                  "id": "sleep-night-morning-dream",
+                  "sense": "sleep26-dream"
+                },
+                {
+                  "id": "sleep-night-morning-nightmare",
+                  "sense": "sleep26-nightmare"
+                },
+                {
+                  "id": "sleep-night-morning-yawn",
+                  "sense": "sleep26-yawn"
+                },
+                {
+                  "id": "sleep-night-morning-snore",
+                  "sense": "sleep26-snore"
+                },
+                {
+                  "id": "sleep-night-morning-oversleep",
+                  "sense": "sleep26-oversleep"
+                },
+                {
+                  "id": "sleep-night-morning-awake",
+                  "sense": "sleep26-awake"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
