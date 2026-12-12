@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "geology26-volcano",
+      "text": "volcano",
+      "ru": "вулкан",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-lava",
+      "text": "lava",
+      "ru": "лава",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-crater",
+      "text": "crater",
+      "ru": "кратер",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-eruption",
+      "text": "eruption",
+      "ru": "извержение",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-earthquake",
+      "text": "earthquake",
+      "ru": "землетрясение",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-tremor",
+      "text": "tremor",
+      "ru": "слабое сотрясение; подземный толчок",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-fossil",
+      "text": "fossil",
+      "ru": "окаменелость; ископаемый след организма",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-mineral",
+      "text": "mineral",
+      "ru": "минерал",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-granite",
+      "text": "granite",
+      "ru": "гранит",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-limestone",
+      "text": "limestone",
+      "ru": "известняк",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-erosion",
+      "text": "erosion",
+      "ru": "эрозия; размывание и разрушение породы",
+      "pos": "noun"
+    },
+    {
+      "id": "geology26-sediment",
+      "text": "sediment",
+      "ru": "осадок; осадочные отложения",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "geology-earth",
+      "level": "B1",
+      "title": "Геология: вулканы и горные породы",
+      "modules": [
+        {
+          "id": "geology-processes-materials",
+          "title": "Как описывать Землю и её породы",
+          "bookChapters": [
+            24
+          ],
+          "puzzles": [
+            {
+              "id": "geology-volcanoes",
+              "title": "Вулканы и подземные толчки",
+              "words": [
+                {
+                  "id": "geology-volcanoes-volcano",
+                  "sense": "geology26-volcano"
+                },
+                {
+                  "id": "geology-volcanoes-lava",
+                  "sense": "geology26-lava"
+                },
+                {
+                  "id": "geology-volcanoes-crater",
+                  "sense": "geology26-crater"
+                },
+                {
+                  "id": "geology-volcanoes-eruption",
+                  "sense": "geology26-eruption"
+                },
+                {
+                  "id": "geology-volcanoes-earthquake",
+                  "sense": "geology26-earthquake"
+                },
+                {
+                  "id": "geology-volcanoes-tremor",
+                  "sense": "geology26-tremor"
+                }
+              ]
+            },
+            {
+              "id": "geology-rocks",
+              "title": "Породы, минералы и отложения",
+              "words": [
+                {
+                  "id": "geology-rocks-fossil",
+                  "sense": "geology26-fossil"
+                },
+                {
+                  "id": "geology-rocks-mineral",
+                  "sense": "geology26-mineral"
+                },
+                {
+                  "id": "geology-rocks-granite",
+                  "sense": "geology26-granite"
+                },
+                {
+                  "id": "geology-rocks-limestone",
+                  "sense": "geology26-limestone"
+                },
+                {
+                  "id": "geology-rocks-erosion",
+                  "sense": "geology26-erosion"
+                },
+                {
+                  "id": "geology-rocks-sediment",
+                  "sense": "geology26-sediment"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
