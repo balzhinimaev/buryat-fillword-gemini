@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "sewing26-thimble",
+      "text": "thimble",
+      "ru": "напёрсток",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-bobbin",
+      "text": "bobbin",
+      "ru": "шпулька",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-spool",
+      "text": "spool",
+      "ru": "катушка (для ниток)",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-pin",
+      "text": "pin",
+      "ru": "булавка",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-scissors",
+      "text": "scissors",
+      "ru": "ножницы",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-button",
+      "text": "button",
+      "ru": "пуговица",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-sew",
+      "text": "sew",
+      "ru": "шить",
+      "pos": "verb"
+    },
+    {
+      "id": "sewing26-tailor",
+      "text": "tailor",
+      "ru": "портной",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-ribbon",
+      "text": "ribbon",
+      "ru": "лента; тесьма для украшения",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-embroidery",
+      "text": "embroidery",
+      "ru": "вышивка; вышивание",
+      "pos": "noun"
+    },
+    {
+      "id": "sewing26-knit",
+      "text": "knit",
+      "ru": "вязать (спицами)",
+      "pos": "verb"
+    },
+    {
+      "id": "sewing26-pattern",
+      "text": "pattern",
+      "ru": "выкройка",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "sewing-alterations",
+      "level": "B1",
+      "title": "Шитьё и ремонт одежды",
+      "modules": [
+        {
+          "id": "sewing-tools-alterations",
+          "title": "В мастерской: инструменты, посадка и ремонт",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "sewing-tools",
+              "title": "Инструменты и фурнитура",
+              "words": [
+                {
+                  "id": "sewing-tools-thimble",
+                  "sense": "sewing26-thimble"
+                },
+                {
+                  "id": "sewing-tools-bobbin",
+                  "sense": "sewing26-bobbin"
+                },
+                {
+                  "id": "sewing-tools-spool",
+                  "sense": "sewing26-spool"
+                },
+                {
+                  "id": "sewing-tools-pin",
+                  "sense": "sewing26-pin"
+                },
+                {
+                  "id": "sewing-tools-scissors",
+                  "sense": "sewing26-scissors"
+                },
+                {
+                  "id": "sewing-tools-button",
+                  "sense": "sewing26-button"
+                }
+              ]
+            },
+            {
+              "id": "sewing-craft",
+              "title": "Шитьё, вязание и украшение",
+              "words": [
+                {
+                  "id": "sewing-craft-sew",
+                  "sense": "sewing26-sew"
+                },
+                {
+                  "id": "sewing-craft-tailor",
+                  "sense": "sewing26-tailor"
+                },
+                {
+                  "id": "sewing-craft-ribbon",
+                  "sense": "sewing26-ribbon"
+                },
+                {
+                  "id": "sewing-craft-embroidery",
+                  "sense": "sewing26-embroidery"
+                },
+                {
+                  "id": "sewing-craft-knit",
+                  "sense": "sewing26-knit"
+                },
+                {
+                  "id": "sewing-craft-pattern",
+                  "sense": "sewing26-pattern"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
