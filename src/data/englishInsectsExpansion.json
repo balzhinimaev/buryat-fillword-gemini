@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "insects26-ant",
+      "text": "ant",
+      "ru": "муравей",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-bee",
+      "text": "bee",
+      "ru": "пчела",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-wasp",
+      "text": "wasp",
+      "ru": "оса",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-beetle",
+      "text": "beetle",
+      "ru": "жук",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-butterfly",
+      "text": "butterfly",
+      "ru": "бабочка",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-moth",
+      "text": "moth",
+      "ru": "мотылёк; ночная бабочка",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-mosquito",
+      "text": "mosquito",
+      "ru": "комар",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-dragonfly",
+      "text": "dragonfly",
+      "ru": "стрекоза",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-caterpillar",
+      "text": "caterpillar",
+      "ru": "гусеница",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-hive",
+      "text": "hive",
+      "ru": "улей",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-swarm",
+      "text": "swarm",
+      "ru": "рой насекомых",
+      "pos": "noun"
+    },
+    {
+      "id": "insects26-sting",
+      "text": "sting",
+      "ru": "жалить",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "insects-observation",
+      "level": "B1",
+      "title": "Насекомые и наблюдение за ними",
+      "modules": [
+        {
+          "id": "insects-everyday",
+          "title": "Называем насекомых и понимаем образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "insects-recognise",
+              "title": "Муравьи, пчёлы и бабочки",
+              "words": [
+                {
+                  "id": "insects-recognise-ant",
+                  "sense": "insects26-ant"
+                },
+                {
+                  "id": "insects-recognise-bee",
+                  "sense": "insects26-bee"
+                },
+                {
+                  "id": "insects-recognise-wasp",
+                  "sense": "insects26-wasp"
+                },
+                {
+                  "id": "insects-recognise-beetle",
+                  "sense": "insects26-beetle"
+                },
+                {
+                  "id": "insects-recognise-butterfly",
+                  "sense": "insects26-butterfly"
+                },
+                {
+                  "id": "insects-recognise-moth",
+                  "sense": "insects26-moth"
+                }
+              ]
+            },
+            {
+              "id": "insects-life",
+              "title": "Гусеницы, ульи и рои",
+              "words": [
+                {
+                  "id": "insects-life-mosquito",
+                  "sense": "insects26-mosquito"
+                },
+                {
+                  "id": "insects-life-dragonfly",
+                  "sense": "insects26-dragonfly"
+                },
+                {
+                  "id": "insects-life-caterpillar",
+                  "sense": "insects26-caterpillar"
+                },
+                {
+                  "id": "insects-life-hive",
+                  "sense": "insects26-hive"
+                },
+                {
+                  "id": "insects-life-swarm",
+                  "sense": "insects26-swarm"
+                },
+                {
+                  "id": "insects-life-sting",
+                  "sense": "insects26-sting"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
