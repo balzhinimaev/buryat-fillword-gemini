@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "research26-research",
+      "text": "research",
+      "ru": "исследование; исследовательская работа",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-experiment",
+      "text": "experiment",
+      "ru": "эксперимент",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-laboratory",
+      "text": "laboratory",
+      "ru": "лаборатория",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-microscope",
+      "text": "microscope",
+      "ru": "микроскоп",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-method",
+      "text": "method",
+      "ru": "метод",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-measure",
+      "text": "measure",
+      "ru": "измерять",
+      "pos": "verb"
+    },
+    {
+      "id": "research26-observation",
+      "text": "observation",
+      "ru": "наблюдение",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-finding",
+      "text": "finding",
+      "ru": "результат исследования; выявленный факт",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-discovery",
+      "text": "discovery",
+      "ru": "открытие",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-conclusion",
+      "text": "conclusion",
+      "ru": "вывод",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-theory",
+      "text": "theory",
+      "ru": "теория",
+      "pos": "noun"
+    },
+    {
+      "id": "research26-analyse",
+      "text": "analyse",
+      "ru": "анализировать",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "research-discovery",
+      "level": "B1",
+      "title": "Исследования и открытия",
+      "modules": [
+        {
+          "id": "research-methods-findings",
+          "title": "Проверить идею и обсудить результат",
+          "bookChapters": [
+            18,
+            24,
+            26
+          ],
+          "puzzles": [
+            {
+              "id": "research-methods",
+              "title": "Исследование: инструменты и методы",
+              "words": [
+                {
+                  "id": "research-methods-research",
+                  "sense": "research26-research"
+                },
+                {
+                  "id": "research-methods-experiment",
+                  "sense": "research26-experiment"
+                },
+                {
+                  "id": "research-methods-laboratory",
+                  "sense": "research26-laboratory"
+                },
+                {
+                  "id": "research-methods-microscope",
+                  "sense": "research26-microscope"
+                },
+                {
+                  "id": "research-methods-method",
+                  "sense": "research26-method"
+                },
+                {
+                  "id": "research-methods-measure",
+                  "sense": "research26-measure"
+                }
+              ]
+            },
+            {
+              "id": "research-findings",
+              "title": "Наблюдения, открытия и выводы",
+              "words": [
+                {
+                  "id": "research-findings-observation",
+                  "sense": "research26-observation"
+                },
+                {
+                  "id": "research-findings-finding",
+                  "sense": "research26-finding"
+                },
+                {
+                  "id": "research-findings-discovery",
+                  "sense": "research26-discovery"
+                },
+                {
+                  "id": "research-findings-conclusion",
+                  "sense": "research26-conclusion"
+                },
+                {
+                  "id": "research-findings-theory",
+                  "sense": "research26-theory"
+                },
+                {
+                  "id": "research-findings-analyse",
+                  "sense": "research26-analyse"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
