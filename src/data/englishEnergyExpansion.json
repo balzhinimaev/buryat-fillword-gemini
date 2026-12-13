@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "energy26-plug",
+      "text": "plug",
+      "ru": "электрическая вилка",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-fuse",
+      "text": "fuse",
+      "ru": "электрический предохранитель",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-circuit",
+      "text": "circuit",
+      "ru": "электрическая цепь",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-wire",
+      "text": "wire",
+      "ru": "электрический провод",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-current",
+      "text": "current",
+      "ru": "электрический ток",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-voltage",
+      "text": "voltage",
+      "ru": "электрическое напряжение",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-electricity",
+      "text": "electricity",
+      "ru": "электричество",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-electric",
+      "text": "electric",
+      "ru": "работающий от электричества; электрический",
+      "pos": "adjective"
+    },
+    {
+      "id": "energy26-solar",
+      "text": "solar",
+      "ru": "солнечный; использующий энергию солнца",
+      "pos": "adjective"
+    },
+    {
+      "id": "energy26-turbine",
+      "text": "turbine",
+      "ru": "турбина",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-generator",
+      "text": "generator",
+      "ru": "электрогенератор",
+      "pos": "noun"
+    },
+    {
+      "id": "energy26-watt",
+      "text": "watt",
+      "ru": "ватт (единица мощности)",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "electricity-energy",
+      "level": "B1",
+      "title": "Электричество и энергия",
+      "modules": [
+        {
+          "id": "energy-everyday",
+          "title": "Устройства, энергия и образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "energy-circuit",
+              "title": "Цепь, провод и электрические величины",
+              "words": [
+                {
+                  "id": "energy-circuit-plug",
+                  "sense": "energy26-plug"
+                },
+                {
+                  "id": "energy-circuit-fuse",
+                  "sense": "energy26-fuse"
+                },
+                {
+                  "id": "energy-circuit-circuit",
+                  "sense": "energy26-circuit"
+                },
+                {
+                  "id": "energy-circuit-wire",
+                  "sense": "energy26-wire"
+                },
+                {
+                  "id": "energy-circuit-current",
+                  "sense": "energy26-current"
+                },
+                {
+                  "id": "energy-circuit-voltage",
+                  "sense": "energy26-voltage"
+                }
+              ]
+            },
+            {
+              "id": "energy-generation",
+              "title": "Электричество и источники энергии",
+              "words": [
+                {
+                  "id": "energy-generation-electricity",
+                  "sense": "energy26-electricity"
+                },
+                {
+                  "id": "energy-generation-electric",
+                  "sense": "energy26-electric"
+                },
+                {
+                  "id": "energy-generation-solar",
+                  "sense": "energy26-solar"
+                },
+                {
+                  "id": "energy-generation-turbine",
+                  "sense": "energy26-turbine"
+                },
+                {
+                  "id": "energy-generation-generator",
+                  "sense": "energy26-generator"
+                },
+                {
+                  "id": "energy-generation-watt",
+                  "sense": "energy26-watt"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
