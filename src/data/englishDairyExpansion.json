@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "dairy26-butter",
+      "text": "butter",
+      "ru": "сливочное масло",
+      "pos": "noun"
+    },
+    {
+      "id": "dairy26-yoghurt",
+      "text": "yoghurt",
+      "ru": "йогурт",
+      "pos": "noun"
+    },
+    {
+      "id": "dairy26-buttermilk",
+      "text": "buttermilk",
+      "ru": "пахта",
+      "pos": "noun"
+    },
+    {
+      "id": "dairy26-curd",
+      "text": "curd",
+      "ru": "сгусток свернувшегося молока; творожная масса",
+      "pos": "noun"
+    },
+    {
+      "id": "dairy26-whey",
+      "text": "whey",
+      "ru": "молочная сыворотка",
+      "pos": "noun"
+    },
+    {
+      "id": "dairy26-cheddar",
+      "text": "cheddar",
+      "ru": "чеддер; сорт твёрдого сыра",
+      "pos": "noun"
+    },
+    {
+      "id": "dairy26-lactose",
+      "text": "lactose",
+      "ru": "лактоза; молочный сахар",
+      "pos": "noun"
+    },
+    {
+      "id": "dairy26-skimmed",
+      "text": "skimmed",
+      "ru": "обезжиренный (о молоке)",
+      "pos": "adjective"
+    },
+    {
+      "id": "dairy26-creamy",
+      "text": "creamy",
+      "ru": "сливочный; густой и нежный, как сливки",
+      "pos": "adjective"
+    },
+    {
+      "id": "dairy26-curdle",
+      "text": "curdle",
+      "ru": "сворачиваться; вызывать свёртывание молока или соуса",
+      "pos": "verb"
+    },
+    {
+      "id": "dairy26-churn",
+      "text": "churn",
+      "ru": "сбивать сливки в масло",
+      "pos": "verb"
+    },
+    {
+      "id": "dairy26-pasteurise",
+      "text": "pasteurise",
+      "ru": "пастеризовать",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "dairy-products",
+      "level": "B1",
+      "title": "Молочные продукты",
+      "modules": [
+        {
+          "id": "dairy-everyday",
+          "title": "Продукты, свойства и образные сравнения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "dairy-products",
+              "title": "Масло, сыр и молочные продукты",
+              "words": [
+                {
+                  "id": "dairy-products-butter",
+                  "sense": "dairy26-butter"
+                },
+                {
+                  "id": "dairy-products-yoghurt",
+                  "sense": "dairy26-yoghurt"
+                },
+                {
+                  "id": "dairy-products-buttermilk",
+                  "sense": "dairy26-buttermilk"
+                },
+                {
+                  "id": "dairy-products-curd",
+                  "sense": "dairy26-curd"
+                },
+                {
+                  "id": "dairy-products-whey",
+                  "sense": "dairy26-whey"
+                },
+                {
+                  "id": "dairy-products-cheddar",
+                  "sense": "dairy26-cheddar"
+                }
+              ]
+            },
+            {
+              "id": "dairy-processing",
+              "title": "Состав, свойства и обработка",
+              "words": [
+                {
+                  "id": "dairy-processing-lactose",
+                  "sense": "dairy26-lactose"
+                },
+                {
+                  "id": "dairy-processing-skimmed",
+                  "sense": "dairy26-skimmed"
+                },
+                {
+                  "id": "dairy-processing-creamy",
+                  "sense": "dairy26-creamy"
+                },
+                {
+                  "id": "dairy-processing-curdle",
+                  "sense": "dairy26-curdle"
+                },
+                {
+                  "id": "dairy-processing-churn",
+                  "sense": "dairy26-churn"
+                },
+                {
+                  "id": "dairy-processing-pasteurise",
+                  "sense": "dairy26-pasteurise"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
