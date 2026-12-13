@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "mammals26-fox",
+      "text": "fox",
+      "ru": "лиса",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-wolf",
+      "text": "wolf",
+      "ru": "волк",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-deer",
+      "text": "deer",
+      "ru": "олень",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-hedgehog",
+      "text": "hedgehog",
+      "ru": "ёж",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-squirrel",
+      "text": "squirrel",
+      "ru": "белка",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-otter",
+      "text": "otter",
+      "ru": "выдра",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-mammal",
+      "text": "mammal",
+      "ru": "млекопитающее",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-paw",
+      "text": "paw",
+      "ru": "лапа зверя",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-fur",
+      "text": "fur",
+      "ru": "мех; шерсть животного",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-den",
+      "text": "den",
+      "ru": "логово",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-burrow",
+      "text": "burrow",
+      "ru": "нора",
+      "pos": "noun"
+    },
+    {
+      "id": "mammals26-hibernate",
+      "text": "hibernate",
+      "ru": "зимовать в спячке",
+      "pos": "verb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "mammals-wildlife",
+      "level": "B1",
+      "title": "Млекопитающие и их повадки",
+      "modules": [
+        {
+          "id": "mammals-everyday",
+          "title": "Описываем зверей и понимаем идиомы",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "mammals-animals",
+              "title": "Лиса, олень и другие звери",
+              "words": [
+                {
+                  "id": "mammals-animals-fox",
+                  "sense": "mammals26-fox"
+                },
+                {
+                  "id": "mammals-animals-wolf",
+                  "sense": "mammals26-wolf"
+                },
+                {
+                  "id": "mammals-animals-deer",
+                  "sense": "mammals26-deer"
+                },
+                {
+                  "id": "mammals-animals-hedgehog",
+                  "sense": "mammals26-hedgehog"
+                },
+                {
+                  "id": "mammals-animals-squirrel",
+                  "sense": "mammals26-squirrel"
+                },
+                {
+                  "id": "mammals-animals-otter",
+                  "sense": "mammals26-otter"
+                }
+              ]
+            },
+            {
+              "id": "mammals-habits",
+              "title": "Лапы, шерсть и зимняя спячка",
+              "words": [
+                {
+                  "id": "mammals-habits-mammal",
+                  "sense": "mammals26-mammal"
+                },
+                {
+                  "id": "mammals-habits-paw",
+                  "sense": "mammals26-paw"
+                },
+                {
+                  "id": "mammals-habits-fur",
+                  "sense": "mammals26-fur"
+                },
+                {
+                  "id": "mammals-habits-den",
+                  "sense": "mammals26-den"
+                },
+                {
+                  "id": "mammals-habits-burrow",
+                  "sense": "mammals26-burrow"
+                },
+                {
+                  "id": "mammals-habits-hibernate",
+                  "sense": "mammals26-hibernate"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
