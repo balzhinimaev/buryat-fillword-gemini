@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "fire26-flame",
+      "text": "flame",
+      "ru": "пламя; язык пламени",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-spark",
+      "text": "spark",
+      "ru": "искра",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-ember",
+      "text": "ember",
+      "ru": "тлеющий уголёк",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-ash",
+      "text": "ash",
+      "ru": "зола; пепел",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-soot",
+      "text": "soot",
+      "ru": "сажа",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-smoke",
+      "text": "smoke",
+      "ru": "дым",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-heat",
+      "text": "heat",
+      "ru": "тепло; жар",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-warmth",
+      "text": "warmth",
+      "ru": "приятное тепло",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-thermal",
+      "text": "thermal",
+      "ru": "тепловой; сохраняющий тепло",
+      "pos": "adjective"
+    },
+    {
+      "id": "fire26-radiator",
+      "text": "radiator",
+      "ru": "радиатор отопления",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-thermostat",
+      "text": "thermostat",
+      "ru": "термостат; терморегулятор",
+      "pos": "noun"
+    },
+    {
+      "id": "fire26-fireplace",
+      "text": "fireplace",
+      "ru": "камин",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "heat-fire",
+      "level": "B1",
+      "title": "Тепло и огонь",
+      "modules": [
+        {
+          "id": "fire-everyday",
+          "title": "Тепло в доме и огненные идиомы",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "fire-burning",
+              "title": "Пламя, угольки и дым",
+              "words": [
+                {
+                  "id": "fire-burning-flame",
+                  "sense": "fire26-flame"
+                },
+                {
+                  "id": "fire-burning-spark",
+                  "sense": "fire26-spark"
+                },
+                {
+                  "id": "fire-burning-ember",
+                  "sense": "fire26-ember"
+                },
+                {
+                  "id": "fire-burning-ash",
+                  "sense": "fire26-ash"
+                },
+                {
+                  "id": "fire-burning-soot",
+                  "sense": "fire26-soot"
+                },
+                {
+                  "id": "fire-burning-smoke",
+                  "sense": "fire26-smoke"
+                }
+              ]
+            },
+            {
+              "id": "fire-warmth",
+              "title": "Тепло в доме",
+              "words": [
+                {
+                  "id": "fire-warmth-heat",
+                  "sense": "fire26-heat"
+                },
+                {
+                  "id": "fire-warmth-warmth",
+                  "sense": "fire26-warmth"
+                },
+                {
+                  "id": "fire-warmth-thermal",
+                  "sense": "fire26-thermal"
+                },
+                {
+                  "id": "fire-warmth-radiator",
+                  "sense": "fire26-radiator"
+                },
+                {
+                  "id": "fire-warmth-thermostat",
+                  "sense": "fire26-thermostat"
+                },
+                {
+                  "id": "fire-warmth-fireplace",
+                  "sense": "fire26-fireplace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
