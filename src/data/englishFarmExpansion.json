@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "farm26-calf",
+      "text": "calf",
+      "ru": "телёнок",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-foal",
+      "text": "foal",
+      "ru": "жеребёнок",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-lamb",
+      "text": "lamb",
+      "ru": "ягнёнок",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-donkey",
+      "text": "donkey",
+      "ru": "осёл",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-bull",
+      "text": "bull",
+      "ru": "бык",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-piglet",
+      "text": "piglet",
+      "ru": "поросёнок",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-rooster",
+      "text": "rooster",
+      "ru": "петух",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-barn",
+      "text": "barn",
+      "ru": "амбар; хозяйственная постройка на ферме",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-pasture",
+      "text": "pasture",
+      "ru": "пастбище",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-farm",
+      "text": "farm",
+      "ru": "ферма",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-hay",
+      "text": "hay",
+      "ru": "сено",
+      "pos": "noun"
+    },
+    {
+      "id": "farm26-livestock",
+      "text": "livestock",
+      "ru": "сельскохозяйственные животные; скот и птица",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "farm-rural-life",
+      "level": "B1",
+      "title": "Ферма и сельская жизнь",
+      "modules": [
+        {
+          "id": "farm-everyday",
+          "title": "Животные на ферме и образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "farm-animals",
+              "title": "Животные и их детёныши",
+              "words": [
+                {
+                  "id": "farm-animals-calf",
+                  "sense": "farm26-calf"
+                },
+                {
+                  "id": "farm-animals-foal",
+                  "sense": "farm26-foal"
+                },
+                {
+                  "id": "farm-animals-lamb",
+                  "sense": "farm26-lamb"
+                },
+                {
+                  "id": "farm-animals-donkey",
+                  "sense": "farm26-donkey"
+                },
+                {
+                  "id": "farm-animals-bull",
+                  "sense": "farm26-bull"
+                },
+                {
+                  "id": "farm-animals-piglet",
+                  "sense": "farm26-piglet"
+                }
+              ]
+            },
+            {
+              "id": "farm-yard",
+              "title": "На ферме и пастбище",
+              "words": [
+                {
+                  "id": "farm-yard-rooster",
+                  "sense": "farm26-rooster"
+                },
+                {
+                  "id": "farm-yard-barn",
+                  "sense": "farm26-barn"
+                },
+                {
+                  "id": "farm-yard-pasture",
+                  "sense": "farm26-pasture"
+                },
+                {
+                  "id": "farm-yard-farm",
+                  "sense": "farm26-farm"
+                },
+                {
+                  "id": "farm-yard-hay",
+                  "sense": "farm26-hay"
+                },
+                {
+                  "id": "farm-yard-livestock",
+                  "sense": "farm26-livestock"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
