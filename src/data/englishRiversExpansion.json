@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "rivers26-stream",
+      "text": "stream",
+      "ru": "ручей; небольшой водоток",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-brook",
+      "text": "brook",
+      "ru": "небольшой ручей",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-pond",
+      "text": "pond",
+      "ru": "пруд",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-lake",
+      "text": "lake",
+      "ru": "озеро",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-waterfall",
+      "text": "waterfall",
+      "ru": "водопад",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-tributary",
+      "text": "tributary",
+      "ru": "приток реки или озера",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-reservoir",
+      "text": "reservoir",
+      "ru": "водохранилище",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-canal",
+      "text": "canal",
+      "ru": "канал; искусственный водный путь",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-bank",
+      "text": "bank",
+      "ru": "берег реки",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-mouth",
+      "text": "mouth",
+      "ru": "устье реки",
+      "pos": "noun"
+    },
+    {
+      "id": "rivers26-upstream",
+      "text": "upstream",
+      "ru": "вверх по течению; против течения",
+      "pos": "adverb"
+    },
+    {
+      "id": "rivers26-downstream",
+      "text": "downstream",
+      "ru": "вниз по течению",
+      "pos": "adverb"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "rivers-lakes",
+      "level": "B1",
+      "title": "Реки и озёра",
+      "modules": [
+        {
+          "id": "rivers-everyday",
+          "title": "Водные пути и образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "rivers-waterways",
+              "title": "Ручьи, озёра и притоки",
+              "words": [
+                {
+                  "id": "rivers-waterways-stream",
+                  "sense": "rivers26-stream"
+                },
+                {
+                  "id": "rivers-waterways-brook",
+                  "sense": "rivers26-brook"
+                },
+                {
+                  "id": "rivers-waterways-pond",
+                  "sense": "rivers26-pond"
+                },
+                {
+                  "id": "rivers-waterways-lake",
+                  "sense": "rivers26-lake"
+                },
+                {
+                  "id": "rivers-waterways-waterfall",
+                  "sense": "rivers26-waterfall"
+                },
+                {
+                  "id": "rivers-waterways-tributary",
+                  "sense": "rivers26-tributary"
+                }
+              ]
+            },
+            {
+              "id": "rivers-direction",
+              "title": "Берега и направление течения",
+              "words": [
+                {
+                  "id": "rivers-direction-reservoir",
+                  "sense": "rivers26-reservoir"
+                },
+                {
+                  "id": "rivers-direction-canal",
+                  "sense": "rivers26-canal"
+                },
+                {
+                  "id": "rivers-direction-bank",
+                  "sense": "rivers26-bank"
+                },
+                {
+                  "id": "rivers-direction-mouth",
+                  "sense": "rivers26-mouth"
+                },
+                {
+                  "id": "rivers-direction-upstream",
+                  "sense": "rivers26-upstream"
+                },
+                {
+                  "id": "rivers-direction-downstream",
+                  "sense": "rivers26-downstream"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
