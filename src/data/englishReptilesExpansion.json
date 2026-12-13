@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "reptiles26-snake",
+      "text": "snake",
+      "ru": "змея",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-lizard",
+      "text": "lizard",
+      "ru": "ящерица",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-tortoise",
+      "text": "tortoise",
+      "ru": "сухопутная черепаха",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-crocodile",
+      "text": "crocodile",
+      "ru": "крокодил",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-reptile",
+      "text": "reptile",
+      "ru": "рептилия; пресмыкающееся",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-scale",
+      "text": "scale",
+      "ru": "чешуйка",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-frog",
+      "text": "frog",
+      "ru": "лягушка",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-toad",
+      "text": "toad",
+      "ru": "жаба",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-newt",
+      "text": "newt",
+      "ru": "тритон",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-tadpole",
+      "text": "tadpole",
+      "ru": "головастик",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-amphibian",
+      "text": "amphibian",
+      "ru": "земноводное",
+      "pos": "noun"
+    },
+    {
+      "id": "reptiles26-salamander",
+      "text": "salamander",
+      "ru": "саламандра",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "reptiles-amphibians",
+      "level": "B1",
+      "title": "Рептилии и земноводные",
+      "modules": [
+        {
+          "id": "reptiles-everyday",
+          "title": "Называем животных и понимаем образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "reptiles-scales",
+              "title": "Рептилии и чешуя",
+              "words": [
+                {
+                  "id": "reptiles-scales-snake",
+                  "sense": "reptiles26-snake"
+                },
+                {
+                  "id": "reptiles-scales-lizard",
+                  "sense": "reptiles26-lizard"
+                },
+                {
+                  "id": "reptiles-scales-tortoise",
+                  "sense": "reptiles26-tortoise"
+                },
+                {
+                  "id": "reptiles-scales-crocodile",
+                  "sense": "reptiles26-crocodile"
+                },
+                {
+                  "id": "reptiles-scales-reptile",
+                  "sense": "reptiles26-reptile"
+                },
+                {
+                  "id": "reptiles-scales-scale",
+                  "sense": "reptiles26-scale"
+                }
+              ]
+            },
+            {
+              "id": "reptiles-pond",
+              "title": "Земноводные у пруда",
+              "words": [
+                {
+                  "id": "reptiles-pond-frog",
+                  "sense": "reptiles26-frog"
+                },
+                {
+                  "id": "reptiles-pond-toad",
+                  "sense": "reptiles26-toad"
+                },
+                {
+                  "id": "reptiles-pond-newt",
+                  "sense": "reptiles26-newt"
+                },
+                {
+                  "id": "reptiles-pond-tadpole",
+                  "sense": "reptiles26-tadpole"
+                },
+                {
+                  "id": "reptiles-pond-amphibian",
+                  "sense": "reptiles26-amphibian"
+                },
+                {
+                  "id": "reptiles-pond-salamander",
+                  "sense": "reptiles26-salamander"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
