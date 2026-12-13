@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "mountains26-valley",
+      "text": "valley",
+      "ru": "долина",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-gorge",
+      "text": "gorge",
+      "ru": "ущелье",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-ravine",
+      "text": "ravine",
+      "ru": "глубокий узкий овраг; ущелье",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-plateau",
+      "text": "plateau",
+      "ru": "плато; плоскогорье",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-foothill",
+      "text": "foothill",
+      "ru": "холм у подножия гор",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-hillside",
+      "text": "hillside",
+      "ru": "склон холма",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-peak",
+      "text": "peak",
+      "ru": "горная вершина",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-pass",
+      "text": "pass",
+      "ru": "горный перевал",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-glacier",
+      "text": "glacier",
+      "ru": "ледник",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-crevasse",
+      "text": "crevasse",
+      "ru": "глубокая трещина в леднике",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-avalanche",
+      "text": "avalanche",
+      "ru": "снежная лавина",
+      "pos": "noun"
+    },
+    {
+      "id": "mountains26-altitude",
+      "text": "altitude",
+      "ru": "высота над уровнем моря",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "mountains-landscape",
+      "level": "B1",
+      "title": "Горы и рельеф",
+      "modules": [
+        {
+          "id": "mountains-everyday",
+          "title": "Горный пейзаж и образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "mountains-landforms",
+              "title": "Долины, ущелья и склоны",
+              "words": [
+                {
+                  "id": "mountains-landforms-valley",
+                  "sense": "mountains26-valley"
+                },
+                {
+                  "id": "mountains-landforms-gorge",
+                  "sense": "mountains26-gorge"
+                },
+                {
+                  "id": "mountains-landforms-ravine",
+                  "sense": "mountains26-ravine"
+                },
+                {
+                  "id": "mountains-landforms-plateau",
+                  "sense": "mountains26-plateau"
+                },
+                {
+                  "id": "mountains-landforms-foothill",
+                  "sense": "mountains26-foothill"
+                },
+                {
+                  "id": "mountains-landforms-hillside",
+                  "sense": "mountains26-hillside"
+                }
+              ]
+            },
+            {
+              "id": "mountains-heights",
+              "title": "Вершины, перевалы и ледники",
+              "words": [
+                {
+                  "id": "mountains-heights-peak",
+                  "sense": "mountains26-peak"
+                },
+                {
+                  "id": "mountains-heights-pass",
+                  "sense": "mountains26-pass"
+                },
+                {
+                  "id": "mountains-heights-glacier",
+                  "sense": "mountains26-glacier"
+                },
+                {
+                  "id": "mountains-heights-crevasse",
+                  "sense": "mountains26-crevasse"
+                },
+                {
+                  "id": "mountains-heights-avalanche",
+                  "sense": "mountains26-avalanche"
+                },
+                {
+                  "id": "mountains-heights-altitude",
+                  "sense": "mountains26-altitude"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

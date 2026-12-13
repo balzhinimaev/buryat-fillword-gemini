@@ -42,6 +42,7 @@ import { reptilesTopics } from './reptilesExpressions';
 import { farmTopics } from './farmExpressions';
 import { orchardTopics } from './orchardExpressions';
 import { riversTopics } from './riversExpressions';
+import { mountainsTopics } from './mountainsExpressions';
 import type { BookChapter, BookQuestion, BookReference } from '../../../learning/book/model';
 
 export interface Expression {
@@ -1230,6 +1231,7 @@ export const expressionTopics: ExpressionTopic[] = [
   ...farmTopics,
   ...orchardTopics,
   ...riversTopics,
+  ...mountainsTopics,
 ];
 export const englishExpressions = expressionTopics.flatMap(topic => topic.items);
 export const expressionReferences: BookReference[] = expressionTopics.map(topic => ({
