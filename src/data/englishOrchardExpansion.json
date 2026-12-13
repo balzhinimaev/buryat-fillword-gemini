@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "orchard26-orchard",
+      "text": "orchard",
+      "ru": "плодовый сад",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-vineyard",
+      "text": "vineyard",
+      "ru": "виноградник",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-harvest",
+      "text": "harvest",
+      "ru": "сбор урожая; урожай",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-crop",
+      "text": "crop",
+      "ru": "сельскохозяйственная культура; урожай",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-apricot",
+      "text": "apricot",
+      "ru": "абрикос",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-peach",
+      "text": "peach",
+      "ru": "персик",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-unripe",
+      "text": "unripe",
+      "ru": "неспелый",
+      "pos": "adjective"
+    },
+    {
+      "id": "orchard26-pulp",
+      "text": "pulp",
+      "ru": "мякоть плода",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-pip",
+      "text": "pip",
+      "ru": "семечко плода",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-stone",
+      "text": "stone",
+      "ru": "косточка плода",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-rind",
+      "text": "rind",
+      "ru": "толстая кожура плода; корка",
+      "pos": "noun"
+    },
+    {
+      "id": "orchard26-bunch",
+      "text": "bunch",
+      "ru": "гроздь; связка",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "orchard-fruit",
+      "level": "B1",
+      "title": "Сад, урожай и плоды",
+      "modules": [
+        {
+          "id": "orchard-everyday",
+          "title": "От плодового сада к образным выражениям",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "orchard-harvest",
+              "title": "Плодовый сад и сбор урожая",
+              "words": [
+                {
+                  "id": "orchard-harvest-orchard",
+                  "sense": "orchard26-orchard"
+                },
+                {
+                  "id": "orchard-harvest-vineyard",
+                  "sense": "orchard26-vineyard"
+                },
+                {
+                  "id": "orchard-harvest-harvest",
+                  "sense": "orchard26-harvest"
+                },
+                {
+                  "id": "orchard-harvest-crop",
+                  "sense": "orchard26-crop"
+                },
+                {
+                  "id": "orchard-harvest-apricot",
+                  "sense": "orchard26-apricot"
+                },
+                {
+                  "id": "orchard-harvest-peach",
+                  "sense": "orchard26-peach"
+                }
+              ]
+            },
+            {
+              "id": "orchard-fruit-parts",
+              "title": "Плоды, кожура и семечки",
+              "words": [
+                {
+                  "id": "orchard-fruit-parts-unripe",
+                  "sense": "orchard26-unripe"
+                },
+                {
+                  "id": "orchard-fruit-parts-pulp",
+                  "sense": "orchard26-pulp"
+                },
+                {
+                  "id": "orchard-fruit-parts-pip",
+                  "sense": "orchard26-pip"
+                },
+                {
+                  "id": "orchard-fruit-parts-stone",
+                  "sense": "orchard26-stone"
+                },
+                {
+                  "id": "orchard-fruit-parts-rind",
+                  "sense": "orchard26-rind"
+                },
+                {
+                  "id": "orchard-fruit-parts-bunch",
+                  "sense": "orchard26-bunch"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
