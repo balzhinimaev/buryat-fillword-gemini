@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "polar26-tundra",
+      "text": "tundra",
+      "ru": "тундра",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-permafrost",
+      "text": "permafrost",
+      "ru": "многолетняя мерзлота",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-iceberg",
+      "text": "iceberg",
+      "ru": "айсберг",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-snowflake",
+      "text": "snowflake",
+      "ru": "снежинка",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-snowdrift",
+      "text": "snowdrift",
+      "ru": "сугроб; снежный нанос",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-icicle",
+      "text": "icicle",
+      "ru": "сосулька",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-penguin",
+      "text": "penguin",
+      "ru": "пингвин",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-walrus",
+      "text": "walrus",
+      "ru": "морж",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-reindeer",
+      "text": "reindeer",
+      "ru": "северный олень",
+      "pos": "noun"
+    },
+    {
+      "id": "polar26-polar",
+      "text": "polar",
+      "ru": "полярный",
+      "pos": "adjective"
+    },
+    {
+      "id": "polar26-frozen",
+      "text": "frozen",
+      "ru": "замёрзший; покрытый льдом",
+      "pos": "adjective"
+    },
+    {
+      "id": "polar26-wintry",
+      "text": "wintry",
+      "ru": "зимний; характерный для зимы",
+      "pos": "adjective"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "polar-snow-ice",
+      "level": "B1",
+      "title": "Полярные края, снег и лёд",
+      "modules": [
+        {
+          "id": "polar-everyday",
+          "title": "Холодные пейзажи и образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "polar-landscape",
+              "title": "Тундра, снег и ледяные формы",
+              "words": [
+                {
+                  "id": "polar-landscape-tundra",
+                  "sense": "polar26-tundra"
+                },
+                {
+                  "id": "polar-landscape-permafrost",
+                  "sense": "polar26-permafrost"
+                },
+                {
+                  "id": "polar-landscape-iceberg",
+                  "sense": "polar26-iceberg"
+                },
+                {
+                  "id": "polar-landscape-snowflake",
+                  "sense": "polar26-snowflake"
+                },
+                {
+                  "id": "polar-landscape-snowdrift",
+                  "sense": "polar26-snowdrift"
+                },
+                {
+                  "id": "polar-landscape-icicle",
+                  "sense": "polar26-icicle"
+                }
+              ]
+            },
+            {
+              "id": "polar-wildlife",
+              "title": "Животные и признаки холодного края",
+              "words": [
+                {
+                  "id": "polar-wildlife-penguin",
+                  "sense": "polar26-penguin"
+                },
+                {
+                  "id": "polar-wildlife-walrus",
+                  "sense": "polar26-walrus"
+                },
+                {
+                  "id": "polar-wildlife-reindeer",
+                  "sense": "polar26-reindeer"
+                },
+                {
+                  "id": "polar-wildlife-polar",
+                  "sense": "polar26-polar"
+                },
+                {
+                  "id": "polar-wildlife-frozen",
+                  "sense": "polar26-frozen"
+                },
+                {
+                  "id": "polar-wildlife-wintry",
+                  "sense": "polar26-wintry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
