@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "trees26-oak",
+      "text": "oak",
+      "ru": "дуб",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-pine",
+      "text": "pine",
+      "ru": "сосна",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-birch",
+      "text": "birch",
+      "ru": "берёза",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-maple",
+      "text": "maple",
+      "ru": "клён",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-willow",
+      "text": "willow",
+      "ru": "ива",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-acorn",
+      "text": "acorn",
+      "ru": "жёлудь",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-trunk",
+      "text": "trunk",
+      "ru": "ствол дерева",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-bark",
+      "text": "bark",
+      "ru": "кора дерева",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-branch",
+      "text": "branch",
+      "ru": "ветвь дерева",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-twig",
+      "text": "twig",
+      "ru": "тонкая веточка",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-sapling",
+      "text": "sapling",
+      "ru": "молодое деревце",
+      "pos": "noun"
+    },
+    {
+      "id": "trees26-stump",
+      "text": "stump",
+      "ru": "пень",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "trees-woodland",
+      "level": "B1",
+      "title": "Деревья и лес",
+      "modules": [
+        {
+          "id": "trees-everyday",
+          "title": "Называем деревья и понимаем образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "trees-recognise",
+              "title": "Дуб, сосна и другие деревья",
+              "words": [
+                {
+                  "id": "trees-recognise-oak",
+                  "sense": "trees26-oak"
+                },
+                {
+                  "id": "trees-recognise-pine",
+                  "sense": "trees26-pine"
+                },
+                {
+                  "id": "trees-recognise-birch",
+                  "sense": "trees26-birch"
+                },
+                {
+                  "id": "trees-recognise-maple",
+                  "sense": "trees26-maple"
+                },
+                {
+                  "id": "trees-recognise-willow",
+                  "sense": "trees26-willow"
+                },
+                {
+                  "id": "trees-recognise-acorn",
+                  "sense": "trees26-acorn"
+                }
+              ]
+            },
+            {
+              "id": "trees-parts",
+              "title": "От ствола до тонкой веточки",
+              "words": [
+                {
+                  "id": "trees-parts-trunk",
+                  "sense": "trees26-trunk"
+                },
+                {
+                  "id": "trees-parts-bark",
+                  "sense": "trees26-bark"
+                },
+                {
+                  "id": "trees-parts-branch",
+                  "sense": "trees26-branch"
+                },
+                {
+                  "id": "trees-parts-twig",
+                  "sense": "trees26-twig"
+                },
+                {
+                  "id": "trees-parts-sapling",
+                  "sense": "trees26-sapling"
+                },
+                {
+                  "id": "trees-parts-stump",
+                  "sense": "trees26-stump"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
