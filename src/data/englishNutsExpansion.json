@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "nuts26-almond",
+      "text": "almond",
+      "ru": "миндаль; миндальный орех",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-walnut",
+      "text": "walnut",
+      "ru": "грецкий орех",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-hazelnut",
+      "text": "hazelnut",
+      "ru": "фундук; лесной орех",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-cashew",
+      "text": "cashew",
+      "ru": "кешью",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-pistachio",
+      "text": "pistachio",
+      "ru": "фисташка",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-shell",
+      "text": "shell",
+      "ru": "скорлупа; твёрдая наружная оболочка",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-lentil",
+      "text": "lentil",
+      "ru": "чечевица; зерно чечевицы",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-chickpea",
+      "text": "chickpea",
+      "ru": "нут; горошина нута",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-bean",
+      "text": "bean",
+      "ru": "фасоль; боб",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-pea",
+      "text": "pea",
+      "ru": "горошина; горох",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-legume",
+      "text": "legume",
+      "ru": "бобовое растение",
+      "pos": "noun"
+    },
+    {
+      "id": "nuts26-pod",
+      "text": "pod",
+      "ru": "стручок; плод бобового растения с семенами",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "nuts-legumes",
+      "level": "B1",
+      "title": "Орехи и бобовые",
+      "modules": [
+        {
+          "id": "nuts-everyday",
+          "title": "От продуктов к сравнению и расходам",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "nuts-shells",
+              "title": "Орехи и скорлупа",
+              "words": [
+                {
+                  "id": "nuts-shells-almond",
+                  "sense": "nuts26-almond"
+                },
+                {
+                  "id": "nuts-shells-walnut",
+                  "sense": "nuts26-walnut"
+                },
+                {
+                  "id": "nuts-shells-hazelnut",
+                  "sense": "nuts26-hazelnut"
+                },
+                {
+                  "id": "nuts-shells-cashew",
+                  "sense": "nuts26-cashew"
+                },
+                {
+                  "id": "nuts-shells-pistachio",
+                  "sense": "nuts26-pistachio"
+                },
+                {
+                  "id": "nuts-shells-shell",
+                  "sense": "nuts26-shell"
+                }
+              ]
+            },
+            {
+              "id": "nuts-legumes-food",
+              "title": "Фасоль, горох и другие бобовые",
+              "words": [
+                {
+                  "id": "nuts-legumes-food-lentil",
+                  "sense": "nuts26-lentil"
+                },
+                {
+                  "id": "nuts-legumes-food-chickpea",
+                  "sense": "nuts26-chickpea"
+                },
+                {
+                  "id": "nuts-legumes-food-bean",
+                  "sense": "nuts26-bean"
+                },
+                {
+                  "id": "nuts-legumes-food-pea",
+                  "sense": "nuts26-pea"
+                },
+                {
+                  "id": "nuts-legumes-food-legume",
+                  "sense": "nuts26-legume"
+                },
+                {
+                  "id": "nuts-legumes-food-pod",
+                  "sense": "nuts26-pod"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
