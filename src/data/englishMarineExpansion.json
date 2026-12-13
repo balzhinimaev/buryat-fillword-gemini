@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "marine26-shark",
+      "text": "shark",
+      "ru": "акула",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-whale",
+      "text": "whale",
+      "ru": "кит",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-dolphin",
+      "text": "dolphin",
+      "ru": "дельфин",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-seal",
+      "text": "seal",
+      "ru": "тюлень",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-octopus",
+      "text": "octopus",
+      "ru": "осьминог",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-jellyfish",
+      "text": "jellyfish",
+      "ru": "медуза",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-crab",
+      "text": "crab",
+      "ru": "краб",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-lobster",
+      "text": "lobster",
+      "ru": "омар",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-coral",
+      "text": "coral",
+      "ru": "коралл",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-reef",
+      "text": "reef",
+      "ru": "риф",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-fin",
+      "text": "fin",
+      "ru": "плавник",
+      "pos": "noun"
+    },
+    {
+      "id": "marine26-gill",
+      "text": "gill",
+      "ru": "жабра",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "marine-life",
+      "level": "B1",
+      "title": "Морские животные",
+      "modules": [
+        {
+          "id": "marine-everyday",
+          "title": "Описываем морскую жизнь и понимаем идиомы",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "marine-animals",
+              "title": "Кит, акула и другие обитатели моря",
+              "words": [
+                {
+                  "id": "marine-animals-shark",
+                  "sense": "marine26-shark"
+                },
+                {
+                  "id": "marine-animals-whale",
+                  "sense": "marine26-whale"
+                },
+                {
+                  "id": "marine-animals-dolphin",
+                  "sense": "marine26-dolphin"
+                },
+                {
+                  "id": "marine-animals-seal",
+                  "sense": "marine26-seal"
+                },
+                {
+                  "id": "marine-animals-octopus",
+                  "sense": "marine26-octopus"
+                },
+                {
+                  "id": "marine-animals-jellyfish",
+                  "sense": "marine26-jellyfish"
+                }
+              ]
+            },
+            {
+              "id": "marine-reef",
+              "title": "Жизнь на рифе и строение животных",
+              "words": [
+                {
+                  "id": "marine-reef-crab",
+                  "sense": "marine26-crab"
+                },
+                {
+                  "id": "marine-reef-lobster",
+                  "sense": "marine26-lobster"
+                },
+                {
+                  "id": "marine-reef-coral",
+                  "sense": "marine26-coral"
+                },
+                {
+                  "id": "marine-reef-reef",
+                  "sense": "marine26-reef"
+                },
+                {
+                  "id": "marine-reef-fin",
+                  "sense": "marine26-fin"
+                },
+                {
+                  "id": "marine-reef-gill",
+                  "sense": "marine26-gill"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
