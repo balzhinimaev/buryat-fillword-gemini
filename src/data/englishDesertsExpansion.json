@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "deserts26-dune",
+      "text": "dune",
+      "ru": "дюна; песчаный холм",
+      "pos": "noun"
+    },
+    {
+      "id": "deserts26-oasis",
+      "text": "oasis",
+      "ru": "оазис",
+      "pos": "noun"
+    },
+    {
+      "id": "deserts26-mirage",
+      "text": "mirage",
+      "ru": "мираж",
+      "pos": "noun"
+    },
+    {
+      "id": "deserts26-sandstorm",
+      "text": "sandstorm",
+      "ru": "песчаная буря",
+      "pos": "noun"
+    },
+    {
+      "id": "deserts26-scrubland",
+      "text": "scrubland",
+      "ru": "местность, покрытая низким кустарником",
+      "pos": "noun"
+    },
+    {
+      "id": "deserts26-cactus",
+      "text": "cactus",
+      "ru": "кактус",
+      "pos": "noun"
+    },
+    {
+      "id": "deserts26-arid",
+      "text": "arid",
+      "ru": "засушливый",
+      "pos": "adjective"
+    },
+    {
+      "id": "deserts26-barren",
+      "text": "barren",
+      "ru": "бесплодный; неплодородный (о земле)",
+      "pos": "adjective"
+    },
+    {
+      "id": "deserts26-parched",
+      "text": "parched",
+      "ru": "иссохший; пересохший",
+      "pos": "adjective"
+    },
+    {
+      "id": "deserts26-nomad",
+      "text": "nomad",
+      "ru": "кочевник",
+      "pos": "noun"
+    },
+    {
+      "id": "deserts26-camel",
+      "text": "camel",
+      "ru": "верблюд",
+      "pos": "noun"
+    },
+    {
+      "id": "deserts26-scorpion",
+      "text": "scorpion",
+      "ru": "скорпион",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "deserts-drylands",
+      "level": "B1",
+      "title": "Пустыни и засушливые земли",
+      "modules": [
+        {
+          "id": "deserts-everyday",
+          "title": "Пустынный пейзаж и образные выражения",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "deserts-landforms",
+              "title": "Дюны, оазисы и растения",
+              "words": [
+                {
+                  "id": "deserts-landforms-dune",
+                  "sense": "deserts26-dune"
+                },
+                {
+                  "id": "deserts-landforms-oasis",
+                  "sense": "deserts26-oasis"
+                },
+                {
+                  "id": "deserts-landforms-mirage",
+                  "sense": "deserts26-mirage"
+                },
+                {
+                  "id": "deserts-landforms-sandstorm",
+                  "sense": "deserts26-sandstorm"
+                },
+                {
+                  "id": "deserts-landforms-scrubland",
+                  "sense": "deserts26-scrubland"
+                },
+                {
+                  "id": "deserts-landforms-cactus",
+                  "sense": "deserts26-cactus"
+                }
+              ]
+            },
+            {
+              "id": "deserts-life",
+              "title": "Сухая земля, люди и животные",
+              "words": [
+                {
+                  "id": "deserts-life-arid",
+                  "sense": "deserts26-arid"
+                },
+                {
+                  "id": "deserts-life-barren",
+                  "sense": "deserts26-barren"
+                },
+                {
+                  "id": "deserts-life-parched",
+                  "sense": "deserts26-parched"
+                },
+                {
+                  "id": "deserts-life-nomad",
+                  "sense": "deserts26-nomad"
+                },
+                {
+                  "id": "deserts-life-camel",
+                  "sense": "deserts26-camel"
+                },
+                {
+                  "id": "deserts-life-scorpion",
+                  "sense": "deserts26-scorpion"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
