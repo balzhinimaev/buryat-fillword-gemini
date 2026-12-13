@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "course": "en-ru",
+  "senses": [
+    {
+      "id": "grains26-rye",
+      "text": "rye",
+      "ru": "рожь",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-barley",
+      "text": "barley",
+      "ru": "ячмень",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-maize",
+      "text": "maize",
+      "ru": "кукуруза",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-millet",
+      "text": "millet",
+      "ru": "просо; пшено",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-buckwheat",
+      "text": "buckwheat",
+      "ru": "гречиха; гречневая крупа",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-cereal",
+      "text": "cereal",
+      "ru": "злаковая культура; сухой завтрак из зерновых",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-grain",
+      "text": "grain",
+      "ru": "зерно; зерновые",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-kernel",
+      "text": "kernel",
+      "ru": "зерно; съедобное ядро ореха",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-husk",
+      "text": "husk",
+      "ru": "шелуха; наружная оболочка семени",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-bran",
+      "text": "bran",
+      "ru": "отруби",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-chaff",
+      "text": "chaff",
+      "ru": "мякина; отделяемые оболочки зерна",
+      "pos": "noun"
+    },
+    {
+      "id": "grains26-porridge",
+      "text": "porridge",
+      "ru": "каша, обычно овсяная",
+      "pos": "noun"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "grains-cereals",
+      "level": "B1",
+      "title": "Зерно и крупы",
+      "modules": [
+        {
+          "id": "grains-everyday",
+          "title": "От зерна к завтраку и образным выражениям",
+          "bookChapters": [
+            23
+          ],
+          "puzzles": [
+            {
+              "id": "grains-crops",
+              "title": "Зерновые культуры и гречка",
+              "words": [
+                {
+                  "id": "grains-crops-rye",
+                  "sense": "grains26-rye"
+                },
+                {
+                  "id": "grains-crops-barley",
+                  "sense": "grains26-barley"
+                },
+                {
+                  "id": "grains-crops-maize",
+                  "sense": "grains26-maize"
+                },
+                {
+                  "id": "grains-crops-millet",
+                  "sense": "grains26-millet"
+                },
+                {
+                  "id": "grains-crops-buckwheat",
+                  "sense": "grains26-buckwheat"
+                },
+                {
+                  "id": "grains-crops-cereal",
+                  "sense": "grains26-cereal"
+                }
+              ]
+            },
+            {
+              "id": "grains-food",
+              "title": "Зёрна, оболочки и каша",
+              "words": [
+                {
+                  "id": "grains-food-grain",
+                  "sense": "grains26-grain"
+                },
+                {
+                  "id": "grains-food-kernel",
+                  "sense": "grains26-kernel"
+                },
+                {
+                  "id": "grains-food-husk",
+                  "sense": "grains26-husk"
+                },
+                {
+                  "id": "grains-food-bran",
+                  "sense": "grains26-bran"
+                },
+                {
+                  "id": "grains-food-chaff",
+                  "sense": "grains26-chaff"
+                },
+                {
+                  "id": "grains-food-porridge",
+                  "sense": "grains26-porridge"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
